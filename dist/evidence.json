@@ -1,0 +1,372 @@
+{
+  "briefs": {
+    "airpods max": {
+      "title": "AirPods Max",
+      "summary": "Build a photorealistic, interactive product showcase with scroll-driven 3D.",
+      "provenance": "Verified opening and summarized requirements. Full original prompt and per-run revisions are unavailable.",
+      "source": "https://github.com/greninja-op/Benchmarks/tree/47cfb99ad0922f7de684cf395cb9b36d926a2de4/airpods%20max",
+      "prompt": "Verified opening of the code-only brief:\n\n# Role & Objective\nYou are a Principal Creative Technologist, 3D WebGL/Graphics Engineer, and Apple-caliber UI/UX Designer. Build a photorealistic, interactive, scroll-driven product showcase website for **Apple AirPods Max**—completely in code with **zero external 3D embeds or Spline dependencies**.\n\nSummary of the remaining requirements (paraphrased): model the headphones and materials in code, use reference imagery for hardware accuracy, and choreograph a seven-stage scroll sequence. The stages cover the hero entrance, colorway changes, a macro zoom to the controls, acoustic knit and canopy detail, magnetic cushion detachment, an engineering exploded view, and a Smart Case finale. Target smooth performance and responsive interaction. Other AirPods Max conversations used an alternate Spline-based brief. The exact brief revision for each published run requires source confirmation.",
+      "criteria": [
+        "Identifiable hardware and material details",
+        "Seven inspectable product chapters",
+        "Responsive controls and scroll behavior",
+        "Working preview, with stable fallbacks where needed",
+        "Model and prompt provenance for every published measurement"
+      ]
+    }
+  },
+  "models": {
+    "chatgpt-6-luna": {
+      "apiId": "gpt-6-luna",
+      "contextWindow": 1050000,
+      "maxOutput": 128000,
+      "modalities": [
+        "Text input",
+        "Image input",
+        "Text output"
+      ],
+      "knowledgeCutoff": "May 18, 2026",
+      "tools": [
+        "Function calling via Responses API"
+      ],
+      "rates": {
+        "input": 0.1,
+        "cached": 0.01,
+        "output": 0.5,
+        "date": "2026-11-27",
+        "limit": 272000
+      },
+      "notes": "The documented API family matches the submitted name. The model snapshot and API billing route for this benchmark run were not recorded. The estimator uses standard short-context text rates.",
+      "sources": [
+        [
+          "Model documentation",
+          "https://developers.openai.com/api/docs/models/gpt-6-luna"
+        ],
+        [
+          "API pricing",
+          "https://developers.openai.com/api/docs/pricing"
+        ]
+      ]
+    },
+    "chatgpt-6-1-sol": {
+      "apiId": "gpt-6.1-sol",
+      "contextWindow": 1050000,
+      "maxOutput": 128000,
+      "modalities": [
+        "Text input",
+        "Image input",
+        "Text output"
+      ],
+      "knowledgeCutoff": "April 30, 2026",
+      "tools": [
+        "Function calling via Responses API"
+      ],
+      "rates": {
+        "input": 2,
+        "cached": 0.1,
+        "output": 10,
+        "date": "2026-11-27",
+        "limit": 272000
+      },
+      "notes": "The documented API family matches the submitted name. The model snapshot and API billing route for this benchmark run were not recorded. The estimator uses standard short-context text rates.",
+      "sources": [
+        [
+          "Model documentation",
+          "https://developers.openai.com/api/docs/models/gpt-6.1-sol"
+        ],
+        [
+          "API pricing",
+          "https://developers.openai.com/api/docs/pricing"
+        ]
+      ]
+    },
+    "chatgpt-6-1-terra": {
+      "apiId": "gpt-6.1-terra",
+      "contextWindow": 1050000,
+      "maxOutput": 128000,
+      "modalities": [
+        "Text input",
+        "Image input",
+        "Text output"
+      ],
+      "knowledgeCutoff": "June 1, 2026",
+      "tools": [
+        "Function calling via Responses API"
+      ],
+      "rates": {
+        "input": 1,
+        "cached": 0.05,
+        "output": 5,
+        "date": "2026-11-27",
+        "limit": 272000
+      },
+      "notes": "The documented API family matches the submitted name. The model snapshot and API billing route for this benchmark run were not recorded. The estimator uses standard short-context text rates.",
+      "sources": [
+        [
+          "Model documentation",
+          "https://developers.openai.com/api/docs/models/gpt-6.1-terra"
+        ],
+        [
+          "API pricing",
+          "https://developers.openai.com/api/docs/pricing"
+        ]
+      ]
+    },
+    "chatgpt-6-2-sol": {
+      "apiId": "gpt-6.2-sol",
+      "contextWindow": 1050000,
+      "maxOutput": 128000,
+      "modalities": [
+        "Text input",
+        "Image input",
+        "Text output"
+      ],
+      "knowledgeCutoff": "June 1, 2026",
+      "tools": [
+        "Function calling via Responses API"
+      ],
+      "rates": {
+        "input": 2,
+        "cached": 0.1,
+        "output": 10,
+        "date": "2026-11-27",
+        "limit": 272000
+      },
+      "notes": "The documented API family matches the submitted name. The model snapshot and API billing route for this benchmark run were not recorded. The estimator uses standard short-context text rates.",
+      "sources": [
+        [
+          "Model documentation",
+          "https://developers.openai.com/api/docs/models/gpt-6.2-sol"
+        ],
+        [
+          "API pricing",
+          "https://developers.openai.com/api/docs/pricing"
+        ]
+      ]
+    },
+    "claude-haiku-5-5-max": {
+      "apiId": "claude-haiku-5-5",
+      "contextWindow": 1000000,
+      "maxOutput": 128000,
+      "modalities": [
+        "Text input",
+        "Image input",
+        "Text output"
+      ],
+      "knowledgeCutoff": "June 2026",
+      "releaseDate": "2026-10-07",
+      "tools": [
+        "Tool use",
+        "Adaptive thinking"
+      ],
+      "rates": {
+        "input": 0.1,
+        "cached": 0.01,
+        "output": 0.5,
+        "date": "2026-11-27",
+        "limit": 100000,
+        "tiers": [
+          {
+            "name": "Over 100K prompt tokens",
+            "input": 0.5,
+            "cached": 0.05,
+            "output": 2.5
+          }
+        ]
+      },
+      "notes": "The documented API family matches the submitted name. The model snapshot and API billing route for this benchmark run were not recorded.",
+      "sources": [
+        [
+          "Claude model overview",
+          "https://platform.claude.com/docs/en/models/haiku-5-5/overview"
+        ]
+      ]
+    },
+    "claude-opus-5-5-medium-agy": {
+      "apiId": "claude-opus-5-5",
+      "contextWindow": 1000000,
+      "maxOutput": 128000,
+      "modalities": [
+        "Text input",
+        "Image input",
+        "Text output"
+      ],
+      "knowledgeCutoff": "June 2026",
+      "releaseDate": "2026-09-22",
+      "tools": [
+        "Tool use",
+        "Adaptive thinking"
+      ],
+      "rates": {
+        "input": 4,
+        "cached": 0.2,
+        "output": 20,
+        "date": "2026-11-27",
+        "tiers": [
+          {
+            "name": "Batch baseline",
+            "input": 2,
+            "output": 10
+          }
+        ]
+      },
+      "notes": "The documented API family matches the submitted name. The model snapshot and API billing route for this benchmark run were not recorded.",
+      "sources": [
+        [
+          "Claude model overview",
+          "https://platform.claude.com/docs/en/models/opus-5-5/overview"
+        ]
+      ]
+    },
+    "claude-opus-5-5-medium-kiro": {
+      "apiId": "claude-opus-5-5",
+      "contextWindow": 1000000,
+      "maxOutput": 128000,
+      "modalities": [
+        "Text input",
+        "Image input",
+        "Text output"
+      ],
+      "knowledgeCutoff": "June 2026",
+      "releaseDate": "2026-09-22",
+      "tools": [
+        "Tool use",
+        "Adaptive thinking"
+      ],
+      "rates": {
+        "input": 4,
+        "cached": 0.2,
+        "output": 20,
+        "date": "2026-11-27",
+        "tiers": [
+          {
+            "name": "Batch baseline",
+            "input": 2,
+            "output": 10
+          }
+        ]
+      },
+      "notes": "The documented API family matches the submitted name. The model snapshot and API billing route for this benchmark run were not recorded.",
+      "sources": [
+        [
+          "Claude model overview",
+          "https://platform.claude.com/docs/en/models/opus-5-5/overview"
+        ]
+      ]
+    },
+    "gemini-3-8-flash-high": {
+      "apiId": "gemini-3.8-flash",
+      "contextWindow": 1048576,
+      "maxOutput": 65536,
+      "modalities": [
+        "Text input",
+        "Image input",
+        "Text output"
+      ],
+      "notes": "The documented API family matches the submitted name. The model snapshot and API billing route for this benchmark run were not recorded. Published output limit.",
+      "sources": [
+        [
+          "Google Cloud model documentation",
+          "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-8-flash"
+        ]
+      ]
+    },
+    "gemini-4-neon-high": {
+      "apiId": "gemini-4-neon",
+      "contextWindow": 1048576,
+      "maxOutput": 1048576,
+      "modalities": [
+        "Text input",
+        "Image input",
+        "Text output"
+      ],
+      "notes": "The documented API family matches the submitted name. The model snapshot and API billing route for this benchmark run were not recorded. Long decodes share the context budget. One foreground segment is limited to 65,536 output tokens.",
+      "sources": [
+        [
+          "Google Cloud model documentation",
+          "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-neon"
+        ]
+      ]
+    },
+    "gemini-4-hydrogen-max-ai-studio": {
+      "apiId": "gemini-4-hydrogen",
+      "contextWindow": 1048576,
+      "maxOutput": 1048576,
+      "modalities": [
+        "Text input",
+        "Image input",
+        "Text output"
+      ],
+      "notes": "The documented API family matches the submitted name. The model snapshot and API billing route for this benchmark run were not recorded. Long decodes share the context budget. One foreground segment is limited to 65,536 output tokens.",
+      "sources": [
+        [
+          "Google Cloud model documentation",
+          "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-hydrogen"
+        ]
+      ]
+    },
+    "gemini-4-carbon-medium": {
+      "apiId": "gemini-4-carbon",
+      "contextWindow": 1048576,
+      "maxOutput": 1048576,
+      "modalities": [
+        "Text input",
+        "Image input",
+        "Text output"
+      ],
+      "notes": "The documented API family matches the submitted name. The model snapshot and API billing route for this benchmark run were not recorded. Long decodes share the context budget. Carbon is limited to 32,768 output tokens on a non-streaming foreground request.",
+      "sources": [
+        [
+          "Google Cloud model documentation",
+          "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/get-started-with-gemini-4"
+        ]
+      ]
+    }
+  },
+  "providers": {
+    "meta": [
+      [
+        "Meta AI research",
+        "https://ai.meta.com/research/"
+      ]
+    ],
+    "zai": [
+      [
+        "Z.ai API model documentation",
+        "https://docs.z.ai/"
+      ]
+    ],
+    "qoder": [
+      [
+        "Qoder documentation",
+        "https://docs.qoder.com/"
+      ]
+    ]
+  },
+  "histories": [],
+  "plans": [],
+  "community": [],
+  "posts": [
+    {
+      "id": "reading-run-evidence",
+      "title": "How to read run evidence",
+      "date": "2026-11-27",
+      "summary": "Understand what a screenshot, token total, and reported cost tell you.",
+      "paragraphs": [
+        "Every run links to the original submitted website and its source. A screenshot is a record of the rendered page. The replay lets you inspect interaction and behavior.",
+        "Token totals must come from a provider or benchmark harness. An API price estimate is separate from measured spend and from subscription access.",
+        "A run can be previewable while remaining ungraded. Qualification and public scores require a documented review."
+      ]
+    },
+    {
+      "id": "website-benchmark-catalog",
+      "title": "The AirPods Max benchmark catalog",
+      "date": "2026-11-27",
+      "summary": "Browse the first collection and compare the submitted websites.",
+      "paragraphs": [
+        "The catalog presents the existing AirPods Max submissions with permanent result links, provider model references and dependency manifests when available.",
+        "Use Compare to load up to three previews, change viewport size, swap their order, and share the resulting selection."
+      ]
+    }
+  ]
+}
