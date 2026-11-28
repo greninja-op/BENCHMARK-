@@ -2,15 +2,5 @@
   "framework": null,
   "buildCommand": null,
   "installCommand": null,
-  "outputDirectory": "dist",
-  "rewrites": [
-    {
-      "source": "/assets/:path*",
-      "destination": "https://benchmark-fieldnotes-nsxoy6tmx-greninja-op1.vercel.app/assets/:path*"
-    },
-    {
-      "source": "/previews/:path*",
-      "destination": "https://benchmark-fieldnotes-nsxoy6tmx-greninja-op1.vercel.app/previews/:path*"
-    }
-  ]
+  "outputDirectory": "dist"
 }

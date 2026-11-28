@@ -39,17 +39,17 @@ export function configureExport(q,c,notice){
   function draw(progress=1){
     const [W,H]=formats[fmt.value]||formats.wide;
     if(form.width!==W||form.height!==H){form.width=W;form.height=H;}
-    const ctx=form.getContext('2d');ctx.fillStyle='#0e222a';ctx.fillRect(0,0,W,H);
-    ctx.fillStyle='#a6efdf';ctx.font='600 23px system-ui';ctx.fillText('Benchmark Studio',38,49);
-    ctx.fillStyle='#eefbfa';ctx.font='650 43px system-ui';ctx.fillText(modeList.find(([id])=>id===type.value)?.[1]||'Results',38,105);
+    const ctx=form.getContext('2d');ctx.fillStyle='#20201e';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#ff927d';ctx.font='600 23px system-ui';ctx.fillText('Benchmark Studio',38,49);
+    ctx.fillStyle='#f7f6f2';ctx.font='650 43px system-ui';ctx.fillText(modeList.find(([id])=>id===type.value)?.[1]||'Results',38,105);
     const chosen=keys.map(id=>items.find(i=>i.key===id)).filter(Boolean);
-    if(!chosen.length){ctx.fillStyle='#a8bec4';ctx.font='24px system-ui';ctx.fillText('Select results to include',38,168);return;}
+    if(!chosen.length){ctx.fillStyle='#d5d1c8';ctx.font='24px system-ui';ctx.fillText('Select results to include',38,168);return;}
     const cols=type.value==='design'?(W>1000?Math.min(3,chosen.length):Math.min(2,chosen.length)):1;
     const rows=Math.ceil(chosen.length/cols), pad=38, gap=12, tw=(W-2*pad-gap*(cols-1))/cols, th=Math.min(type.value==='design'?430:120,(H-165-gap*(rows-1))/rows);
     chosen.forEach((item,i)=>{
       const x=pad+(i%cols)*(tw+gap),y=138+Math.floor(i/cols)*(th+gap);
       ctx.globalAlpha=Math.max(.05,Math.min(1,progress*5-i*.23));
-      ctx.fillStyle='#18353e';ctx.fillRect(x,y,tw,th);
+      ctx.fillStyle='#383631';ctx.fillRect(x,y,tw,th);
       const picture=images.get(item.image);
       const mediaHeight=type.value==='design'?Math.max(0,th-80):0;
       if(picture&&mediaHeight>0){
@@ -58,9 +58,9 @@ export function configureExport(q,c,notice){
         const w=picture.naturalWidth*scale,h=picture.naturalHeight*scale;
         ctx.drawImage(picture,x+(tw-w)/2,y+(mediaHeight-h)/2,w,h);ctx.restore();
       }
-      ctx.fillStyle='#eefbfa';ctx.font='600 23px system-ui';wrapped(ctx,item.name,x+15,y+mediaHeight+28,tw-30,1);
-      ctx.fillStyle='#a8bec4';ctx.font='17px system-ui';wrapped(ctx,item.note,x+15,y+mediaHeight+54,tw-30,1);
-      if(type.value==='leaderboard'&&item.score!=null){ctx.fillStyle='#a6efdf';ctx.fillRect(x+15,y+th-7,(tw-30)*item.score/100*Math.min(1,progress*2),3);}
+      ctx.fillStyle='#f7f6f2';ctx.font='600 23px system-ui';wrapped(ctx,item.name,x+15,y+mediaHeight+28,tw-30,1);
+      ctx.fillStyle='#d5d1c8';ctx.font='17px system-ui';wrapped(ctx,item.note,x+15,y+mediaHeight+54,tw-30,1);
+      if(type.value==='leaderboard'&&item.score!=null){ctx.fillStyle='#ff927d';ctx.fillRect(x+15,y+th-7,(tw-30)*item.score/100*Math.min(1,progress*2),3);}
     });
     ctx.globalAlpha=1;
   }

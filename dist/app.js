@@ -13,8 +13,8 @@ const opt = (value,label,on) => '<option value="'+esc(value)+'" '+(value===on?'s
 const btn = (text,action,kind='',id='') => '<button class="btn '+kind+'" type="button" data-action="'+action+'" data-id="'+esc(id)+'">'+esc(text)+'</button>';
 const link = (text,url,kind='') => '<a class="btn '+kind+'" href="'+esc(url)+'">'+esc(text)+'</a>';
 const external = (text,url) => url?'<a class="btn ghost" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(text)+'</a>':'';
-const intro = (title,description='') => '<div class="intro"><h1>'+esc(title)+'</h1>'+(description?'<p>'+esc(description)+'</p>':'')+'</div>';
-const head = (title, description='',action='') => '<div class="head"><div><h2>'+esc(title)+'</h2>'+(description?'<p>'+esc(description)+'</p>':'')+'</div>'+action+'</div>';
+const intro = (title,description='') => '<div class="page-intro"><div><h1>'+esc(title)+'</h1>'+(description?'<p>'+esc(description)+'</p>':'')+'</div></div>';
+const head = (title, description='',action='') => '<div class="section-heading"><div><h2>'+esc(title)+'</h2>'+(description?'<p>'+esc(description)+'</p>':'')+'</div>'+action+'</div>';
 const notice = message => '<div class="notice"><p>'+esc(message)+'</p></div>';
 const group = (title, body) => '<section class="panel"><h2>'+esc(title)+'</h2>'+body+'</section>';
 const tiles = values => '<div class="tiles">'+map(values,([title,value])=>'<div class="tile"><span>'+esc(title)+'</span><strong>'+esc(value)+'</strong></div>')+'</div>';
@@ -42,15 +42,14 @@ const renderRunLink = entry => '<a class="text-link" href="'+href('run',runKey(e
 const ratingKey = entry => JSON.stringify([catalog.repo.toLowerCase(),entry.id]);
 const score = entry => ratings[ratingKey(entry)] ?? null;
 const modelLink = entry => '<a class="text-link" href="'+href('models',modelKey(entry))+'">'+esc(entry.model)+'</a>';
-const evidenceLink = () => external('Source repository',safe('https://github.com/'+catalog.repo));
 let catalog = preserve(read('catalog',original,true));
 const ratings = read('ratings',{},true);
-let selected = [], filter={search:'',vendor:'',sort:'model',layout:read('layout','grid')}, current='', phone=false;
+let selected = [], filter={search:'',vendor:'',sort:'model',layout:read('layout',read('list',true,true)?'list':'grid')}, current='', phone=false;
 let toastTimer;
 const loaded = new Set();
 const theme = matchMedia('(prefers-color-scheme:light)');
 const themeNames={dark:'Dark',light:'Light',system:'System'};
-function applyTheme(){const prefs=read('theme','system');document.documentElement.dataset.theme=prefs==='system'?(theme.matches?'light':'dark'):prefs;}
+function applyTheme(){const prefs=read('appearance','light');document.documentElement.dataset.theme=prefs==='system'?(theme.matches?'light':'dark'):prefs;}
 applyTheme(); theme.addEventListener('change',applyTheme);
 function preserve(data) {
   if(!Array.isArray(data?.entries)||typeof data.repo!=='string') return original;
@@ -72,15 +71,18 @@ function route(){
     return {name:({showcase:'gallery',leaderboard:'leaderboard',main:'home',content:'home'}[name]||name||'home'),id:decodeURIComponent(id||''),q:new URLSearchParams(search)};
   }catch{return {name:'home',id:'',q:new URLSearchParams()};}
 }
-const sections=[
-  ['Explore',[['home','Overview','logo'],['gallery','Design Bench','grid'],['leaderboard','Leaderboard','chart'],['models','Models','layers'],['compare','Compare','compare']]],
-  ['Research',[['history','Nerf Bench','chart'],['usage','Usage Bench','chart'],['prompts','Prompts','code'],['journal','Journal','list']]],
-  ['Workspace',[['export','Export','desktop'],['settings','Settings','settings']]]
-];
+const workspace=[['gallery','Showcase','grid'],['compare','Compare','compare'],['leaderboard','Leaderboard','chart'],['settings','Settings','settings']];
+const research=[['models','Models','layers'],['prompts','Prompts','code'],['history','Model history','chart'],['usage','Plan limits','layers'],['journal','Journal','list'],['export','Export','desktop']];
 function nav(active){
-  const core=sections[0][1], extra=sections.slice(1).flatMap(([,links])=>links);
-  const navLink=([name,title])=>'<a href="'+href(name)+'" '+(active===name?'aria-current="page"':'')+'>'+esc(title)+'</a>';
-  $('#topbar').innerHTML='<a class="brand" href="#/home">'+icon('logo')+'<span>Benchmark Studio</span></a><nav class="primary-nav" aria-label="Primary">'+map(core,navLink)+'</nav><details class="more-nav"><summary>More</summary><nav aria-label="Other pages">'+map(extra,navLink)+evidenceLink()+'</nav></details><select id="theme" aria-label="Site appearance">'+map(Object.entries(themeNames),([id,label])=>opt(id,label,read('theme','system')))+'</select>';
+  const source=safe('https://github.com/'+catalog.repo);
+  const navLink=([name,title,graphic])=>'<a class="nav-link" href="'+href(name)+'" '+(active===name?'aria-current="page"':'')+'>'+icon(graphic)+esc(title)+'</a>';
+  const more=$('#research-nav')?.open || research.some(([name])=>name===active);
+  $('#sidebar').innerHTML='<a class="brand" href="#/home"><span class="brand-icon">'+icon('logo')+'</span><span>Benchmark <span class="brand-secondary">Studio</span></span></a>'+
+    '<nav aria-label="Workspace"><p class="nav-label">Workspace</p>'+map(workspace,navLink)+'</nav>'+
+    '<details id="research-nav" class="research-nav" '+(more?'open':'')+'><summary>More tools</summary><nav aria-label="More tools">'+map(research,navLink)+'</nav></details>'+
+    '<div class="sidebar-bottom"><a href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">'+icon('github')+'<span>'+esc(catalog.repo)+'<small>GitHub source</small></span></a></div>';
+  const title=[...workspace,...research].find(([name])=>name===active)?.[1]||({method:'Methodology',privacy:'Privacy'}[active]||'Showcase');
+  $('#topbar').innerHTML='<div class="breadcrumb"><span>Workspace</span>'+icon('chevron-right')+'<strong>'+esc(title)+'</strong></div><a class="button small github-top" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">'+icon('github')+' Source repository</a>';
 }
 const groups = () => [...new Set(catalog.entries.map(entry=>entry.prompt))];
 function findEntries(id){return catalog.entries.filter(entry=>entry.prompt===id);}
@@ -88,61 +90,74 @@ const previewable = entry => Boolean(safe(entry.live||entry.inline||entry.full))
 function cover(entry,title=''){
   return asset(entry)?'<img src="'+esc(asset(entry))+'" loading="lazy" alt="'+esc(title||entry.model+' website screenshot')+'">':'<span class="missing">Screenshot unavailable</span>';
 }
-function suiteCards(){
-  return '<div class="grid">'+map(groups(),id=>{const entries=findEntries(id), info=brief(id); const shot=entries.find(asset);
-    return '<article class="card"><a class="cover" href="'+href('gallery',id)+'" aria-label="'+esc('Open '+info.title)+'">'+(shot?cover(shot,info.title+' benchmark screenshot'):'<span class="missing">No screenshot</span>')+'</a><div class="card-body"><h3><a href="'+href('gallery',id)+'">'+esc(info.title)+'</a></h3><p>'+esc(info.summary)+'</p><div class="row">'+'<p>'+entries.length+' runs · '+entries.filter(previewable).length+' replayable</p>'+'</div></div></article>';
-  })+'</div>';
-}
 function home(){
-  const main=groups()[0], info=main?brief(main):null, entries=catalog.entries;
-  const runs=main?findEntries(main):[];
-  const lead=runs.find(e=>e.model.includes('6.2 Sol')&&asset(e))||runs.find(asset);
-  const series=runs.filter(e=>e!==lead&&asset(e)).slice(0,3);
-  const measured=entries.filter(e=>runEvidence(e).usage?.total!=null).length;
-  const feature=info?'<section class="feature"><div class="feature-main">'+(lead?'<a class="feature-image" href="'+href('run',runKey(lead))+'"><img src="'+esc(asset(lead))+'" alt="'+esc(lead.model+' website screenshot')+'" fetchpriority="high"></a>':'')+
-    '<div class="feature-caption"><div><h2><a href="'+href('gallery',main)+'">'+esc(info.title)+'</a></h2><p>'+esc(info.summary)+'</p></div>'+link('Open benchmark',href('gallery',main),'primary')+'</div></div>'+
-    '<div class="feature-side"><h2>More runs</h2>'+map(series,e=>'<a href="'+href('run',runKey(e))+'">'+cover(e)+'<span><strong>'+esc(e.model)+'</strong><span>'+esc(provider(e))+'</span></span></a>')+'<a class="feature-all" href="'+href('gallery',main)+'">All '+runs.length+' results</a></div></section>':notice('Connect a repository to publish a benchmark.');
-  return '<div class="masthead">'+intro('Website benchmarks','Explore the sites each model built from the same brief.')+
-    '<p class="masthead-count">'+entries.length+' runs · '+new Set(entries.map(provider)).size+' providers</p></div>'+feature+
-    head('Research and scoring','Inspect measurements and track how results change.')+
-    '<div class="research-list"><a href="'+href('leaderboard')+'"><strong>Leaderboard</strong><span>Published results, personal ratings and qualification coverage.</span></a><a href="'+href('models')+'"><strong>Model directory</strong><span>Provider specifications and '+measured+' runs with measured token totals.</span></a><a href="'+href('history')+'"><strong>Nerf Bench</strong><span>Compare dated model observations with a baseline.</span></a><a href="'+href('usage')+'"><strong>Usage Bench</strong><span>Track observed subscription allowances.</span></a></div>'+
-    (groups().length>1?head('All benchmarks')+suiteCards():'');
+  return gallery('',new URLSearchParams());
 }
 function filterEntries(entries){
   return entries.filter(e=>(!filter.vendor||e.provider===filter.vendor)&&(!filter.search||[e.model,provider(e),runEvidence(e).apiId||''].join(' ').toLowerCase().includes(filter.search.toLowerCase().trim()))).sort((a,b)=>{
     const ea=runEvidence(a),eb=runEvidence(b);
+    if(filter.sort==='personal') return (score(b)??-1)-(score(a)??-1);
     if(filter.sort==='score') return (publicScore(b)??-1)-(publicScore(a)??-1);
     if(filter.sort==='time') return (ea.elapsedMs??Infinity)-(eb.elapsedMs??Infinity)||a.model.localeCompare(b.model);
     if(filter.sort==='cost') return (ea.cost?.currency==='USD'?ea.cost.amount:Infinity)-(eb.cost?.currency==='USD'?eb.cost.amount:Infinity)||a.model.localeCompare(b.model);
     return a.model.localeCompare(b.model,undefined,{numeric:true});
   });
 }
-function toolbar(entries){
-  const options=[...new Map(entries.map(e=>[e.provider,provider(e)])).entries()].sort((a,b)=>a[1].localeCompare(b[1]));
-  return '<div class="toolbar"><input id="search" type="search" placeholder="Search by model, provider or ID" aria-label="Search runs" value="'+esc(filter.search)+'"><select id="vendor" aria-label="Provider">'+opt('','All providers',filter.vendor)+map(options,([id,label])=>opt(id,label,filter.vendor))+'</select><select id="sort" aria-label="Sort runs">'+map([['model','Model name'],['score','Public score'],['time','Generation time'],['cost','Recorded USD cost']],([id,label])=>opt(id,label,filter.sort))+'</select><select id="layout" aria-label="Gallery layout">'+opt('grid','Grid',filter.layout)+opt('list','List',filter.layout)+'</select></div>';
+function searchField(id,placeholder='Search models or providers'){
+  return '<label class="search">'+icon('search')+'<input id="'+id+'" type="search" aria-label="'+placeholder+'" placeholder="'+placeholder+'" value="'+esc(filter.search)+'"></label>';
+}
+function providerOptions(entries,active){
+  const options=[...new Map(entries.map(e=>[e.provider,provider(e)]))].sort((a,b)=>a[1].localeCompare(b[1]));
+  return opt('','All providers',active)+map(options,([id,label])=>opt(id,label,active));
+}
+function toolbar(entries, showLayout){
+  return '<div class="toolbar">'+searchField('search')+'<select id="vendor" aria-label="Provider">'+providerOptions(entries,filter.vendor)+'</select>'+
+    '<select id="sort" aria-label="Sort runs">'+map([['model','Model name'],['personal','Highest rated'],['score','Published score'],['time','Generation time'],['cost','Recorded USD cost']],([id,label])=>opt(id,label,filter.sort))+'</select>'+
+    (showLayout?'<div class="segment" aria-label="Gallery layout">'+map(['grid','list'],mode=>'<button type="button" data-action="layout" data-id="'+mode+'" aria-label="'+(mode==='grid'?'Grid layout':'List layout')+'" aria-pressed="'+(filter.layout===mode)+'">'+icon(mode)+'</button>')+'</div>':'')+'</div>';
 }
 const statePill = e => pill(labelStatus(e.status),e.status==='qualified'?'good':/failed|disqualified/.test(e.status)?'bad':'');
 const evidenceCost = e => e.cost&&e.cost.currency ? money(e.cost.amount,e.cost.currency) : 'Not recorded';
-function runCard(entry){
-  const e=runEvidence(entry),id=runKey(entry);
-  return '<article class="card"><a class="cover" href="'+href('run',id)+'" aria-label="'+esc('Open '+entry.model)+'">'+cover(entry)+'</a><div class="card-body"><div class="row spread"><span class="small muted">'+esc(provider(entry))+'</span>'+statePill(e)+'</div><h3><a href="'+href('run',id)+'">'+esc(entry.model)+'</a></h3><p>'+esc(e.usage?.total!=null?numerical(e.usage.total)+' tokens':e.elapsedMs!=null?duration(e.elapsedMs)+' generation':'Usage not recorded')+(e.cost?' · '+esc(evidenceCost(e)):'')+'</p><div class="row">'+link('View run',href('run',id))+btn(selected.includes(id)?'Remove':'Compare','select',selected.includes(id)?'primary':'ghost',id)+'</div></div></article>';
+function modelIdentity(entry,url=href('run',runKey(entry))){
+  const logo=safe(entry.logo)||(providers[entry.provider]?.[1]?'/studio-assets/providers/'+providers[entry.provider][1]+'.svg':'');
+  return '<div class="card-title"><span class="provider-icon"><span aria-hidden="true">'+esc(provider(entry).slice(0,2).toUpperCase())+'</span>'+(logo?'<img src="'+esc(logo)+'" alt="" width="18" height="18">':'')+'</span><div class="model-text"><strong><a href="'+url+'">'+esc(entry.model)+'</a></strong><p>'+esc(provider(entry))+'</p></div></div>';
 }
+function meter(value,label){
+  return '<meter min="0" max="100" value="'+(value??0)+'" aria-label="'+esc(label)+'"></meter>';
+}
+function scoreline(value,label='Rating',fallback='Unrated'){
+  return '<div class="card-rating"><div class="score-line"><span>'+label+'</span><strong>'+esc(value??fallback)+'</strong></div>'+meter(value,value==null?fallback:label+' '+value+' out of 100')+'</div>';
+}
+function runCard(entry){
+  const id=runKey(entry), live=previewable(entry), on=selected.includes(id);
+  return '<article class="card"><div class="browser-window"><button class="card-image" type="button" data-action="quick-preview" data-id="'+esc(id)+'" aria-label="'+esc('Preview '+entry.model)+'">'+cover(entry)+(live?'<span class="card-live"><i class="live-dot"></i>Live</span>':'')+'</button></div>'+
+    '<div class="card-body"><div class="entry-header">'+modelIdentity(entry)+'<button class="select-entry" type="button" data-action="select" data-id="'+esc(id)+'" aria-pressed="'+on+'" aria-label="'+esc((on?'Remove ':'Compare ')+entry.model)+'">'+icon(on?'check':'plus')+'</button></div>'+
+    scoreline(score(entry))+'<div class="card-actions">'+btn(live?'Preview':'Details','quick-preview','',id)+btn('Rate','quick-rate','',id)+'</div></div></article>';
+}
+function activeBrief(id){return id||groups()[0];}
 function visibleRows(id){
   const entries=filterEntries(findEntries(id));
-  const tab=route().q.get('tab');
-  const count='<p class="small" aria-live="polite">'+entries.length+' of '+findEntries(id).length+' runs</p>';
-  if(tab==='results') return count+table(['Model','Qualification','Published score','Tokens','Elapsed','Recorded cost','Personal'],entries.map(entry=>{
+  const count=$('#result-count');
+  if(count)count.textContent=entries.length+' of '+findEntries(id).length+' submissions';
+  if(route().q.get('tab')==='results') return table(['Model','Qualification','Published score','Tokens','Elapsed','Recorded cost','Personal'],entries.map(entry=>{
     const e=runEvidence(entry);
     return [renderRunLink(entry),statePill(e),esc(numerical(publicScore(entry))),esc(numerical(e.usage?.total)),esc(duration(e.elapsedMs)),esc(evidenceCost(e)),esc(score(entry)??'Unrated')];
   }));
-  return count+(entries.length?'<div class="grid '+(filter.layout==='list'?'list':'')+'">'+map(entries,runCard)+'</div>':notice('No matching runs.'));
+  return entries.length?'<div class="gallery '+(filter.layout==='list'?'list':'')+'">'+map(entries,runCard)+'</div>':notice('No matching runs.');
 }
 function gallery(id,q){
-  if(!id) return intro('Design Bench','Browse the website briefs and discover what each model submitted.')+suiteCards();
-  if(!groups().includes(id)) return missing('Benchmark');
-  const info=brief(id),t=q.get('tab')||'gallery';
-  return intro(info.title,info.summary,'Design Bench')+'<div class="tabs" aria-label="Benchmark views">'+map([['gallery','Gallery'],['results','Results'],['prompt','Prompt']],([value,label])=>'<a class="tab" '+(t===value?'aria-current="page"':'')+' href="'+href('gallery',id,{tab:value})+'">'+label+'</a>')+link('All benchmarks',href('gallery'))+link('Export',href('export','',{brief:id,mode:'design'}))+'</div>'+
-    (t==='prompt'?promptPanel(id,info):toolbar(findEntries(id))+'<div class="stack" id="results">'+visibleRows(id)+'</div>');
+  id=activeBrief(id);
+  if(!id)return intro('Website benchmarks','Explore how different models respond to the same website brief.')+link('Connect a repository',href('settings'));
+  if(!groups().includes(id))return missing('Benchmark');
+  const info=brief(id), entries=findEntries(id), tab=q.get('tab')||'gallery';
+  const image=id==='airpods max'&&catalog.repo.toLowerCase()===original.repo.toLowerCase()?'/studio-assets/original-hero.jpg':asset(entries.find(asset)||{});
+  const metric=(key,value,label)=>'<span>'+icon(key)+value+' '+label+'</span>';
+  const hero='<section class="hero"><div class="hero-copy"><p class="eyebrow">Benchmark brief</p><h2>'+esc(info.title)+'</h2><p>'+esc(info.summary)+'</p><div class="hero-meta">'+metric('layers',entries.length,'submissions')+metric('play',entries.filter(previewable).length,'live')+metric('grid',new Set(entries.map(provider)).size,'providers')+'</div></div><div class="hero-media">'+(image?'<img src="'+esc(image)+'" alt="'+esc(info.title+' website preview')+'">':'')+'</div></section>';
+  const switcher=groups().length>1?'<select id="brief-select" aria-label="Select benchmark">'+map(groups(),key=>opt(key,brief(key).title,id))+'</select>':'';
+  const actions='<div class="tabs" aria-label="Benchmark views">'+map([['gallery','Gallery'],['results','Results'],['prompt','Prompt']],([value,label])=>'<a class="tab" '+(tab===value?'aria-current="page"':'')+' href="'+href('gallery',id,{tab:value})+'">'+label+'</a>')+link('Export',href('export','',{brief:id,mode:'design'}))+'</div>';
+  return intro('Website benchmarks','Explore how different models respond to the same website brief.')+switcher+hero+
+    '<div class="section-heading"><div><h2>'+(tab==='prompt'?'Benchmark prompt':tab==='results'?'Published results':'Submissions')+'</h2>'+(tab==='gallery'?'<p>Open a preview, add a rating, or select up to three to compare.</p>':'')+'</div><span class="count" id="result-count" aria-live="polite">'+(tab==='prompt'?'':entries.length+' of '+entries.length+' submissions')+'</span></div>'+
+    '<div class="gallery-controls">'+(tab==='prompt'?'':toolbar(entries,tab==='gallery'))+actions+'</div>'+
+    (tab==='prompt'?promptPanel(id,info):'<div id="results">'+visibleRows(id)+'</div>');
 }
 function promptPanel(id,info){
   return '<div class="stack">'+tiles([['Revision',info.revision||'Not recorded'],['Source',info.provenance||'Brief summary only']])+group('Prompt text',(info.prompt?'<pre class="prompt">'+esc(info.prompt)+'</pre><div class="row">'+btn('Copy prompt','copy-prompt','',id)+external('Prompt source',safe(info.source))+'</div>':notice('No full prompt is attached.')))+(Array.isArray(info.criteria)?group('Acceptance criteria','<ul>'+map(info.criteria,item=>'<li>'+esc(item)+'</li>')+'</ul>'):'')+'</div>';
@@ -175,23 +190,30 @@ function compare(q){
     return '<article class="panel"><div class="row spread"><h2>'+renderRunLink(entry)+'</h2>'+btn('Remove','remove-compare','',id)+'</div><p>'+esc(brief(entry.prompt).title)+' · '+esc(provider(entry))+'</p>'+preview(entry,id,true)+tiles([['Outcome',labelStatus(e.status)],['Public score',numerical(publicScore(entry))],['Personal',score(entry)??'Unrated'],['Tokens',numerical(e.usage?.total)],['Elapsed',duration(e.elapsedMs)],['Cost',evidenceCost(e)]])+'</article>';
   })+'</div>';
 }
-function leaderboard(id,q){
-  const tab=q.get('axis')||'overall', scope=id||'', personal=tab==='personal', matrix=tab==='matrix';
-  const pool=scope?findEntries(scope):catalog.entries;
+function leaderboardRows(pool,tab,providerFilter){
+  const measured=entry=>tab==='personal'?score(entry):publicScore(entry,tab);
   const models=aggregate(pool);
-  const measured=entry=>personal?score(entry):publicScore(entry,tab);
-  const winners=models.map(m=>({...m.entries.reduce((best,e)=>(measured(e)??-1)>(measured(best)??-1)?e:best,m.entries[0]),_sample:m.entries}));
-  const providerFilter=q.get('provider')||'';
-  const ranking=ranks(winners,measured).filter(r=>!providerFilter||r.entry.provider===providerFilter);
-  const tabs=[...axes,['personal','Personal'],['matrix','Coverage']];
-  return intro('Leaderboard','Rank each model by its best eligible run for the selected dimension. Personal ratings are stored in this browser.')+
-    '<div class="toolbar"><label>Benchmark <select id="scope">'+opt('','All benchmarks',scope)+map(groups(),key=>opt(key,brief(key).title,scope))+'</select></label><label>Provider <select id="board-provider">'+opt('','All providers',providerFilter)+map([...new Set(pool.map(e=>e.provider))],v=>opt(v,providers[v]?.[0]||v,providerFilter))+'</select></label>'+link('Export leaderboard',href('export','',{mode:'leaderboard',axis:tab,brief:scope}))+'</div>'+
-    '<div class="tabs" aria-label="Leaderboard metric">'+map(tabs,([key,label])=>'<a class="tab" '+(key===tab?'aria-current="page"':'')+' href="'+href('leaderboard',scope,{axis:key,...(providerFilter?{provider:providerFilter}:{})})+'">'+label+'</a>')+'</div>'+
-    (matrix?table(['Model',...groups().map(id=>brief(id).title),'Qualified / attempted'],models.filter(m=>!providerFilter||m.entries[0].provider===providerFilter).map(m=>[modelLink(m.entries[0]),...groups().map(id=>{
-      const matching=m.entries.filter(e=>e.prompt===id);return matching.length?map(matching,e=>'<a href="'+href('run',runKey(e))+'">'+statePill(runEvidence(e))+'</a>'):'Unattempted';
-    }),m.entries.filter(e=>runEvidence(e).status==='qualified').length+' / '+m.entries.filter(e=>runEvidence(e).status!=='unattempted').length])):
-    ((ranking.some(r=>r.score!=null)?'':notice(personal?'No personal ratings yet. Rate a run from its details page.':'Published scores will appear when runs have a qualification decision and a recorded rubric.'))+
-    table(['Rank','Model','Provider','Score','Coverage','Sample run'],ranking.map(({entry,score:rating,rank})=>[rank??'—',modelLink(entry),esc(provider(entry)),rating==null?'Unranked':esc(numerical(rating))+'<div class="indicator" aria-hidden="true"><i style="width:'+rating+'%"></i></div>',esc(entry._sample.length+' runs'),'<a class="text-link" href="'+href('run',runKey(entry))+'">View run</a>']))));
+  const matches=entry=>(!providerFilter||entry.provider===providerFilter)&&[entry.model,provider(entry)].join(' ').toLowerCase().includes(filter.search.trim().toLowerCase());
+  if(tab==='matrix')return table(['Model',...groups().map(id=>brief(id).title),'Qualified / attempted'],models.filter(m=>matches(m.entries[0])).map(m=>[modelLink(m.entries[0]),...groups().map(id=>{
+    const matching=m.entries.filter(e=>e.prompt===id);return matching.length?map(matching,e=>'<a href="'+href('run',runKey(e))+'">'+statePill(runEvidence(e))+'</a>'):'Unattempted';
+  }),m.entries.filter(e=>runEvidence(e).status==='qualified').length+' / '+m.entries.filter(e=>runEvidence(e).status!=='unattempted').length]));
+  const winners=models.map(m=>m.entries.reduce((best,e)=>(measured(e)??-1)>(measured(best)??-1)?e:best));
+  const ratingCount=winners.filter(e=>measured(e)!=null).length;
+  const ranked=ranks(winners,measured).filter(r=>matches(r.entry));
+  const progress=tab==='personal'?'<div class="leader-summary"><div class="score-line"><span>Rating progress</span><strong>'+ratingCount+' / '+winners.length+'</strong></div>'+meter(winners.length?ratingCount/winners.length*100:0,'Rating progress')+'</div>':'';
+  if(!ranked.length)return progress+notice('No matching models.');
+  return progress+'<div class="leaderboard" role="table" aria-label="Model rankings"><div class="leader-row head" role="row">'+map(['Rank','Model','Score','Review'],label=>'<span role="columnheader">'+label+'</span>')+'</div>'+
+    map(ranked,({entry,score:rating,rank})=>'<div class="leader-row" role="row"><span class="rank" role="cell">'+(rank??'–')+'</span><div role="cell">'+modelIdentity(entry,href('models',modelKey(entry)))+'</div><div role="cell">'+scoreline(rating,'',tab==='personal'?'Unrated':'Unranked')+'</div><div role="cell">'+(tab==='personal'?btn('Rate','quick-rate','',runKey(entry)):link('View run',href('run',runKey(entry))))+'</div></div>')+'</div>';
+}
+function leaderboard(id,q){
+  const tab=q.get('axis')||'personal', scope=id||(groups().length===1?groups()[0]:'');
+  const pool=scope?findEntries(scope):catalog.entries, providerFilter=q.get('provider')||'';
+  const tabs=[['personal','Personal'],...axes,['matrix','Coverage']];
+  return intro('Leaderboard',tab==='personal'?'Rankings are calculated from your percentage ratings for each benchmark.':'Explore published rubric scores and qualification coverage.')+
+    '<div class="section-heading"><div><h2>'+esc(scope?brief(scope).title:'All benchmarks')+'</h2></div></div>'+
+    '<div class="toolbar">'+searchField('board-search')+'<select id="board-provider" aria-label="Provider">'+providerOptions(pool,providerFilter)+'</select>'+(groups().length>1?'<select id="scope" aria-label="Benchmark">'+opt('','All benchmarks',scope)+map(groups(),key=>opt(key,brief(key).title,scope))+'</select>':'')+'</div>'+
+    '<div class="tabs" aria-label="Leaderboard metric">'+map(tabs,([key,label])=>'<a class="tab" '+(key===tab?'aria-current="page"':'')+' href="'+href('leaderboard',scope,{axis:key,...(providerFilter?{provider:providerFilter}:{})})+'">'+label+'</a>')+link('Export',href('export','',{mode:'leaderboard',axis:tab,brief:scope}))+'</div>'+
+    '<div id="board-results">'+leaderboardRows(pool,tab,providerFilter)+'</div>';
 }
 function modelDirectory(id){
   const models=aggregate(catalog.entries);
@@ -215,7 +237,7 @@ function modelRows(models){
 }
 function history(id,q,usage=false){
   const items=usage?content.plans||[]:content.histories||[], key=usage?'amount':'score', page=usage?'usage':'history';
-  const title=usage?'Usage Bench':'Nerf Bench', description=usage?'Track each reported plan allowance against its first recorded measurement.':'Track each model’s performance against a documented baseline on the same brief.';
+  const title=usage?'Plan limits':'Model history', description=usage?'Track each reported plan allowance against its first recorded measurement.':'Track each model’s performance against a documented baseline on the same brief.';
   if(id){const item=items.find(x=>x.id===id);if(!item)return missing(usage?'Plan':'History');
     return intro(item.name,description)+link('All '+(usage?'plans':'histories'),href(page))+(usage?map(item.windows||[],w=>historySeries(w.label,w.measurements,'amount',w.unit,true)):historySeries('Recorded tests',item.measurements,'score','points')); }
   const sort=q.get('sort')||'latest';
@@ -258,7 +280,7 @@ function journal(id){
 }
 function method(){return intro('How we evaluate runs','Each public score traces to a reproducible brief and an identified result.')+'<div class="grid two">'+group('Qualification','<p>A run is qualified only after a reviewer verifies that the site starts, can be inspected, and satisfies the required brief constraints. Failed, disqualified, unattempted, and ungraded states are displayed separately.</p>')+group('Rubric v1','<ul><li>Brief adherence and required features</li><li>Visual quality and hierarchy</li><li>Interaction and accessibility</li><li>Responsiveness and performance</li><li>Completeness and robustness</li></ul><p>The overall score can be published directly or calculated as the equally weighted mean of all five recorded scores.</p>')+group('Usage and cost','<p>Use provider or harness exports for token counts. Keep the input, output, reasoning and cache categories reported by the provider. Recorded spending is distinct from API-rate estimates and subscription fees.</p>')+group('Repeat measurements','<p>A history needs dated observations with matching model identifiers, prompts and harness settings. The first valid observation is indexed to 100%. Subscription limits require an identified plan, window and unit.</p>')+'</div>';}
 function settings(){
-  return intro('Workspace settings','Connect a GitHub catalog or prepare a run record from a provider response.')+'<div class="grid two">'+group('GitHub source','<form id="repo-form" class="stack">'+field('Repository','repo','text',catalog.repo,'required')+field('Branch','branch','text',catalog.branch||'')+field('Read-only token for private repositories','token','password','','autocomplete="off"')+'<div class="row"><button class="btn primary" type="submit">Sync GitHub</button>'+btn('Restore published catalog','restore')+'</div><p id="sync-status" role="status">A token is used for this request only. The imported catalog is stored in this browser.</p></form>')+
+  return intro('Workspace settings','Connect a GitHub catalog or prepare a run record from a provider response.')+'<div class="grid two">'+group('Appearance','<label class="field">Site theme<select id="theme">'+map(Object.entries(themeNames),([id,label])=>opt(id,label,read('appearance','light')))+'</select></label>')+group('GitHub source','<form id="repo-form" class="stack">'+field('Repository','repo','text',catalog.repo,'required')+field('Branch','branch','text',catalog.branch||'')+field('Read-only token for private repositories','token','password','','autocomplete="off"')+'<div class="row"><button class="btn primary" type="submit">Sync GitHub</button>'+btn('Restore published catalog','restore')+'</div><p id="sync-status" role="status">A token is used for this request only. The imported catalog is stored in this browser.</p></form>')+
     group('Prepare run evidence','<form id="evidence-form" class="stack"><label class="field">Run<select name="run" required>'+opt('','Select a result','')+map(catalog.entries,e=>opt(runKey(e),e.model+' · '+brief(e.prompt).title,''))+'</select></label><div class="fields">'+field('Exact API model ID','apiId')+field('Run date','date','date')+field('Generation seconds','seconds','number','','min="0" step="0.001"')+field('Recorded USD cost','cost','number','','min="0" step="0.000001"')+field('Prompt revision','revision')+field('Evidence URL','source','url')+field('Harness or IDE','harness')+field('Reasoning effort','effort')+field('Time to first token in milliseconds','ttft','number','','min="0" step="1"')+field('Number of attempts','attempts','number','','min="0" step="1"')+field('Tool calls','toolCalls','number','','min="0" step="1"')+field('Artifact checksum','checksum')+field('Rubric revision','rubric')+'</div><label class="field">Qualification<select name="status">'+map(['ungraded','qualified','disqualified','failed','unattempted'],key=>opt(key,labelStatus(key),'ungraded'))+'</select></label><details><summary>Published rubric scores</summary><div class="fields">'+map(axes,([key,label])=>field(label,'score-'+key,'number','','min="0" max="100" step="1"'))+'</div></details><label class="field">Run notes<textarea name="notes" maxlength="3000"></textarea></label><label class="field">Provider payload<select name="format">'+map([['normalized','Normalized'],['openai','OpenAI'],['anthropic','Anthropic'],['google','Google Gemini']],([key,label])=>opt(key,label,'normalized'))+'</select></label><label class="field">Usage object JSON<textarea name="usage" placeholder="{&quot;input&quot;: 1200, &quot;output&quot;: 450}"></textarea></label><div><button class="btn primary" type="submit">Download JSON</button></div><p>Exports only recognized token fields. Add the resulting record to the benchmark repository after review.</p></form>')+'</div>';
 }
 function missing(type){return intro(type+' unavailable','This item is absent from the active catalog.')+link('Return to benchmarks',href('gallery'),'primary');}
@@ -268,6 +290,17 @@ function syncTray(){
   const show=selected.length&&['home','gallery','run','leaderboard'].includes(route().name);
   $('#tray').innerHTML=show?'<div class="row"><strong>'+selected.length+' selected</strong>'+link('Compare',compareHref(selected),'primary')+btn('Clear','clear-selection')+'</div>':'';
 }
+function openQuickDialog(entry,mode){
+  const id=runKey(entry), dialog=$('#quick-dialog'), isPreview=mode==='preview';
+  const rateForm='<form id="quick-rating" class="stack" data-id="'+esc(id)+'">'+field('Personal rating','rating','number',score(entry)??'','min="0" max="100" step="1" required autofocus')+'<div class="dialog-actions"><button class="btn primary" type="submit">Save rating</button></div></form>';
+  if(isPreview&&previewable(entry))loaded.add(id);
+  dialog.classList.toggle('wide',isPreview);
+  const body=isPreview?preview(entry,id,true)+link('Run details',href('run',id)):rateForm;
+  dialog.innerHTML='<div class="dialog-head"><h2 id="quick-title">'+esc((isPreview?'':'Rate ')+entry.model)+'</h2>'+btn('Close','close-dialog')+'</div><div class="dialog-body">'+body+'</div>';
+  dialog.showModal();
+  dialog.querySelectorAll('iframe[data-inline]').forEach(loadFrame);
+  dialog.addEventListener('close',()=>{if(isPreview)loaded.delete(id);dialog.replaceChildren();},{once:true});
+}
 function loadPreviews(){document.querySelectorAll('iframe[data-inline]').forEach(loadFrame);}
 function render(force=false){
   const r=route(), key=r.name+'|'+r.id+'|'+r.q.toString();
@@ -276,7 +309,7 @@ function render(force=false){
     if(!current.startsWith(r.name+'|'+r.id+'|'))filter={...filter,search:'',vendor:'',sort:'model'};
     current=key;if(!force)window.scrollTo(0,0);
   }
-  const name=r.name==='run'?'gallery':r.name==='people'||r.name==='submit'?'prompts':r.name;
+  const name=['home','run'].includes(r.name)?'gallery':r.name==='people'||r.name==='submit'?'prompts':r.name;
   nav(name);
   $('#content').innerHTML=Object.hasOwn(pages,r.name)?pages[r.name](r):missing('Page');
   document.title=($('#content h1')?.textContent||'Overview')+' | Benchmark Studio';
@@ -285,7 +318,7 @@ function render(force=false){
 }
 function updateResults(){
   const target=$('#results');
-  if(target)target.innerHTML=visibleRows(route().id);
+  if(target)target.innerHTML=visibleRows(activeBrief(route().id));
   syncTray();
 }
 async function copy(text){
@@ -298,12 +331,19 @@ document.addEventListener('click',event=>{
   const node=event.target.closest('button[data-action]');if(!node)return;
   const id=node.dataset.id, e=entryBy(id), r=route();
   switch(node.dataset.action){
+  case 'quick-rate': if(e)openQuickDialog(e,'rating');break;
+  case 'quick-preview': if(e)openQuickDialog(e,'preview');break;
+  case 'close-dialog': $('#quick-dialog').close();break;
+  case 'layout':
+    filter.layout=id;persist('layout',id);
+    document.querySelectorAll('[data-action=layout]').forEach(button=>button.setAttribute('aria-pressed',button.dataset.id===id));
+    updateResults();break;
   case 'select':
     if(!e)return;
     if(selected.includes(id))selected=selected.filter(x=>x!==id);
     else if(selected.length<3)selected.push(id);
     else return alert('Select up to three runs.');
-    if(r.name==='gallery'){updateResults();[...document.querySelectorAll('[data-action=select]')].find(x=>x.dataset.id===id)?.focus();}
+    if(['home','gallery'].includes(r.name)){updateResults();[...document.querySelectorAll('[data-action=select]')].find(x=>x.dataset.id===id)?.focus();}
     else render(true);
     break;
   case 'remove-compare': {const ids=compareIds(r.q).filter(it=>it!==id);selected=ids;location.hash=compareHref(ids);break;}
@@ -313,7 +353,7 @@ document.addEventListener('click',event=>{
   case 'copy-url':copy(location.href);break;
   case 'copy-prompt': {const p=brief(id).prompt?brief(id):(content.community||[]).find(x=>x.id===id);if(p?.prompt)copy(p.prompt);break;}
   case 'run-preview':loaded.add(id);render(true);break;
-  case 'stop-preview':loaded.delete(id);render(true);break;
+  case 'stop-preview':if($('#quick-dialog').open){$('#quick-dialog').close();break;}loaded.delete(id);render(true);break;
   case 'reload': case 'reload-all':render(true);break;
   case 'clear-rating': if(e){delete ratings[ratingKey(e)];persist('ratings',ratings,true);render(true);alert('Rating cleared.');}break;
   case 'run-json':if(e)download(slug(e.model)+'-run.json',{...e,evidence:runEvidence(e)});break;
@@ -322,6 +362,7 @@ document.addEventListener('click',event=>{
 });
 document.addEventListener('input',event=>{
   const t=event.target;
+  if(t.id==='board-search'){const r=route(),scope=r.id||(groups().length===1?groups()[0]:'');filter.search=t.value;$('#board-results').innerHTML=leaderboardRows(scope?findEntries(scope):catalog.entries,r.q.get('axis')||'personal',r.q.get('provider')||'');}
   if(t.id==='search'){filter.search=t.value;updateResults();}
   if(t.id==='model-search')$('#model-results').innerHTML=modelRows(aggregate(catalog.entries).filter(m=>m.model.toLowerCase().includes(t.value.toLowerCase())));
   if(t.id==='prompt-search')$('#prompt-results').innerHTML=promptList(route().q.get('view'),t.value,$('#prompt-sort').value);
@@ -329,17 +370,18 @@ document.addEventListener('input',event=>{
 document.addEventListener('change',event=>{
   const t=event.target, r=route();
   if(t.matches(size)){phone=t.value==='phone';render(true);}
-  if(t.id==='theme'){persist('theme',t.value);applyTheme();}
+  if(t.id==='brief-select')location.hash=href('gallery',t.value,{tab:r.q.get('tab')||'gallery'});
+  if(t.id==='theme'){persist('appearance',t.value);applyTheme();}
   if(['vendor','sort','layout'].includes(t.id)){filter[t.id]=t.value;if(t.id==='layout')persist('layout',t.value);updateResults();}
-  if(t.id==='scope'||t.id==='board-provider')location.hash=href('leaderboard',t.id==='scope'?t.value:r.id,{axis:r.q.get('axis')||'overall',provider:t.id==='board-provider'?t.value:(r.q.get('provider')||'')});
+  if(t.id==='scope'||t.id==='board-provider')location.hash=href('leaderboard',t.id==='scope'?t.value:r.id,{axis:r.q.get('axis')||'personal',provider:t.id==='board-provider'?t.value:(r.q.get('provider')||'')});
   if(t.id==='trend-sort')location.hash=href(r.name,'',{sort:t.value});
   if(t.id==='prompt-sort')$('#prompt-results').innerHTML=promptList(r.q.get('view'),$('#prompt-search').value,t.value);
 });
 document.addEventListener('submit',async event=>{
-  const form=event.target; if(!['repo-form','rating-form','estimate','evidence-form','submit-prompt'].includes(form.id))return;
+  const form=event.target; if(!['repo-form','rating-form','quick-rating','estimate','evidence-form','submit-prompt'].includes(form.id))return;
   event.preventDefault();
   const data=Object.fromEntries(new FormData(form));
-  if(form.id==='rating-form'){const e=entryBy(form.dataset.id), value=numberOrNull(data.rating);if(e&&value!=null&&value<=100){ratings[ratingKey(e)]=value;alert(persist('ratings',ratings,true)?'Personal rating saved.':'Rating saved for this session.');}return;}
+  if(form.id==='quick-rating'||form.id==='rating-form'){const e=entryBy(form.dataset.id), value=numberOrNull(data.rating);if(e&&value!=null&&value<=100){ratings[ratingKey(e)]=value;alert(persist('ratings',ratings,true)?'Personal rating saved.':'Rating saved for this session.');if(form.id==='quick-rating'){$('#quick-dialog').close();render(true);}}return;}
   if(form.id==='repo-form'){
     const status=$('#sync-status');const submit=form.querySelector('[type=submit]');submit.disabled=true;status.textContent='Reading repository…';
     try{catalog=preserve(await importRepository(repoPath(data.repo),data.branch,data.token));selected=[];persist('catalog',catalog,true);render(true);alert('Imported '+catalog.entries.length+' submissions.');}
@@ -363,4 +405,4 @@ document.addEventListener('submit',async event=>{
     $('#issue-handoff button')?.addEventListener('click',()=>copy(body));
   }
 });
-window.addEventListener('hashchange',()=>{render();$('#content').focus({preventScroll:true});});render();
+window.addEventListener('hashchange',()=>{if($('#quick-dialog').open)$('#quick-dialog').close();render();$('#content').focus({preventScroll:true});});render();

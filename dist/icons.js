@@ -16,6 +16,6 @@ const paths = {
   refresh:'<path d="M19 8a8 8 0 1 0 .5 7M19 3v5h-5"/>'
 };
 export function icon(name) {
-  if (name === 'github') return '<img src="./assets/providers/github.svg" width="16" height="16" alt="" class="github-icon">';
+  if (name === 'github') return '<img src="/studio-assets/providers/github.svg" width="16" height="16" alt="" class="github-icon">';
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (paths[name] || '') + '</svg>';
 }

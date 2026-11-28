@@ -1,0 +1,522 @@
+[
+  {
+    "file": "dist/assets/captures/airpods-max-chatgpt-6-1-terra-9be8d0.webp",
+    "sha": "d4438f936c3413b9b498e42a404fc600af8e5d11",
+    "size": 14270
+  },
+  {
+    "file": "dist/assets/captures/airpods-max-chatgpt-6-2-sol-999ca6.webp",
+    "sha": "9a0b1b8dfeb88eba2c96eb9727f3412eb51f5b52",
+    "size": 29844
+  },
+  {
+    "file": "dist/assets/captures/airpods-max-chatgpt-6-luna-22ddcc.webp",
+    "sha": "483ddfd60b3f7c84fdc754c15297ed8f84e8c037",
+    "size": 11198
+  },
+  {
+    "file": "dist/assets/captures/airpods-max-claude-haiku-5-5-max-478b5d.webp",
+    "sha": "f62094ef5513e4d39670ff9499ce1e46cf7c4def",
+    "size": 18946
+  },
+  {
+    "file": "dist/assets/captures/airpods-max-claude-opus-5-5-medium-agy-ba14c3.webp",
+    "sha": "d2c0cfb42aa2fbef3ae46a1990a693865b9705c0",
+    "size": 16980
+  },
+  {
+    "file": "dist/assets/captures/airpods-max-claude-opus-5-5-medium-kiro-0b790a.webp",
+    "sha": "d4c00c4ba03bfc964a330b951fc555000b6b8843",
+    "size": 12170
+  },
+  {
+    "file": "dist/assets/captures/airpods-max-gemini-3-8-flash-high-d736df.webp",
+    "sha": "f1b3af9ef7261da7b500280ed6a3767145c8a64b",
+    "size": 40800
+  },
+  {
+    "file": "dist/assets/captures/airpods-max-gemini-4-carbon-medium-4c9f7a.webp",
+    "sha": "d6e6364930ec503731d780ca596eb2ce756be983",
+    "size": 17340
+  },
+  {
+    "file": "dist/assets/captures/airpods-max-gemini-4-hydrogen-max-ai-studio-e2bad7.webp",
+    "sha": "5be0b7e663e1f697c03b5a9fb535fc1afafd61d5",
+    "size": 30168
+  },
+  {
+    "file": "dist/assets/captures/airpods-max-gemini-4-neon-high-3c8bfd.webp",
+    "sha": "43dff415ad3d2e7061e6bdc4717866e076887336",
+    "size": 22340
+  },
+  {
+    "file": "dist/assets/captures/airpods-max-glm-5-3-flash-max-1ec6b0.webp",
+    "sha": "91104cf4d8692227136b01752f54b4a42bb5a7a8",
+    "size": 33196
+  },
+  {
+    "file": "dist/assets/captures/airpods-max-hungerg-max-qoder-stealth-cb0b8c.webp",
+    "sha": "61741747e7948f896799f76f9747fb8ece62f342",
+    "size": 23766
+  },
+  {
+    "file": "dist/assets/captures/airpods-max-muse-ember-max-a2f8d6.webp",
+    "sha": "65a96ca97998ffa5a739c3723c4ea5e210fe23bd",
+    "size": 27252
+  },
+  {
+    "file": "dist/assets/captures/airpods-max-muse-spark-1-3-xhigh-47681a.webp",
+    "sha": "6b371fe27e39bd03da08168e261aa7566e3e7a7b",
+    "size": 40052
+  },
+  {
+    "file": "dist/assets/captures/airpods-max-muse-wonder-max-662f4d.webp",
+    "sha": "e6d1dc8556cde2bfa2e3bb310fbb151e10453944",
+    "size": 26924
+  },
+  {
+    "file": "dist/assets/favicon.svg",
+    "sha": "e27e71df4274a78548d715f47d63452254427c1e",
+    "size": 186
+  },
+  {
+    "file": "dist/assets/geist-mono.woff2",
+    "sha": "8c3cbed783d7ece870a8566c88acee45ac7dc59f",
+    "size": 23128
+  },
+  {
+    "file": "dist/assets/geist.woff2",
+    "sha": "f49f83effead879533471220a055fd6b026fe3b0",
+    "size": 29400
+  },
+  {
+    "file": "dist/assets/original-hero.jpg",
+    "sha": "0832ee3650524ba1ab51840b7320a04bff84bca9",
+    "size": 47627
+  },
+  {
+    "file": "dist/assets/providers/alibaba-color.svg",
+    "sha": "10bcd4aa40f913d64e64e05e44b6e8629fb8590c",
+    "size": 1407
+  },
+  {
+    "file": "dist/assets/providers/anthropic.svg",
+    "sha": "237f054f28e659dadaaa675fbb8fd57770e57dfd",
+    "size": 368
+  },
+  {
+    "file": "dist/assets/providers/deepseek-color.svg",
+    "sha": "69c5b8374acb10ccb2e70056a773ad3480e94af5",
+    "size": 2164
+  },
+  {
+    "file": "dist/assets/providers/gemini-color.svg",
+    "sha": "691272bee2d44f448bddf672bfbed81c5a30d870",
+    "size": 2836
+  },
+  {
+    "file": "dist/assets/providers/github.svg",
+    "sha": "ba7b754f1cdc73a36aacf7c00f23a4e6b00582a4",
+    "size": 907
+  },
+  {
+    "file": "dist/assets/providers/google-color.svg",
+    "sha": "33a8ea1cbb456252954b78b7f5e60eecb2d2f1a3",
+    "size": 920
+  },
+  {
+    "file": "dist/assets/providers/meta-color.svg",
+    "sha": "059840289720668784851438926d591fb1b2e267",
+    "size": 6022
+  },
+  {
+    "file": "dist/assets/providers/microsoft-color.svg",
+    "sha": "4653166de619f0b7a51e1469aab545493b962a59",
+    "size": 399
+  },
+  {
+    "file": "dist/assets/providers/mistral-color.svg",
+    "sha": "9aa5d8f2438dd586262d5d825882fa356021a8cd",
+    "size": 655
+  },
+  {
+    "file": "dist/assets/providers/moonshot.svg",
+    "sha": "9e70442efa51908c98aa777a386088a958b9a20a",
+    "size": 4028
+  },
+  {
+    "file": "dist/assets/providers/openai.svg",
+    "sha": "955875e83200b7791c910cc754b6fdf21a31b3a8",
+    "size": 1687
+  },
+  {
+    "file": "dist/assets/providers/qoder-color.svg",
+    "sha": "7f9ee88b45bdd4aaf64ed242756fbedc08807ec0",
+    "size": 6196
+  },
+  {
+    "file": "dist/assets/providers/xai.svg",
+    "sha": "fb3cc1cfe903dfe8629b6b89813a0761074cfff3",
+    "size": 372
+  },
+  {
+    "file": "dist/assets/providers/zhipu-color.svg",
+    "sha": "e03397dfa3011cdac65b7e006cfe91fa0589df45",
+    "size": 3597
+  },
+  {
+    "file": "dist/previews/airpods-max-chatgpt-6-1-sol-6c0951/sample.jpg",
+    "sha": "0832ee3650524ba1ab51840b7320a04bff84bca9",
+    "size": 47627
+  },
+  {
+    "file": "dist/previews/airpods-max-chatgpt-6-1-sol-6c0951/assets/reference-front-BVb5aiUd.jpg",
+    "sha": "16b19bee60dd7093e4ffb419356befbabaff1022",
+    "size": 30228
+  },
+  {
+    "file": "dist/previews/airpods-max-chatgpt-6-1-sol-6c0951/page.txt",
+    "sha": "7ff23a944be30a65629a5b415fe7917005b7b880",
+    "size": 638357
+  },
+  {
+    "file": "dist/previews/airpods-max-chatgpt-6-1-sol-6c0951/view.html",
+    "sha": "20c6a39d67e3f7ce87b9202b6a6b03a718de27b2",
+    "size": 518
+  },
+  {
+    "file": "dist/previews/airpods-max-chatgpt-6-1-terra-9be8d0/assets/fallback-BVb5aiUd.jpg",
+    "sha": "16b19bee60dd7093e4ffb419356befbabaff1022",
+    "size": 30228
+  },
+  {
+    "file": "dist/previews/airpods-max-chatgpt-6-1-terra-9be8d0/sample.jpg",
+    "sha": "16b19bee60dd7093e4ffb419356befbabaff1022",
+    "size": 30228
+  },
+  {
+    "file": "dist/previews/airpods-max-chatgpt-6-1-terra-9be8d0/page.txt",
+    "sha": "973a0ac268c105bcfe863be31297ba61e03b7534",
+    "size": 620544
+  },
+  {
+    "file": "dist/previews/airpods-max-chatgpt-6-1-terra-9be8d0/view.html",
+    "sha": "001b9113bea8b0cbdcf88f15dc6b2e49c3fc3321",
+    "size": 521
+  },
+  {
+    "file": "dist/previews/airpods-max-chatgpt-6-luna-22ddcc/assets/front-silhouette-BVb5aiUd.webp",
+    "sha": "16b19bee60dd7093e4ffb419356befbabaff1022",
+    "size": 30228
+  },
+  {
+    "file": "dist/previews/airpods-max-chatgpt-6-luna-22ddcc/sample.webp",
+    "sha": "16b19bee60dd7093e4ffb419356befbabaff1022",
+    "size": 30228
+  },
+  {
+    "file": "dist/previews/airpods-max-chatgpt-6-luna-22ddcc/page.txt",
+    "sha": "37ed13355ba6bafea020046ad40576d4800305b4",
+    "size": 690082
+  },
+  {
+    "file": "dist/previews/airpods-max-chatgpt-6-luna-22ddcc/view.html",
+    "sha": "8e79ea51cafa251ebbf1ebbf823fa2b5936341db",
+    "size": 518
+  },
+  {
+    "file": "dist/previews/airpods-max-chatgpt-6-2-sol-999ca6/page.txt",
+    "sha": "c2d728ff766a39d260055f8bc7daeb979bd99c89",
+    "size": 1953995
+  },
+  {
+    "file": "dist/previews/airpods-max-chatgpt-6-2-sol-999ca6/sample.webp",
+    "sha": "14cb2d877a7b236f44c249cd19f5d44c94e31ab1",
+    "size": 79614
+  },
+  {
+    "file": "dist/previews/airpods-max-chatgpt-6-2-sol-999ca6/stills/hero.webp",
+    "sha": "14cb2d877a7b236f44c249cd19f5d44c94e31ab1",
+    "size": 79614
+  },
+  {
+    "file": "dist/previews/airpods-max-chatgpt-6-2-sol-999ca6/stills/case.webp",
+    "sha": "953b02519f4ab63d46a65f3cb6a18901fdebfc5d",
+    "size": 79004
+  },
+  {
+    "file": "dist/previews/airpods-max-chatgpt-6-2-sol-999ca6/stills/controls.webp",
+    "sha": "33981bda06957ff27fc5e7836fa11580c8165d7e",
+    "size": 163050
+  },
+  {
+    "file": "dist/previews/airpods-max-chatgpt-6-2-sol-999ca6/stills/cushions.webp",
+    "sha": "cc0040b9ee9e53bc87654de2f3756f6854c52079",
+    "size": 75254
+  },
+  {
+    "file": "dist/previews/airpods-max-chatgpt-6-2-sol-999ca6/stills/engineering.webp",
+    "sha": "1f220cddcdeab1f3381f55a9ffeefedc5545d024",
+    "size": 56788
+  },
+  {
+    "file": "dist/previews/airpods-max-chatgpt-6-2-sol-999ca6/stills/finishes.webp",
+    "sha": "0c56a2316ef69d84e398265ffa126173f155621c",
+    "size": 95642
+  },
+  {
+    "file": "dist/previews/airpods-max-chatgpt-6-2-sol-999ca6/stills/hero-0.webp",
+    "sha": "ad5bf8888b427e8e27614f358f32f2e27b4aaf79",
+    "size": 61524
+  },
+  {
+    "file": "dist/previews/airpods-max-chatgpt-6-2-sol-999ca6/stills/hero-1.webp",
+    "sha": "6746bf55cf83c2643592b50709471a5b0611f91b",
+    "size": 72040
+  },
+  {
+    "file": "dist/previews/airpods-max-chatgpt-6-2-sol-999ca6/stills/hero-3.webp",
+    "sha": "4dd2c7590915309601ea285b3cbdc3812de5cc26",
+    "size": 76238
+  },
+  {
+    "file": "dist/previews/airpods-max-chatgpt-6-2-sol-999ca6/stills/hero-4.webp",
+    "sha": "8a60b9de8998f0f2577b99f2488003efab5ea7e9",
+    "size": 63200
+  },
+  {
+    "file": "dist/previews/airpods-max-chatgpt-6-2-sol-999ca6/stills/textiles.webp",
+    "sha": "1dd683ba4e551d864bf7b48843dc3d8c6afae9c9",
+    "size": 106528
+  },
+  {
+    "file": "dist/previews/airpods-max-chatgpt-6-2-sol-999ca6/view.html",
+    "sha": "08a55e4bcf7df9908ce0f4bee521352414053cf0",
+    "size": 519
+  },
+  {
+    "file": "dist/previews/airpods-max-claude-haiku-5-5-max-478b5d/assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2",
+    "sha": "705d625066dba0c159f137e73f91e232097d208d",
+    "size": 25960
+  },
+  {
+    "file": "dist/previews/airpods-max-claude-haiku-5-5-max-478b5d/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "sha": "9f73b2f43ea3bf37cc8e90a5aa8c7e668ec44504",
+    "size": 18748
+  },
+  {
+    "file": "dist/previews/airpods-max-claude-haiku-5-5-max-478b5d/assets/inter-greek-wght-normal-CkhJZR-_.woff2",
+    "sha": "c68aff863e1836a239db315e7179d46f34385ece",
+    "size": 18996
+  },
+  {
+    "file": "dist/previews/airpods-max-claude-haiku-5-5-max-478b5d/assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+    "sha": "cf3eb50fb21014c07d4311ef4c03a4fd587889b4",
+    "size": 85068
+  },
+  {
+    "file": "dist/previews/airpods-max-claude-haiku-5-5-max-478b5d/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "sha": "f11d729bb0a4d8350d2ea3d0fc062cf6ef2d5298",
+    "size": 48256
+  },
+  {
+    "file": "dist/previews/airpods-max-claude-haiku-5-5-max-478b5d/page.txt",
+    "sha": "eb1d117b5961679c15fabf7c62fd864b0d747f84",
+    "size": 770191
+  },
+  {
+    "file": "dist/previews/airpods-max-claude-haiku-5-5-max-478b5d/view.html",
+    "sha": "cdb8ca52055a756837f3a6919e4f19505c7580ae",
+    "size": 524
+  },
+  {
+    "file": "dist/previews/airpods-max-glm-5-3-flash-max-1ec6b0/assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2",
+    "sha": "705d625066dba0c159f137e73f91e232097d208d",
+    "size": 25960
+  },
+  {
+    "file": "dist/previews/airpods-max-glm-5-3-flash-max-1ec6b0/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "sha": "9f73b2f43ea3bf37cc8e90a5aa8c7e668ec44504",
+    "size": 18748
+  },
+  {
+    "file": "dist/previews/airpods-max-glm-5-3-flash-max-1ec6b0/assets/inter-greek-wght-normal-CkhJZR-_.woff2",
+    "sha": "c68aff863e1836a239db315e7179d46f34385ece",
+    "size": 18996
+  },
+  {
+    "file": "dist/previews/airpods-max-glm-5-3-flash-max-1ec6b0/assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+    "sha": "cf3eb50fb21014c07d4311ef4c03a4fd587889b4",
+    "size": 85068
+  },
+  {
+    "file": "dist/previews/airpods-max-glm-5-3-flash-max-1ec6b0/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "sha": "f11d729bb0a4d8350d2ea3d0fc062cf6ef2d5298",
+    "size": 48256
+  },
+  {
+    "file": "dist/previews/airpods-max-glm-5-3-flash-max-1ec6b0/page.txt",
+    "sha": "41bf7d5a6ec66a4d420a4dbef11d2ed47fbc8214",
+    "size": 1285013
+  },
+  {
+    "file": "dist/previews/airpods-max-glm-5-3-flash-max-1ec6b0/view.html",
+    "sha": "bbd5bb402277a942fd2f004933684950bc72cfba",
+    "size": 521
+  },
+  {
+    "file": "dist/previews/airpods-max-claude-opus-5-5-medium-agy-ba14c3/page.txt",
+    "sha": "ebef63d3b119b87bcbdc8489970ef2aaabfd1016",
+    "size": 764970
+  },
+  {
+    "file": "dist/previews/airpods-max-claude-opus-5-5-medium-agy-ba14c3/view.html",
+    "sha": "4b284e37b110e78eeb1f2762346d2297859ed6a3",
+    "size": 530
+  },
+  {
+    "file": "dist/previews/airpods-max-claude-opus-5-5-medium-kiro-0b790a/page.txt",
+    "sha": "7e271d2a56262cb4791394f508cdcd4555c151bc",
+    "size": 759164
+  },
+  {
+    "file": "dist/previews/airpods-max-claude-opus-5-5-medium-kiro-0b790a/view.html",
+    "sha": "d170c924a7f81c96d80c57b4881b6be994060754",
+    "size": 531
+  },
+  {
+    "file": "dist/previews/airpods-max-gemini-3-8-flash-high-d736df/page.txt",
+    "sha": "900fbd1d5cf00a9aa46432e8e825d57b6ba62f19",
+    "size": 684921
+  },
+  {
+    "file": "dist/previews/airpods-max-gemini-3-8-flash-high-d736df/view.html",
+    "sha": "37818f3fda07fa3cd2bfd53b2cd3c96d383f0725",
+    "size": 525
+  },
+  {
+    "file": "dist/previews/airpods-max-gemini-4-carbon-medium-4c9f7a/page.txt",
+    "sha": "dfdf62ed65422e5bf158e8b1a16675ff63151b4a",
+    "size": 919233
+  },
+  {
+    "file": "dist/previews/airpods-max-gemini-4-carbon-medium-4c9f7a/view.html",
+    "sha": "42c547a454e61c01d9f28fb6c6a29f6a49159970",
+    "size": 526
+  },
+  {
+    "file": "dist/previews/airpods-max-gemini-4-hydrogen-max-ai-studio-e2bad7/assets/aistudio/WhatsApp_Image_2026-11-26_at_4.22.10_PM_ef0324e7.jpeg",
+    "sha": "921cec062d35bd587d2fd432ec9cab1c62114140",
+    "size": 24630
+  },
+  {
+    "file": "dist/previews/airpods-max-gemini-4-hydrogen-max-ai-studio-e2bad7/assets/aistudio/WhatsApp_Image_2026-11-26_at_4.22.11_PM__1__29a01d9f.jpeg",
+    "sha": "52bcb87d0d958397d9c2f621072262aab100b949",
+    "size": 73037
+  },
+  {
+    "file": "dist/previews/airpods-max-gemini-4-hydrogen-max-ai-studio-e2bad7/assets/aistudio/WhatsApp_Image_2026-11-26_at_4.22.11_PM__2__b319ba96.jpeg",
+    "sha": "e93fb614bba8767c2625c5634f3fbb3cfb86e551",
+    "size": 45976
+  },
+  {
+    "file": "dist/previews/airpods-max-gemini-4-hydrogen-max-ai-studio-e2bad7/assets/aistudio/WhatsApp_Image_2026-11-26_at_4.22.11_PM_e2c57eed.jpeg",
+    "sha": "5019ff01a4129d9283bd1c9bd8d4eb1341cca852",
+    "size": 21357
+  },
+  {
+    "file": "dist/previews/airpods-max-gemini-4-hydrogen-max-ai-studio-e2bad7/assets/aistudio/WhatsApp_Image_2026-11-26_at_4.22.12_PM_d36cc4de.jpeg",
+    "sha": "34f0c999848952ffe04f9829fba0d577565ff05e",
+    "size": 27620
+  },
+  {
+    "file": "dist/previews/airpods-max-gemini-4-hydrogen-max-ai-studio-e2bad7/page.txt",
+    "sha": "ad7842636263aaeb07f90681508c76354fd0d045",
+    "size": 1133236
+  },
+  {
+    "file": "dist/previews/airpods-max-gemini-4-hydrogen-max-ai-studio-e2bad7/view.html",
+    "sha": "489431e3e009dcc650c1712af93fed3bac259dd0",
+    "size": 535
+  },
+  {
+    "file": "dist/previews/airpods-max-muse-ember-max-a2f8d6/ref-detach.jpg",
+    "sha": "921cec062d35bd587d2fd432ec9cab1c62114140",
+    "size": 24630
+  },
+  {
+    "file": "dist/previews/airpods-max-muse-ember-max-a2f8d6/ref-exploded.jpg",
+    "sha": "52bcb87d0d958397d9c2f621072262aab100b949",
+    "size": 73037
+  },
+  {
+    "file": "dist/previews/airpods-max-muse-ember-max-a2f8d6/ref-front.jpg",
+    "sha": "e93fb614bba8767c2625c5634f3fbb3cfb86e551",
+    "size": 45976
+  },
+  {
+    "file": "dist/previews/airpods-max-muse-ember-max-a2f8d6/ref-crown.jpg",
+    "sha": "5019ff01a4129d9283bd1c9bd8d4eb1341cca852",
+    "size": 21357
+  },
+  {
+    "file": "dist/previews/airpods-max-muse-ember-max-a2f8d6/ref-case.jpg",
+    "sha": "34f0c999848952ffe04f9829fba0d577565ff05e",
+    "size": 27620
+  },
+  {
+    "file": "dist/previews/airpods-max-muse-ember-max-a2f8d6/page.txt",
+    "sha": "ccb1b3eb28e247b1c5c6c4330c0eba600c77abd3",
+    "size": 1257272
+  },
+  {
+    "file": "dist/previews/airpods-max-muse-ember-max-a2f8d6/view.html",
+    "sha": "8447776560398bebc945d540b54e6611eb5d8c08",
+    "size": 518
+  },
+  {
+    "file": "dist/previews/airpods-max-gemini-4-neon-high-3c8bfd/page.txt",
+    "sha": "659dcfd458e6624c5d1095269ba793b0813fac0b",
+    "size": 806968
+  },
+  {
+    "file": "dist/previews/airpods-max-gemini-4-neon-high-3c8bfd/view.html",
+    "sha": "4a10165d4b5f60549fcfb0197c2fc9242f6465de",
+    "size": 522
+  },
+  {
+    "file": "dist/previews/airpods-max-hungerg-max-qoder-stealth-cb0b8c/favicon.svg",
+    "sha": "213cd38e52da5fc1687faca3292ff721dbd4b513",
+    "size": 337
+  },
+  {
+    "file": "dist/previews/airpods-max-hungerg-max-qoder-stealth-cb0b8c/page.txt",
+    "sha": "99b0e57bbfce0c77b247e204ee046c6e38679bb5",
+    "size": 904422
+  },
+  {
+    "file": "dist/previews/airpods-max-hungerg-max-qoder-stealth-cb0b8c/view.html",
+    "sha": "6c6fa6cced7cdd2f54ace4071c761da269923d27",
+    "size": 529
+  },
+  {
+    "file": "dist/previews/airpods-max-muse-spark-1-3-xhigh-47681a/page.txt",
+    "sha": "61584be10f9359e439b2f939c0ce8fa3c7756877",
+    "size": 793747
+  },
+  {
+    "file": "dist/previews/airpods-max-muse-spark-1-3-xhigh-47681a/view.html",
+    "sha": "70be75b20249b5306ed20b63a22b88dd8320e2c0",
+    "size": 524
+  },
+  {
+    "file": "dist/previews/airpods-max-muse-wonder-max-662f4d/page.txt",
+    "sha": "e7084544827add40ca4a3f590572c64436d986e7",
+    "size": 1202823
+  },
+  {
+    "file": "dist/previews/airpods-max-muse-wonder-max-662f4d/view.html",
+    "sha": "15e6c8d773d31bd520ad7dc1f0f422220718e7d0",
+    "size": 519
+  }
+]

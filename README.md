@@ -4,7 +4,7 @@ Benchmark Studio publishes website runs and compares their live artifacts. Produ
 
 ## Development
 
-The frontend is a buildless ES-module application. Run `python3 -m http.server 8000 --directory dist` and open localhost:8000. Vercel serves `dist`. Media for the original catalog is pinned to the original Vercel deployment so the redesign can be deployed without moving or rewriting the 16 original submissions. Source code for the model submissions lives in greninja-op/Benchmarks.
+The frontend is a buildless ES-module application. Run `python3 -m http.server 8000 --directory dist` and open localhost:8000. Vercel serves `dist`. The production deployment serves the original submissions from the same origin. For a fresh deployment, include the existing captured files in dist/assets and dist/previews. benchmark-media.json lists their paths, SHA-1 digests and sizes for Vercel’s deployment API. The app repository contains the interface and catalog, and the captured media are reused from the original deployment. Source code for the model submissions lives in greninja-op/Benchmarks.
 
 ## Publish evidence
 
