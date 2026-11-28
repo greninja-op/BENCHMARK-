@@ -129,7 +129,7 @@ function scoreline(value,label='Rating',fallback='Unrated'){
 }
 function runCard(entry){
   const id=runKey(entry), live=previewable(entry), on=selected.includes(id);
-  return '<article class="card"><div class="browser-window"><button class="card-image" type="button" data-action="quick-preview" data-id="'+esc(id)+'" aria-label="'+esc('Preview '+entry.model)+'">'+cover(entry)+(live?'<span class="card-live"><i class="live-dot"></i>Live</span>':'')+'</button></div>'+
+  return '<article class="card"><div class="browser-window"><button class="card-image" type="button" data-action="quick-preview" data-id="'+esc(id)+'" aria-label="'+esc('Preview '+entry.model)+'">'+cover(entry)+'</button></div>'+
     '<div class="card-body"><div class="entry-header">'+modelIdentity(entry)+'<button class="select-entry" type="button" data-action="select" data-id="'+esc(id)+'" aria-pressed="'+on+'" aria-label="'+esc((on?'Remove ':'Compare ')+entry.model)+'">'+icon(on?'check':'plus')+'</button></div>'+
     scoreline(score(entry))+'<div class="card-actions">'+btn(live?'Preview':'Details','quick-preview','',id)+btn('Rate','quick-rate','',id)+'</div></div></article>';
 }
