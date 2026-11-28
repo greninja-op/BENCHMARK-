@@ -250,3 +250,50 @@ canvas{display:block;width:100%;max-height:540px;object-fit:contain;background:v
 @media(max-width:840px){.gallery.list .card-body{grid-template-columns:minmax(115px,1fr) auto}.compare{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.sidebar .research-nav{margin:0 0 6px}.research-nav[open] nav{grid-template-columns:repeat(3,minmax(0,1fr))}.research-nav summary{padding:3px}.nav-link{overflow-wrap:anywhere}.gallery-controls .toolbar{margin-bottom:8px}}
 @media(max-width:490px){.grid,.grid.two,.fields,.compare{grid-template-columns:minmax(0,1fr)}.gallery.list .card-body{grid-template-columns:minmax(0,1fr)}.gallery.list .card-actions{justify-content:start}.gallery.list .card-actions .btn{flex:none}.tabs .btn{margin-left:0}.leader-row .btn{padding:4px 6px;font-size:.72rem}}
+
+/* Keep menus scrollable and draw only the page thumb. */
+.sidebar {
+  scrollbar-width: none;
+}
+.sidebar::-webkit-scrollbar {
+  display: none;
+}
+.page-scroll-enhanced {
+  scrollbar-width: none;
+}
+.page-scroll-enhanced::-webkit-scrollbar {
+  display: none;
+}
+.page-scroll-thumb {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 8;
+  width: 14px;
+  opacity: 0;
+  pointer-events: none;
+  touch-action: none;
+  transition: opacity 360ms cubic-bezier(.18, .75, .35, 1);
+}
+.page-scroll-thumb::before {
+  content: "";
+  position: absolute;
+  inset: 0 3px 0 auto;
+  width: 6px;
+  border-radius: 999px;
+  background: var(--signal);
+}
+.page-scroll-thumb.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transition-timing-function: cubic-bezier(.55, .05, .78, .45);
+  transition-duration: 220ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-scroll-thumb { transition: none; }
+}
+@media (forced-colors: active) {
+  .page-scroll-enhanced { scrollbar-width: auto; }
+  .page-scroll-enhanced::-webkit-scrollbar { display: revert; }
+  .page-scroll-thumb { display: none; }
+}
