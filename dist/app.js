@@ -1,4 +1,5 @@
 import { importRepository, preservePublishedEntries, refreshPublishedCatalog, repoPath, providers, promptName } from './catalog.js';
+import { fetchPreviewIndex, withHostedPreviews } from './hosted-previews.js';
 import { icon } from './icons.js';
 import { loadFrame } from './preview-frame.js';
 import { axes, cred, slug, runKey, normalizeUsage, runEvidence, publicScore, ranks, aggregate, indexed, labelStatus, numberOrNull, numerical, duration, money, quoteCost, isoDate } from './data.js';
@@ -49,7 +50,8 @@ const savedImport = read('catalog',null,true);
 let published = isPublishedSource(savedPublished) && Array.isArray(savedPublished.entries) ? savedPublished : original;
 let custom = Array.isArray(savedImport?.entries) && typeof savedImport.repo === 'string' && !isPublishedSource(savedImport)
   ? preservePublishedEntries(savedImport,original) : null;
-let catalog = custom || published;
+let previewIndex = read('hosted-preview-index',null);
+let catalog = custom || withHostedPreviews(published,previewIndex);
 const ratings = read('ratings',{},true);
 let selected = [], filter={search:'',vendor:'',sort:'model',layout:read('layout',read('list',true,true)?'list':'grid')}, current='', phone=false;
 let toastTimer;
@@ -64,7 +66,7 @@ let catalogPending = false;
 let renderPending = false;
 
 function renderCatalogUpdate(){
-  if(!renderPending || $('#quick-dialog').open || $('#content').contains(document.activeElement) &&
+  if(!renderPending || loaded.size || $('#quick-dialog').open || $('#content').contains(document.activeElement) &&
     document.activeElement.matches('input, select, textarea')) return;
   renderPending = false;
   render(true);
@@ -77,17 +79,26 @@ async function syncPublishedCatalog(){
   nextCatalogCheck = Date.now()+catalogRefreshMs;
   try{
     const checked = published;
-    const result = await refreshPublishedCatalog(checked);
-    if(result===checked || published!==checked) return;
-    published = preservePublishedEntries(result,original);
-    persist('published-catalog',published);
-    if(custom) return;
-    catalog = published;
+    const [source,hosted] = await Promise.allSettled([refreshPublishedCatalog(checked),fetchPreviewIndex()]);
+    let changed = false;
+    if(source.status==='fulfilled' && source.value!==checked && published===checked){
+      published = preservePublishedEntries(source.value,original);
+      persist('published-catalog',published);
+      changed = true;
+    }
+    if(source.status==='rejected' && [403,429].includes(source.reason?.status)){
+      nextCatalogCheck = Math.max(Date.now()+300_000,source.reason.retryAt||0);
+    }
+    if(hosted.status==='fulfilled' && JSON.stringify(hosted.value)!==JSON.stringify(previewIndex)){
+      previewIndex = hosted.value;
+      persist('hosted-preview-index',previewIndex);
+      changed = true;
+    }
+    if(custom || !changed) return;
+    catalog = withHostedPreviews(published,previewIndex);
     selected = selected.filter(entryBy);
     renderPending = true;
     renderCatalogUpdate();
-  }catch(error){
-    if([403,429].includes(error.status)) nextCatalogCheck = Math.max(Date.now()+300_000,error.retryAt||0);
   }finally{
     catalogPending = false;
   }
@@ -195,7 +206,16 @@ function promptPanel(id,info){
   return '<div class="stack">'+tiles([['Revision',info.revision||'Not recorded'],['Source',info.provenance||'Brief summary only']])+group('Prompt text',(info.prompt?'<pre class="prompt">'+esc(info.prompt)+'</pre><div class="row">'+btn('Copy prompt','copy-prompt','',id)+external('Prompt source',safe(info.source))+'</div>':notice('No full prompt is attached.')))+(Array.isArray(info.criteria)?group('Acceptance criteria','<ul>'+map(info.criteria,item=>'<li>'+esc(item)+'</li>')+'</ul>'):'')+'</div>';
 }
 function preview(entry,id,small=false){
-  if(!loaded.has(id)) return '<div class="preview-shell">'+(asset(entry)?'<img class="shot" src="'+esc(asset(entry))+'" alt="'+esc(entry.model+' screenshot')+'">':'')+'</div><div class="row">'+(previewable(entry)?btn('Run preview','run-preview','primary',id):'')+external('Open fullscreen',safe(entry.full||entry.live))+'</div>';
+  if(!loaded.has(id)){
+    const available=previewable(entry);
+    const status=available
+      ? entry.buildStatus==='review' && !entry.inline ? 'The preview built, but browser verification found an issue.' : ''
+      : entry.buildStatus==='failed' ? 'This submission’s static preview could not be built.' :
+        custom ? 'No runnable preview is published for this submission.' : 'The automatic preview for this revision is pending.';
+    return (asset(entry)?'<div class="preview-shell"><img class="shot" src="'+esc(asset(entry))+'" alt="'+esc(entry.model+' screenshot')+'"></div>':'')+
+      (status?notice(status):'')+'<div class="row">'+(available?btn('Run preview','run-preview','primary',id):external('Open source',safe(entry.source)))+
+      external('Open fullscreen',safe(entry.full||entry.live))+'</div>';
+  }
   const inline=safe(entry.inline), direct=safe(entry.live||entry.full);
   return '<div class="preview-shell"><iframe class="frame '+(phone?'phone':'')+'" title="'+esc(entry.model+' website preview')+'" sandbox="allow-scripts" referrerpolicy="no-referrer" '+(entry.live||!inline?'src="'+esc(direct)+'"':'data-inline="'+esc(inline)+'" data-poster="'+esc(asset(entry))+'"')+'></iframe></div><div class="row">'+btn('Stop preview','stop-preview','',id)+(!small?btn('Reload preview','reload','',id):'')+external('Open fullscreen',safe(entry.full||entry.live))+'</div>';
 }
@@ -392,7 +412,7 @@ document.addEventListener('click',event=>{
   case 'run-json':if(e)download(slug(e.model)+'-run.json',{...e,evidence:runEvidence(e)});break;
   case 'restore':
     custom=null;
-    catalog=published;
+    catalog=withHostedPreviews(published,previewIndex);
     selected=[];
     persist('catalog',null,true);
     nextCatalogCheck=0;
@@ -433,7 +453,7 @@ document.addEventListener('submit',async event=>{
         published=imported;
         persist('published-catalog',published);
       }
-      catalog=custom||published;
+      catalog=custom||withHostedPreviews(published,previewIndex);
       selected=[];
       persist('catalog',custom,true);
       render(true);

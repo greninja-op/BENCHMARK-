@@ -10,7 +10,9 @@ The frontend is a buildless ES-module application. Run `python3 -m http.server 8
 
 The public catalog follows `greninja-op/Benchmarks` on `main`. Put each site's files in `<benchmark>/<model>/`. Commit a site entry point such as `index.html`, `dist/index.html`, `build/index.html` or `out/index.html`, or include a `package.json` for a source-only submission. The showcase checks GitHub when opened and every two minutes while visible. It uses the latest complete catalog it can read, including removals. Settings can temporarily switch this browser to a different source.
 
-For a gallery image, commit a browser screenshot such as `screenshots/hero.webp`. A committed static build can appear in the preview. For a source-only submission with a hosted site, set its HTTPS URL as `preview` in the catalog metadata.
+The Git-connected `benchmark-fieldnotes-previews` project builds previews on each push to the source repository's `main` branch. Submit a static site with an `index.html`, or a self-contained project whose `build` script produces an `index.html` in `dist`, `build`, or `out`. Include the lockfile for repeatable dependency installs. The preview project checks builds in Chromium and captures gallery images. Benchmark Studio matches them to the exact submission tree from GitHub. A committed screenshot such as `screenshots/hero.webp` takes priority.
+
+For a submission that relies on a server, secrets, or a custom output layout, publish it on its own host and set its HTTPS URL as `preview` in the catalog metadata.
 
 An optional root `benchmark.json` in the source repo follows the same sync. Its `briefs` object maps the benchmark folder name to title, summary, provenance, revision, and prompt. The `entries` array maps a source folder via `path` and may include `screenshot`, `preview`, `key` (a permanent URL identifier), `modelKey`, and `evidence`. Each entry refers to an existing source folder.
 
