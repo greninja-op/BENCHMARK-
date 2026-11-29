@@ -37,7 +37,8 @@ function persist(name,value,legacy=false){
 const [original, content] = await Promise.all([json('/benchmarks.json'),json('/evidence.json')]).catch(error=>{
   $('#content').innerHTML=notice(error.message); throw error;
 });
-const asset = entry => safe(entry.screenshot||entry.still);
+const currentImages = entry => [entry.screenshot, ...(entry.screenshotAlternates || []), entry.still].map(safe).filter(Boolean);
+const asset = entry => currentImages(entry)[0] || '';
 const provider = entry => entry.providerName||providers[entry.provider]?.[0]||'Other';
 const modelKey = entry => entry.modelKey||slug(entry.model);
 const renderRunLink = entry => '<a class="text-link" href="'+href('run',runKey(entry))+'">'+esc(entry.model)+'</a>';
@@ -46,7 +47,7 @@ const score = entry => ratings[ratingKey(entry)] ?? null;
 const modelLink = entry => '<a class="text-link" href="'+href('models',modelKey(entry))+'">'+esc(entry.model)+'</a>';
 const isPublishedSource = data => typeof data?.repo === 'string' &&
   data.repo.toLowerCase() === original.repo.toLowerCase() && data.branch === original.branch;
-const savedPublished = read('published-catalog',null);
+const savedPublished = read('published-catalog-v2',null);
 const savedImport = read('catalog',null,true);
 let published = isPublishedSource(savedPublished) && Array.isArray(savedPublished.entries) ? savedPublished : original;
 let custom = Array.isArray(savedImport?.entries) && typeof savedImport.repo === 'string' && !isPublishedSource(savedImport)
@@ -83,8 +84,8 @@ async function syncPublishedCatalog(){
     const [source,hosted] = await Promise.allSettled([refreshPublishedCatalog(checked),fetchPreviewIndex()]);
     let changed = false;
     if(source.status==='fulfilled' && source.value!==checked && published===checked){
-      published = preservePublishedEntries(source.value,original);
-      persist('published-catalog',published);
+      published = preservePublishedEntries(preservePublishedEntries(source.value,original),checked);
+      persist('published-catalog-v2',published);
       changed = true;
     }
     if(source.status==='rejected' && [403,429].includes(source.reason?.status)){
@@ -131,8 +132,48 @@ function nav(active){
 const groups = () => [...new Set(catalog.entries.map(entry=>entry.prompt))].sort((a,b)=>brief(a).title.localeCompare(brief(b).title));
 function findEntries(id){return catalog.entries.filter(entry=>entry.prompt===id);}
 const previewable = entry => Boolean(safe(entry.live||entry.inline||entry.full));
+
+function thumbnail(entries, title, fit='') {
+  const images = [];
+  const seen = new Set();
+  for (const [urls, previous] of [
+    [entries.flatMap(entry=>[...currentImages(entry)]), false],
+    [entries.map(entry=>safe(entry.previousScreenshot)), true]
+  ]) {
+    for (const url of urls) {
+      if (!url || seen.has(url)) continue;
+      seen.add(url);
+      images.push({url,previous});
+    }
+  }
+  const [first,...alternates] = images;
+  return '<span class="run-thumbnail '+fit+(first?.previous?' is-previous':'')+(first?'':' is-pending')+'">'+
+    (first?'<img src="'+esc(first.url)+'" data-thumbnail-alternates="'+esc(JSON.stringify(alternates))+'" loading="lazy" alt="'+
+      esc(title+(first.previous?' (previous revision)':''))+'" data-thumbnail-label="'+esc(title)+'">':'')+
+    '<span class="thumbnail-status">Previous screenshot</span>'+
+    '<span class="thumbnail-placeholder">'+icon('desktop')+'<span>Screenshot pending</span></span></span>';
+}
+
+document.addEventListener('error',event=>{
+  const image=event.target;
+  if (!(image instanceof HTMLImageElement) || image.dataset.thumbnailAlternates===undefined) return;
+  const frame=image.closest('.run-thumbnail');
+  const candidates=JSON.parse(image.dataset.thumbnailAlternates);
+  const next=candidates.shift();
+  if (!next) {
+    image.hidden=true;
+    frame.classList.remove('is-previous');
+    frame.classList.add('is-pending');
+    return;
+  }
+  image.dataset.thumbnailAlternates=JSON.stringify(candidates);
+  frame.classList.toggle('is-previous',next.previous);
+  image.alt=image.dataset.thumbnailLabel+(next.previous?' (previous revision)':'');
+  image.src=next.url;
+},true);
+
 function cover(entry,title=''){
-  return asset(entry)?'<img src="'+esc(asset(entry))+'" loading="lazy" alt="'+esc(title||entry.model+' website screenshot')+'">':'<span class="missing">Screenshot unavailable</span>';
+  return thumbnail([entry],title||entry.model+' website screenshot');
 }
 function home(){
   return gallery('',new URLSearchParams());
@@ -193,9 +234,11 @@ function gallery(id,q){
   if(!id)return intro('Website benchmarks','Explore how different models respond to the same website brief.')+link('Connect a repository',href('settings'));
   if(!groups().includes(id))return missing('Benchmark');
   const info=brief(id), entries=findEntries(id), tab=q.get('tab')||'gallery';
-  const image=id==='airpods max'&&catalog.repo.toLowerCase()===original.repo.toLowerCase()?'/studio-assets/original-hero.jpg':asset(entries.find(asset)||{});
+  const art=id==='airpods max'&&catalog.repo.toLowerCase()===original.repo.toLowerCase()
+    ? [{screenshot:'/studio-assets/original-hero.jpg'},...entries.slice(0,5)] : entries.filter(asset).slice(0,5);
+  if (!art.length) art.push(...entries.slice(0,5));
   const metric=(key,value,label)=>'<span>'+icon(key)+value+' '+label+'</span>';
-  const hero='<section class="hero"><div class="hero-copy"><p class="eyebrow">Benchmark brief</p><h2>'+esc(info.title)+'</h2><p>'+esc(info.summary)+'</p><div class="hero-meta">'+metric('layers',entries.length,'submissions')+metric('play',entries.filter(previewable).length,'previews')+metric('grid',new Set(entries.map(provider)).size,'providers')+'</div></div><div class="hero-media">'+(image?'<img src="'+esc(image)+'" alt="'+esc(info.title+' website preview')+'">':'')+'</div></section>';
+  const hero='<section class="hero"><div class="hero-copy"><p class="eyebrow">Benchmark brief</p><h2>'+esc(info.title)+'</h2><p>'+esc(info.summary)+'</p><div class="hero-meta">'+metric('layers',entries.length,'submissions')+metric('play',entries.filter(previewable).length,'previews')+metric('grid',new Set(entries.map(provider)).size,'providers')+'</div></div><div class="hero-media">'+thumbnail(art,info.title+' website preview')+'</div></section>';
   const switcher=groups().length>1?'<select id="brief-select" aria-label="Select benchmark">'+map(groups(),key=>opt(key,brief(key).title,id))+'</select>':'';
   const actions='<div class="tabs" aria-label="Benchmark views">'+map([['gallery','Gallery'],['results','Results'],['prompt','Prompt']],([value,label])=>'<a class="tab" '+(tab===value?'aria-current="page"':'')+' href="'+href('gallery',id,{tab:value})+'">'+label+'</a>')+link('Export',href('export','',{brief:id,mode:'design'}))+'</div>';
   return intro('Website benchmarks','Explore how different models respond to the same website brief.')+switcher+hero+
@@ -213,7 +256,7 @@ function preview(entry,id,small=false){
       ? entry.buildStatus==='review' && !entry.inline ? 'The preview built, but browser verification found an issue.' : ''
       : entry.buildStatus==='failed' ? 'This submission’s static preview could not be built.' :
         custom ? 'No runnable preview is published for this submission.' : 'The automatic preview for this revision is pending.';
-    return (asset(entry)?'<div class="preview-shell"><img class="shot" src="'+esc(asset(entry))+'" alt="'+esc(entry.model+' screenshot')+'"></div>':'')+
+    return ('<div class="preview-shell">'+thumbnail([entry],entry.model+' screenshot','thumbnail-fit')+'</div>')+
       (status?notice(status):'')+'<div class="row">'+(available?btn('Run preview','run-preview','primary',id):external('Open source',safe(entry.source)))+
       external('Open fullscreen',safe(entry.full||entry.live))+'</div>';
   }
@@ -454,7 +497,7 @@ document.addEventListener('submit',async event=>{
       custom=isPublishedSource(imported)?null:imported;
       if(!custom){
         published=imported;
-        persist('published-catalog',published);
+        persist('published-catalog-v2',published);
       }
       catalog=custom||withHostedPreviews(published,previewIndex);
       selected=[];

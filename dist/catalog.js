@@ -39,17 +39,14 @@ export const segments = value => value.split('/').filter(Boolean);
 export const slug = value => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export const starterHero = './assets/original-hero.jpg';
 
-function screenshotPath(files) {
+function screenshotPaths(files) {
   const candidates = [
+    /^screenshots\/hero\.(?:webp|png|jpe?g|avif)$/i,
     /^(?:(?:screenshots?|previews?|captures|public\/stills)\/)?(?:hero|home|desktop|index)\.(?:webp|png|jpe?g|avif)$/i,
     /^(?:screenshots?|previews?|captures)\/(?:desktop[-_]\d+[-_]hero|01[-_].*)\.(?:webp|png|jpe?g|avif)$/i,
-    /^qa\/reports\/prod-verify-desktop\.(?:webp|png|jpe?g|avif)$/i
+    /^qa\/(?:reports\/prod-verify-desktop|screenshots\/desktop\/[^/]*hero[^/]*)\.(?:webp|png|jpe?g|avif)$/i
   ];
-  for (const pattern of candidates) {
-    const file = files.find(path => pattern.test(path));
-    if (file) return file;
-  }
-  return '';
+  return [...new Set(candidates.flatMap(pattern => files.filter(path => pattern.test(path))))].slice(0, 8);
 }
 
 export function discover(tree, repo, ref, manifest = {}) {
@@ -76,12 +73,13 @@ export function discover(tree, repo, ref, manifest = {}) {
     const [prompt, model] = segments(key);
     const staticPath = ['dist/index.html','build/index.html','out/index.html','index.html'].find(path => files.includes(path));
     if (!staticPath && !files.includes('package.json') && !configured.has(key)) continue;
-    const thumbnail = screenshotPath(files);
+    const screenshots = screenshotPaths(files).map(path => raw + pathEncode(key + '/' + path));
     entries.push({
       id: key, prompt, treeSha:folders.get(key) || null, model: typeof option.model === 'string' && option.model.trim() ? option.model.trim() : displayName(model),
       provider: Object.hasOwn(providers, option.provider) ? option.provider : providerKey(model),
       source: 'https://github.com/' + repo + '/tree/' + encodeURIComponent(ref) + '/' + pathEncode(key),
-      screenshot: safeURL(option.screenshot) || (thumbnail ? raw + pathEncode(key + '/' + thumbnail) : ''),
+      screenshot: safeURL(option.screenshot) || screenshots[0] || '',
+      screenshotAlternates: screenshots,
       live: safeURL(option.preview), staticPath: staticPath || '',
       hasBuild: files.includes('package.json') && staticPath === 'index.html',
       key: typeof option.key === 'string' ? option.key : undefined,
@@ -147,7 +145,10 @@ async function readCatalog(metadata, target, revision, token) {
   const entries = discover(tree, metadata.full_name, revision, manifest);
   const website = 'https://' + metadata.owner.login.toLowerCase() + '.github.io/' + (metadata.name.toLowerCase() === metadata.owner.login.toLowerCase() + '.github.io' ? '' : encodeURIComponent(metadata.name) + '/');
   for (const entry of entries) {
-    if (metadata.private && entry.screenshot.startsWith('https://raw.githubusercontent.com/')) entry.screenshot = '';
+    if (metadata.private) {
+      if (entry.screenshot.startsWith('https://raw.githubusercontent.com/')) entry.screenshot = '';
+      entry.screenshotAlternates = [];
+    }
     if (!metadata.private && !entry.live && entry.staticPath && !entry.hasBuild) {
       entry.inline = 'https://cdn.jsdelivr.net/gh/' + metadata.full_name + '@' + revision + '/' + pathEncode(entry.id + '/' + entry.staticPath);
     }
@@ -185,11 +186,15 @@ export function preservePublishedEntries(catalog, published) {
     const old = saved.get(entry.id);
     if (!old) return entry;
     const key = entry.key || old.key;
-    if (!entry.treeSha || entry.treeSha !== old.treeSha) return {...entry, key};
+    if (!entry.treeSha || entry.treeSha !== old.treeSha) {
+      return {...entry, key, previousScreenshot:entry.previousScreenshot || old.screenshot || old.still || old.previousScreenshot};
+    }
     return {
       ...old, ...entry, key,
       screenshot:entry.screenshot || old.screenshot,
       still:old.still || entry.still,
+      screenshotAlternates:[...(entry.screenshotAlternates || []), ...(old.screenshotAlternates || []), old.screenshot].filter(Boolean),
+      previousScreenshot:entry.previousScreenshot || old.previousScreenshot,
       full:entry.live || entry.full || (old.full?.startsWith('.') ? old.full : ''),
       inline:old.inline?.startsWith('.') ? old.inline : entry.inline || old.inline,
       evidence:entry.evidence

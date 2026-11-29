@@ -1,6 +1,6 @@
 const origin = 'https://benchmark-fieldnotes-runs.vercel.app';
 const previewPath = /^runs\/[a-f0-9]{16}\/index\.html$/;
-const screenshotPath = /^captures\/[a-f0-9]{16}\.jpg$/;
+const screenshotPath = /^captures\/[a-f0-9]{16}\.(?:jpg|png|webp|avif)$/;
 
 export async function fetchPreviewIndex() {
   const response = await fetch(origin + '/preview-index.json', {
@@ -20,15 +20,18 @@ export function withHostedPreviews(catalog, index) {
     .filter(entry => typeof entry?.id === 'string').map(entry => [entry.id, entry]));
   return { ...catalog, entries: catalog.entries.map(entry => {
     const build = byId.get(entry.id);
-    if (!entry.treeSha || build?.treeSha !== entry.treeSha) return entry;
+    const hostedImage = screenshotPath.test(build?.screenshot || '') ? origin + '/' + build.screenshot : '';
+    if (!entry.treeSha || build?.treeSha !== entry.treeSha) {
+      return hostedImage ? { ...entry, previousScreenshot: hostedImage } : entry;
+    }
     const status = ['failed', 'built', 'ready', 'review'].includes(build.status) ? build.status : undefined;
     const preview = !entry.live && status !== 'failed' && previewPath.test(build.path || '')
       ? origin + '/' + build.path : '';
-    const screenshot = !entry.screenshot && !entry.still && status === 'ready' &&
-      screenshotPath.test(build.screenshot || '') ? origin + '/' + build.screenshot : entry.screenshot;
+    const screenshot = entry.screenshot || entry.still || hostedImage;
+    const screenshotAlternates = [...(entry.screenshotAlternates || []), hostedImage].filter(Boolean);
     if (!preview || (status === 'review' && (entry.inline || entry.full))) {
-      return { ...entry, screenshot, buildStatus: status };
+      return { ...entry, screenshot, screenshotAlternates, buildStatus: status };
     }
-    return { ...entry, screenshot, live: preview, full: preview, buildStatus: status };
+    return { ...entry, screenshot, screenshotAlternates, live: preview, full: preview, buildStatus: status };
   }) };
 }
