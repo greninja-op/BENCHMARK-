@@ -8,7 +8,11 @@ The frontend is a buildless ES-module application. Run `python3 -m http.server 8
 
 ## Publish evidence
 
-In the source repository, add a root `benchmark.json`. Its `briefs` object maps the benchmark folder name to title, summary, provenance, revision, and prompt. The `entries` array maps a source folder via `path` and may include `screenshot`, `preview`, `key` (a permanent URL identifier), `modelKey`, and `evidence`. Sync it in Settings for review. Publish shared catalog JSON through this app repository.
+The public catalog follows `greninja-op/Benchmarks` on `main`. Put each site's files in `<benchmark>/<model>/`. Commit a site entry point such as `index.html`, `dist/index.html`, `build/index.html` or `out/index.html`, or include a `package.json` for a source-only submission. The showcase checks GitHub when opened and every two minutes while visible. It uses the latest complete catalog it can read, including removals. Settings can temporarily switch this browser to a different source.
+
+For a gallery image, commit a browser screenshot such as `screenshots/hero.webp`. A committed static build can appear in the preview. For a source-only submission with a hosted site, set its HTTPS URL as `preview` in the catalog metadata.
+
+An optional root `benchmark.json` in the source repo follows the same sync. Its `briefs` object maps the benchmark folder name to title, summary, provenance, revision, and prompt. The `entries` array maps a source folder via `path` and may include `screenshot`, `preview`, `key` (a permanent URL identifier), `modelKey`, and `evidence`. Each entry refers to an existing source folder.
 
 ```json
 {

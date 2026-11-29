@@ -50,9 +50,20 @@ export async function loadFrame(element) {
     const url = new URL(element.dataset.inline, window.location.href);
     const response = await fetch(url, {signal:AbortSignal.timeout(15000)});
     if (!response.ok) throw Error('Preview unavailable');
-    const content = await response.text();
+    let content = await response.text();
     if (!element.isConnected) return;
-    const base = escapeAttribute(new URL('.',url).href);
+    const folder = new URL('.',url);
+    if (url.origin === 'https://cdn.jsdelivr.net' && url.pathname.startsWith('/gh/')) {
+      // Committed website builds can reference assets from their deployment root.
+      const page = new DOMParser().parseFromString(content,'text/html');
+      for (const node of page.querySelectorAll('script[src], link[href], img[src], source[src], video[src], audio[src]')) {
+        const attribute = node.tagName === 'LINK' ? 'href' : 'src';
+        const path = node.getAttribute(attribute);
+        if (/^\/(?!\/)/.test(path)) node.setAttribute(attribute,new URL(path.slice(1),folder).href);
+      }
+      content = '<!doctype html>' + page.documentElement.outerHTML;
+    }
+    const base = escapeAttribute(folder.href);
     const policy = '<meta http-equiv="Content-Security-Policy" content="form-action \'none\'; object-src \'none\'">';
     const fallback = url.origin === location.origin ? await fallbackScript(element) : '';
     const head = '<head>' + policy + '<base href="' + base + '">' + fallback;

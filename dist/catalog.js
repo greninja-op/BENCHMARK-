@@ -13,7 +13,7 @@ const patterns = [
   ['anthropic', /claude|anthropic/i], ['google', /gemini|google|gemma/i],
   ['meta', /\bmuse\b|llama|meta\b/i], ['zai', /\bglm|zhipu|z\.ai/i],
   ['qoder', /qoder|hungerg/i], ['xai', /grok|^xai/i],
-  ['mistral', /mistral|devstral|codestral/i], ['deepseek', /deepseek/i],
+  ['mistral', /mistral|devstral|codestral/i], ['deepseek', /deepse[ea]k/i],
   ['moonshot', /kimi|moonshot/i], ['alibaba', /qwen|alibaba/i],
   ['microsoft', /copilot|microsoft|^phi\b/i]
 ];
@@ -21,8 +21,8 @@ export function providerKey(name) {
   return patterns.find(([, pattern]) => pattern.test(name))?.[0] || 'other';
 }
 export function displayName(value) {
-  return value.replace(/_+/g, ' ').replace(/\b(?:chatgpt|gemini|claude|opus|haiku|terra|luna|sol|glm|flash|spark|neon|carbon|hydrogen|max|high|medium|xhigh|agy|qoder|ai studio|stealth)\b/gi, word => ({
-    chatgpt:'ChatGPT', glm:'GLM', agy:'AGY', 'ai studio':'AI Studio', xhigh:'XHigh'
+  return value.replace(/_+/g, ' ').replace(/\b(?:chatgpt|deepse[ea]k|gemini|claude|opus|haiku|terra|luna|sol|glm|flash|spark|neon|carbon|hydrogen|max|high|medium|xhigh|agy|qoder|ai studio|stealth)\b/gi, word => ({
+    chatgpt:'ChatGPT', deepseek:'DeepSeek', deepseak:'DeepSeek', glm:'GLM', agy:'AGY', 'ai studio':'AI Studio', xhigh:'XHigh'
   })[word.toLowerCase()] || word[0].toUpperCase() + word.slice(1).toLowerCase());
 }
 export function promptName(value) {
@@ -38,6 +38,19 @@ export const pathEncode = value => value.split('/').map(encodeURIComponent).join
 export const segments = value => value.split('/').filter(Boolean);
 export const slug = value => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export const starterHero = './assets/original-hero.jpg';
+
+function screenshotPath(files) {
+  const candidates = [
+    /^(?:(?:screenshots?|previews?|captures|public\/stills)\/)?(?:hero|home|desktop|index)\.(?:webp|png|jpe?g|avif)$/i,
+    /^(?:screenshots?|previews?|captures)\/(?:desktop[-_]\d+[-_]hero|01[-_].*)\.(?:webp|png|jpe?g|avif)$/i,
+    /^qa\/reports\/prod-verify-desktop\.(?:webp|png|jpe?g|avif)$/i
+  ];
+  for (const pattern of candidates) {
+    const file = files.find(path => pattern.test(path));
+    if (file) return file;
+  }
+  return '';
+}
 
 export function discover(tree, repo, ref, manifest = {}) {
   const blobs = tree.filter(item => item.type === 'blob');
@@ -63,7 +76,7 @@ export function discover(tree, repo, ref, manifest = {}) {
     const [prompt, model] = segments(key);
     const staticPath = ['dist/index.html','build/index.html','out/index.html','index.html'].find(path => files.includes(path));
     if (!staticPath && !files.includes('package.json') && !configured.has(key)) continue;
-    const thumbnail = files.find(path => /^(?:screenshots?|previews?)\/(?:hero|home|desktop|index|01[-_].*)\.(?:webp|png|jpe?g)$/i.test(path));
+    const thumbnail = screenshotPath(files);
     entries.push({
       id: key, prompt, treeSha:folders.get(key) || null, model: typeof option.model === 'string' && option.model.trim() ? option.model.trim() : displayName(model),
       provider: Object.hasOwn(providers, option.provider) ? option.provider : providerKey(model),
@@ -80,42 +93,106 @@ export function discover(tree, repo, ref, manifest = {}) {
   return entries.sort((a,b) => a.model.localeCompare(b.model, undefined, {numeric:true}));
 }
 
-async function request(url, token) {
+async function request(url, token, cache = 'default') {
   const headers = {Accept:'application/vnd.github+json'};
   if (token) headers.Authorization = 'Bearer ' + token;
-  const response = await fetch(url, {headers, signal:AbortSignal.timeout(20000)});
+  const response = await fetch(url, {headers, cache, signal:AbortSignal.timeout(15000)});
   if (!response.ok) {
     const messages = {401:'GitHub rejected the token.', 403:'GitHub denied access or the API rate limit was reached.', 404:'GitHub could not find that repository or branch.', 429:'GitHub rate limit reached. Try again later.'};
     const error = Error(messages[response.status] || 'GitHub returned HTTP ' + response.status + '.');
     error.status = response.status;
+    if ([403,429].includes(response.status)) {
+      const retry = Number(response.headers.get('Retry-After'));
+      const reset = Number(response.headers.get('X-RateLimit-Reset'));
+      error.retryAt = retry > 0 ? Date.now() + retry * 1000 : reset * 1000;
+    }
     throw error;
   }
   return response.json();
 }
-export async function importRepository(repo, branch, token) {
-  const api = 'https://api.github.com/repos/' + repo;
-  const metadata = await request(api, token);
-  const target = branch.trim() || metadata.default_branch;
-  const commit = await request(api + '/commits/' + encodeURIComponent(target), token);
-  const tree = await request(api + '/git/trees/' + encodeURIComponent(commit.sha) + '?recursive=1', token);
-  if (tree.truncated) throw Error('GitHub returned an incomplete tree. Import a smaller repository or branch.');
+
+async function loadTree(api, revision, token) {
+  const read = (sha, recursive) => request(api + '/git/trees/' + sha + (recursive ? '?recursive=1' : ''), token);
+  const result = await read(revision, true);
+  if (!result.truncated) return result.tree;
+
+  // Walk individual trees when the recursive response exceeds GitHub's size limit.
+  const entries = [];
+  async function walk(sha, prefix) {
+    const {tree, truncated} = await read(sha, false);
+    if (truncated) throw Error('GitHub returned an incomplete tree.');
+    for (const entry of tree) {
+      const path = prefix + entry.path;
+      if (prefix && entry.path.startsWith('.') && path.split('/').length <= 2) continue;
+      entries.push({...entry, path});
+      if (entry.type === 'tree' && !entry.path.startsWith('.')) await walk(entry.sha, path + '/');
+    }
+  }
+  await walk(result.sha, '');
+  return entries;
+}
+
+async function readCatalog(metadata, target, revision, token) {
+  const api = 'https://api.github.com/repos/' + metadata.full_name;
+  const tree = await loadTree(api, revision, token);
   let manifest = {};
-  if (tree.tree.some(file => file.path === 'benchmark.json')) {
-    const file = await request(api + '/contents/benchmark.json?ref=' + encodeURIComponent(target), token);
-    try { manifest = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(file.content), c => c.charCodeAt(0)))) || {}; }
+  if (tree.some(file => file.type === 'blob' && file.path === 'benchmark.json')) {
+    const file = await request(api + '/contents/benchmark.json?ref=' + encodeURIComponent(revision), token);
+    try {
+      manifest = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(file.content), c => c.charCodeAt(0))));
+      if (!manifest || typeof manifest !== 'object' || Array.isArray(manifest)) throw Error();
+    }
     catch { throw Error('The repository’s benchmark.json must contain valid JSON.'); }
   }
-  const entries = discover(tree.tree, metadata.full_name, commit.sha, manifest);
-  if (!entries.length) throw Error('No submissions found. Use a Prompt name / Model name / website files folder structure.');
+  const entries = discover(tree, metadata.full_name, revision, manifest);
   const website = 'https://' + metadata.owner.login.toLowerCase() + '.github.io/' + (metadata.name.toLowerCase() === metadata.owner.login.toLowerCase() + '.github.io' ? '' : encodeURIComponent(metadata.name) + '/');
   for (const entry of entries) {
     if (metadata.private && entry.screenshot.startsWith('https://raw.githubusercontent.com/')) entry.screenshot = '';
     if (!metadata.private && !entry.live && entry.staticPath && !entry.hasBuild) {
-      entry.inline = 'https://cdn.jsdelivr.net/gh/' + metadata.full_name + '@' + commit.sha + '/' + pathEncode(entry.id + '/' + entry.staticPath);
+      entry.inline = 'https://cdn.jsdelivr.net/gh/' + metadata.full_name + '@' + revision + '/' + pathEncode(entry.id + '/' + entry.staticPath);
     }
     if (metadata.has_pages && !entry.live && entry.staticPath && !entry.hasBuild) {
       entry.full = website + pathEncode(entry.id + '/' + entry.staticPath);
     }
   }
-  return {repo:metadata.full_name, branch:target, revision:commit.sha, private:metadata.private, briefs:manifest.briefs, entries};
+  return {repo:metadata.full_name, branch:target, revision, private:metadata.private, briefs:manifest.briefs, entries};
+}
+
+export async function importRepository(repo, branch, token) {
+  const api = 'https://api.github.com/repos/' + repo;
+  const metadata = await request(api, token);
+  const target = branch.trim() || metadata.default_branch;
+  const commit = await request(api + '/commits/' + encodeURIComponent(target), token);
+  const catalog = await readCatalog(metadata, target, commit.sha, token);
+  if (!catalog.entries.length) throw Error('No submissions found. Use a Prompt name / Model name / website files folder structure.');
+  return catalog;
+}
+
+export async function refreshPublishedCatalog(current) {
+  const {repo, branch, revision} = current;
+  const ref = await request('https://api.github.com/repos/' + repo + '/git/ref/heads/' + pathEncode(branch), '', 'no-cache');
+  const head = ref.object?.sha;
+  if (!/^[a-f0-9]{40}$/.test(head || '')) throw Error('GitHub did not return a branch revision.');
+  if (head === revision) return current;
+  const [owner, name] = segments(repo);
+  return readCatalog({full_name:repo, owner:{login:owner}, name, private:false}, branch, head);
+}
+
+export function preservePublishedEntries(catalog, published) {
+  if (catalog.repo.toLowerCase() !== published.repo.toLowerCase()) return catalog;
+  const saved = new Map(published.entries.map(entry => [entry.id,entry]));
+  return {...catalog, entries:catalog.entries.map(entry => {
+    const old = saved.get(entry.id);
+    if (!old) return entry;
+    const key = entry.key || old.key;
+    if (!entry.treeSha || entry.treeSha !== old.treeSha) return {...entry, key};
+    return {
+      ...old, ...entry, key,
+      screenshot:entry.screenshot || old.screenshot,
+      still:old.still || entry.still,
+      full:entry.live || entry.full || (old.full?.startsWith('.') ? old.full : ''),
+      inline:old.inline?.startsWith('.') ? old.inline : entry.inline || old.inline,
+      evidence:entry.evidence
+    };
+  })};
 }

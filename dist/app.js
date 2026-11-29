@@ -1,4 +1,4 @@
-import { importRepository, repoPath, providers, promptName } from './catalog.js';
+import { importRepository, preservePublishedEntries, refreshPublishedCatalog, repoPath, providers, promptName } from './catalog.js';
 import { icon } from './icons.js';
 import { loadFrame } from './preview-frame.js';
 import { axes, cred, slug, runKey, normalizeUsage, runEvidence, publicScore, ranks, aggregate, indexed, labelStatus, numberOrNull, numerical, duration, money, quoteCost, isoDate } from './data.js';
@@ -42,7 +42,14 @@ const renderRunLink = entry => '<a class="text-link" href="'+href('run',runKey(e
 const ratingKey = entry => JSON.stringify([catalog.repo.toLowerCase(),entry.id]);
 const score = entry => ratings[ratingKey(entry)] ?? null;
 const modelLink = entry => '<a class="text-link" href="'+href('models',modelKey(entry))+'">'+esc(entry.model)+'</a>';
-let catalog = preserve(read('catalog',original,true));
+const isPublishedSource = data => typeof data?.repo === 'string' &&
+  data.repo.toLowerCase() === original.repo.toLowerCase() && data.branch === original.branch;
+const savedPublished = read('published-catalog',null);
+const savedImport = read('catalog',null,true);
+let published = isPublishedSource(savedPublished) && Array.isArray(savedPublished.entries) ? savedPublished : original;
+let custom = Array.isArray(savedImport?.entries) && typeof savedImport.repo === 'string' && !isPublishedSource(savedImport)
+  ? preservePublishedEntries(savedImport,original) : null;
+let catalog = custom || published;
 const ratings = read('ratings',{},true);
 let selected = [], filter={search:'',vendor:'',sort:'model',layout:read('layout',read('list',true,true)?'list':'grid')}, current='', phone=false;
 let toastTimer;
@@ -51,14 +58,39 @@ const theme = matchMedia('(prefers-color-scheme:light)');
 const themeNames={dark:'Dark',light:'Light',system:'System'};
 function applyTheme(){const prefs=read('appearance','light');document.documentElement.dataset.theme=prefs==='system'?(theme.matches?'light':'dark'):prefs;}
 applyTheme(); theme.addEventListener('change',applyTheme);
-function preserve(data) {
-  if(!Array.isArray(data?.entries)||typeof data.repo!=='string') return original;
-  if(data.repo.toLowerCase()!==original.repo.toLowerCase()) return data;
-  return {...data,entries:data.entries.map(e=>{
-    const old=original.entries.find(item=>item.id===e.id);
-    const same=old&&(data.revision===original.revision||e.treeSha&&e.treeSha===old.treeSha);
-    return same?{...old,...e,key:old.key,screenshot:old.screenshot||e.screenshot,still:old.still||e.still,full:e.live||old.full||e.full,inline:old.inline||e.inline,evidence:e.evidence||old.evidence}:e;
-  })};
+const catalogRefreshMs = 120_000;
+let nextCatalogCheck = 0;
+let catalogPending = false;
+let renderPending = false;
+
+function renderCatalogUpdate(){
+  if(!renderPending || $('#quick-dialog').open || $('#content').contains(document.activeElement) &&
+    document.activeElement.matches('input, select, textarea')) return;
+  renderPending = false;
+  render(true);
+}
+
+async function syncPublishedCatalog(){
+  renderCatalogUpdate();
+  if(custom || document.hidden || catalogPending || Date.now()<nextCatalogCheck) return;
+  catalogPending = true;
+  nextCatalogCheck = Date.now()+catalogRefreshMs;
+  try{
+    const checked = published;
+    const result = await refreshPublishedCatalog(checked);
+    if(result===checked || published!==checked) return;
+    published = preservePublishedEntries(result,original);
+    persist('published-catalog',published);
+    if(custom) return;
+    catalog = published;
+    selected = selected.filter(entryBy);
+    renderPending = true;
+    renderCatalogUpdate();
+  }catch(error){
+    if([403,429].includes(error.status)) nextCatalogCheck = Math.max(Date.now()+300_000,error.retryAt||0);
+  }finally{
+    catalogPending = false;
+  }
 }
 function entryBy(id){return catalog.entries.find(entry=>runKey(entry)===id);}
 function brief(id){return catalog.briefs?.[id]||content.briefs?.[id]||{title:promptName(id),summary:'Outputs submitted against a common brief.'};}
@@ -84,7 +116,7 @@ function nav(active){
   const title=[...workspace,...research].find(([name])=>name===active)?.[1]||({method:'Methodology',privacy:'Privacy'}[active]||'Showcase');
   $('#topbar').innerHTML='<div class="breadcrumb"><span>Workspace</span>'+icon('chevron-right')+'<strong>'+esc(title)+'</strong></div><a class="button small github-top" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">'+icon('github')+' Source repository</a>';
 }
-const groups = () => [...new Set(catalog.entries.map(entry=>entry.prompt))];
+const groups = () => [...new Set(catalog.entries.map(entry=>entry.prompt))].sort((a,b)=>brief(a).title.localeCompare(brief(b).title));
 function findEntries(id){return catalog.entries.filter(entry=>entry.prompt===id);}
 const previewable = entry => Boolean(safe(entry.live||entry.inline||entry.full));
 function cover(entry,title=''){
@@ -151,7 +183,7 @@ function gallery(id,q){
   const info=brief(id), entries=findEntries(id), tab=q.get('tab')||'gallery';
   const image=id==='airpods max'&&catalog.repo.toLowerCase()===original.repo.toLowerCase()?'/studio-assets/original-hero.jpg':asset(entries.find(asset)||{});
   const metric=(key,value,label)=>'<span>'+icon(key)+value+' '+label+'</span>';
-  const hero='<section class="hero"><div class="hero-copy"><p class="eyebrow">Benchmark brief</p><h2>'+esc(info.title)+'</h2><p>'+esc(info.summary)+'</p><div class="hero-meta">'+metric('layers',entries.length,'submissions')+metric('play',entries.filter(previewable).length,'live')+metric('grid',new Set(entries.map(provider)).size,'providers')+'</div></div><div class="hero-media">'+(image?'<img src="'+esc(image)+'" alt="'+esc(info.title+' website preview')+'">':'')+'</div></section>';
+  const hero='<section class="hero"><div class="hero-copy"><p class="eyebrow">Benchmark brief</p><h2>'+esc(info.title)+'</h2><p>'+esc(info.summary)+'</p><div class="hero-meta">'+metric('layers',entries.length,'submissions')+metric('play',entries.filter(previewable).length,'previews')+metric('grid',new Set(entries.map(provider)).size,'providers')+'</div></div><div class="hero-media">'+(image?'<img src="'+esc(image)+'" alt="'+esc(info.title+' website preview')+'">':'')+'</div></section>';
   const switcher=groups().length>1?'<select id="brief-select" aria-label="Select benchmark">'+map(groups(),key=>opt(key,brief(key).title,id))+'</select>':'';
   const actions='<div class="tabs" aria-label="Benchmark views">'+map([['gallery','Gallery'],['results','Results'],['prompt','Prompt']],([value,label])=>'<a class="tab" '+(tab===value?'aria-current="page"':'')+' href="'+href('gallery',id,{tab:value})+'">'+label+'</a>')+link('Export',href('export','',{brief:id,mode:'design'}))+'</div>';
   return intro('Website benchmarks','Explore how different models respond to the same website brief.')+switcher+hero+
@@ -260,7 +292,7 @@ function historySeries(label,records,key,unit,plain=false){
 }
 const githubWeb='https://github.com/greninja-op/BENCHMARK-';
 function promptList(mode,text='',sort='new'){
-  const matches=(mode==='community'?content.community||[]:Object.entries({...content.briefs,...catalog.briefs}).map(([id,p])=>({...p,id}))).filter(p=>[p.title,p.prompt,p.author].join(' ').toLowerCase().includes(text.toLowerCase()));
+  const matches=(mode==='community'?content.community||[]:groups().map(id=>({...brief(id),id}))).filter(p=>[p.title,p.prompt,p.author].join(' ').toLowerCase().includes(text.toLowerCase()));
   matches.sort((a,b)=>sort==='top'?(b.votes??0)-(a.votes??0)||a.title.localeCompare(b.title):(b.date||'').localeCompare(a.date||''));
   return matches.length?'<div class="stack">'+map(matches,p=>group(p.title,'<p>'+esc(p.summary||p.provenance||'')+'</p><div class="row">'+link('Read prompt',mode==='community'?href('prompts',p.id,{view:'community'}):href('gallery',p.id,{tab:'prompt'}))+(mode==='community'?pill((p.votes??0)+' votes')+(p.author?link(p.author,href('people',p.author)):''):'')+'</div>'))+'</div>':notice('No published prompts match this view.');
 }
@@ -303,6 +335,7 @@ function openQuickDialog(entry,mode){
 }
 function loadPreviews(){document.querySelectorAll('iframe[data-inline]').forEach(loadFrame);}
 function render(force=false){
+  renderPending = false;
   const r=route(), key=r.name+'|'+r.id+'|'+r.q.toString();
   if(current!==key){
     if(r.name!=='compare'||!current.startsWith('compare|'))loaded.clear();
@@ -357,7 +390,16 @@ document.addEventListener('click',event=>{
   case 'reload': case 'reload-all':render(true);break;
   case 'clear-rating': if(e){delete ratings[ratingKey(e)];persist('ratings',ratings,true);render(true);alert('Rating cleared.');}break;
   case 'run-json':if(e)download(slug(e.model)+'-run.json',{...e,evidence:runEvidence(e)});break;
-  case 'restore':catalog=original;selected=[];persist('catalog',original,true);render(true);alert('Published catalog restored.');break;
+  case 'restore':
+    custom=null;
+    catalog=published;
+    selected=[];
+    persist('catalog',null,true);
+    nextCatalogCheck=0;
+    render(true);
+    void syncPublishedCatalog();
+    alert('Published catalog restored.');
+    break;
   }
 });
 document.addEventListener('input',event=>{
@@ -384,7 +426,19 @@ document.addEventListener('submit',async event=>{
   if(form.id==='quick-rating'||form.id==='rating-form'){const e=entryBy(form.dataset.id), value=numberOrNull(data.rating);if(e&&value!=null&&value<=100){ratings[ratingKey(e)]=value;alert(persist('ratings',ratings,true)?'Personal rating saved.':'Rating saved for this session.');if(form.id==='quick-rating'){$('#quick-dialog').close();render(true);}}return;}
   if(form.id==='repo-form'){
     const status=$('#sync-status');const submit=form.querySelector('[type=submit]');submit.disabled=true;status.textContent='Reading repository…';
-    try{catalog=preserve(await importRepository(repoPath(data.repo),data.branch,data.token));selected=[];persist('catalog',catalog,true);render(true);alert('Imported '+catalog.entries.length+' submissions.');}
+    try{
+      const imported=preservePublishedEntries(await importRepository(repoPath(data.repo),data.branch,data.token),original);
+      custom=isPublishedSource(imported)?null:imported;
+      if(!custom){
+        published=imported;
+        persist('published-catalog',published);
+      }
+      catalog=custom||published;
+      selected=[];
+      persist('catalog',custom,true);
+      render(true);
+      alert('Imported '+catalog.entries.length+' submissions.');
+    }
     catch(error){status.textContent=error.message;submit.disabled=false;}finally{form.elements.token.value='';}
     return;
   }
@@ -405,4 +459,10 @@ document.addEventListener('submit',async event=>{
     $('#issue-handoff button')?.addEventListener('click',()=>copy(body));
   }
 });
-window.addEventListener('hashchange',()=>{if($('#quick-dialog').open)$('#quick-dialog').close();render();$('#content').focus({preventScroll:true});});render();
+window.addEventListener('hashchange',()=>{if($('#quick-dialog').open)$('#quick-dialog').close();render();$('#content').focus({preventScroll:true});});
+$('#quick-dialog').addEventListener('close',()=>queueMicrotask(renderCatalogUpdate));
+window.addEventListener('focus',syncPublishedCatalog);
+document.addEventListener('visibilitychange',syncPublishedCatalog);
+setInterval(syncPublishedCatalog,catalogRefreshMs);
+render();
+void syncPublishedCatalog();
