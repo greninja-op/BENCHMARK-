@@ -4,6 +4,7 @@ import { icon } from './icons.js';
 import { loadFrame } from './preview-frame.js';
 import { axes, cred, slug, runKey, normalizeUsage, runEvidence, publicScore, ranks, aggregate, indexed, labelStatus, numberOrNull, numerical, duration, money, quoteCost, isoDate } from './data.js';
 import { renderExport, configureExport } from './export.js';
+import { closeControls, enhanceControls } from './controls.js';
 const $ = selector => document.querySelector(selector);
 const esc = value => String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const map = (items, fn) => items.map(fn).join('');
@@ -67,7 +68,7 @@ let renderPending = false;
 
 function renderCatalogUpdate(){
   if(!renderPending || loaded.size || $('#quick-dialog').open || $('#content').contains(document.activeElement) &&
-    document.activeElement.matches('input, select, textarea')) return;
+    document.activeElement.matches('input, select, textarea, .control-trigger')) return;
   renderPending = false;
   render(true);
 }
@@ -147,7 +148,7 @@ function filterEntries(entries){
   });
 }
 function searchField(id,placeholder='Search models or providers'){
-  return '<label class="search">'+icon('search')+'<input id="'+id+'" type="search" aria-label="'+placeholder+'" placeholder="'+placeholder+'" value="'+esc(filter.search)+'"></label>';
+  return '<div class="search">'+icon('search')+'<input id="'+id+'" type="search" aria-label="'+placeholder+'" placeholder="'+placeholder+'" value="'+esc(filter.search)+'"></div>';
 }
 function providerOptions(entries,active){
   const options=[...new Map(entries.map(e=>[e.provider,provider(e)]))].sort((a,b)=>a[1].localeCompare(b[1]));
@@ -355,6 +356,7 @@ function openQuickDialog(entry,mode){
 }
 function loadPreviews(){document.querySelectorAll('iframe[data-inline]').forEach(loadFrame);}
 function render(force=false){
+  closeControls();
   renderPending = false;
   const r=route(), key=r.name+'|'+r.id+'|'+r.q.toString();
   if(current!==key){
@@ -365,6 +367,7 @@ function render(force=false){
   const name=['home','run'].includes(r.name)?'gallery':r.name==='people'||r.name==='submit'?'prompts':r.name;
   nav(name);
   $('#content').innerHTML=Object.hasOwn(pages,r.name)?pages[r.name](r):missing('Page');
+  enhanceControls($('#content'));
   document.title=($('#content h1')?.textContent||'Overview')+' | Benchmark Studio';
   loadPreviews();syncTray();
   if(r.name==='export')configureExport(r.q,exportContext(),alert);
