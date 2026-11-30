@@ -2,7 +2,7 @@ import { importRepository, preservePublishedEntries, refreshPublishedCatalog, re
 import { fetchPreviewIndex, withHostedPreviews } from './hosted-previews.js';
 import { icon } from './icons.js';
 import { loadFrame } from './preview-frame.js';
-import { axes, cred, slug, runKey, normalizeUsage, runEvidence, publicScore, ranks, aggregate, indexed, labelStatus, numberOrNull, numerical, duration, money, quoteCost, isoDate } from './data.js';
+import { axes, cred, slug, runKey, resolveRun, normalizeUsage, runEvidence, publicScore, ranks, aggregate, indexed, labelStatus, numberOrNull, numerical, duration, money, quoteCost, isoDate } from './data.js';
 import { renderExport, configureExport } from './export.js';
 import { closeControls, enhanceControls } from './controls.js';
 const $ = selector => document.querySelector(selector);
@@ -47,7 +47,8 @@ const score = entry => ratings[ratingKey(entry)] ?? null;
 const modelLink = entry => '<a class="text-link" href="'+href('models',modelKey(entry))+'">'+esc(entry.model)+'</a>';
 const isPublishedSource = data => typeof data?.repo === 'string' &&
   data.repo.toLowerCase() === original.repo.toLowerCase() && data.branch === original.branch;
-const savedPublished = read('published-catalog-v2',null);
+const publishedCatalogKey = 'published-catalog-v3';
+const savedPublished = read(publishedCatalogKey,null);
 const savedImport = read('catalog',null,true);
 let published = isPublishedSource(savedPublished) && Array.isArray(savedPublished.entries) ? savedPublished : original;
 let custom = Array.isArray(savedImport?.entries) && typeof savedImport.repo === 'string' && !isPublishedSource(savedImport)
@@ -85,7 +86,7 @@ async function syncPublishedCatalog(){
     let changed = false;
     if(source.status==='fulfilled' && source.value!==checked && published===checked){
       published = preservePublishedEntries(preservePublishedEntries(source.value,original),checked);
-      persist('published-catalog-v2',published);
+      persist(publishedCatalogKey,published);
       changed = true;
     }
     if(source.status==='rejected' && [403,429].includes(source.reason?.status)){
@@ -105,7 +106,7 @@ async function syncPublishedCatalog(){
     catalogPending = false;
   }
 }
-function entryBy(id){return catalog.entries.find(entry=>runKey(entry)===id);}
+function entryBy(id){return resolveRun(catalog.entries,id);}
 function brief(id){return catalog.briefs?.[id]||content.briefs?.[id]||{title:promptName(id),summary:'Outputs submitted against a common brief.'};}
 function alert(message){
   clearTimeout(toastTimer); $('#toast').textContent=message;
@@ -263,8 +264,9 @@ function preview(entry,id,small=false){
   const inline=safe(entry.inline), direct=safe(entry.live||entry.full);
   return '<div class="preview-shell"><iframe class="frame '+(phone?'phone':'')+'" title="'+esc(entry.model+' website preview')+'" sandbox="allow-scripts" referrerpolicy="no-referrer" '+(entry.live||!inline?'src="'+esc(direct)+'"':'data-inline="'+esc(inline)+'" data-poster="'+esc(asset(entry))+'"')+'></iframe></div><div class="row">'+btn('Stop preview','stop-preview','',id)+(!small?btn('Reload preview','reload','',id):'')+external('Open fullscreen',safe(entry.full||entry.live))+'</div>';
 }
-function run(id){
-  const entry=entryBy(id);if(!entry)return missing('Run');
+function run(routeId){
+  const entry=entryBy(routeId);if(!entry)return missing('Run');
+  const id=runKey(entry);
   const e=runEvidence(entry), info=brief(entry.prompt), related=findEntries(entry.prompt), i=related.indexOf(entry), cost=evidenceCost(e);
   const previous=related[i-1],next=related[i+1]; const technical = entry.technical;
   const effort=e.effort||entry.model.match(/\((XHigh|Max|High|Medium|Low)\)/i)?.[1]||'Not recorded';
@@ -275,7 +277,9 @@ function run(id){
     (technical?head('Website implementation')+group('Source dependencies',tiles(Object.entries(technical.stack||{}))+external('Pinned package manifest',safe(technical.manifest))):'')+head('Prompt and scorecard','Open the benchmark brief and inspect the published evaluation.')+'<div class="grid two">'+group('Benchmark prompt','<p>'+esc(info.summary)+'</p>'+link('Open prompt',href('gallery',entry.prompt,{tab:'prompt'}))+(e.promptText?'<pre class="prompt">'+esc(e.promptText)+'</pre>':''))+
     group('Scorecard',tiles(axes.map(([key,label])=>[label,numerical(publicScore(entry,key))]))+(e.rubricRevision?'<p>Rubric '+esc(e.rubricRevision)+'</p>':'')+'<form id="rating-form" class="inline-form" data-id="'+esc(id)+'">'+field('Personal rating','rating','number',score(entry)??'','min="0" max="100" step="1"')+'<button class="btn primary" type="submit">Save rating</button>'+btn('Clear rating','clear-rating','',id)+'</form>')+'</div>'+head('Other runs')+'<div class="row">'+(previous?link(previous.model,href('run',runKey(previous))):'')+(next?link(next.model,href('run',runKey(next))):'')+'</div>';
 }
-function compareIds(q){return [...new Set(q.has('runs')?q.getAll('runs'):selected)].filter(entryBy).slice(0,3);}
+function compareIds(q){
+  return [...new Set((q.has('runs')?q.getAll('runs'):selected).map(entryBy).filter(Boolean).map(runKey))].slice(0,3);
+}
 function compareHref(ids){const params=new URLSearchParams();ids.forEach(id=>params.append('runs',id));return '#/compare?'+params;}
 function compare(q){
   const ids=compareIds(q);
@@ -381,7 +385,7 @@ function settings(){
 }
 function missing(type){return intro(type+' unavailable','This item is absent from the active catalog.')+link('Return to benchmarks',href('gallery'),'primary');}
 const pages={home:()=>home(),gallery:({id,q})=>gallery(id,q),run:({id})=>run(id),leaderboard:({id,q})=>leaderboard(id,q),models:({id})=>modelDirectory(id),compare:({q})=>compare(q),history:({id,q})=>history(id,q),usage:({id,q})=>history(id,q,true),prompts:({id,q})=>prompts(id,q),people:({id})=>intro(id,'Published community contributions.')+promptList('community',id),submit:()=>submit(),journal:({id})=>journal(id),method:()=>method(),settings:()=>settings(),privacy:()=>intro('Privacy','Theme, catalog and personal ratings are stored in your browser.')+group('External services','<p>GitHub catalog sync goes directly to GitHub. Previewing a submission may load external resources used by the original project. Benchmark Studio installs no advertising or analytics scripts.</p>')+group('Site support','<p>For sponsorship and project inquiries, use the repository’s discussion channel.</p>'+external('Open project discussions',githubWeb+'/discussions')),export:({q})=>renderExport(q,exportContext())};
-function exportContext(){return {entries:catalog.entries,brief,runKey,publicScore,score,asset,evidenceCost,histories:content.histories||[],plans:content.plans||[],runEvidence,duration,numerical,esc,href,opt,link};}
+function exportContext(){return {entries:catalog.entries,brief,runKey,entryBy,publicScore,score,asset,evidenceCost,histories:content.histories||[],plans:content.plans||[],runEvidence,duration,numerical,esc,href,opt,link};}
 function syncTray(){
   const show=selected.length&&['home','gallery','run','leaderboard'].includes(route().name);
   $('#tray').innerHTML=show?'<div class="row"><strong>'+selected.length+' selected</strong>'+link('Compare',compareHref(selected),'primary')+btn('Clear','clear-selection')+'</div>':'';
@@ -497,7 +501,7 @@ document.addEventListener('submit',async event=>{
       custom=isPublishedSource(imported)?null:imported;
       if(!custom){
         published=imported;
-        persist('published-catalog-v2',published);
+        persist(publishedCatalogKey,published);
       }
       catalog=custom||withHostedPreviews(published,previewIndex);
       selected=[];

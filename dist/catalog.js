@@ -74,11 +74,15 @@ export function discover(tree, repo, ref, manifest = {}) {
     const staticPath = ['dist/index.html','build/index.html','out/index.html','index.html'].find(path => files.includes(path));
     if (!staticPath && !files.includes('package.json') && !configured.has(key)) continue;
     const screenshots = screenshotPaths(files).map(path => raw + pathEncode(key + '/' + path));
+    const configuredPath = typeof option.screenshot === 'string' ? option.screenshot.trim().replace(/^\.\//, '') : '';
+    const relativePath = configuredPath.startsWith(key + '/') ? configuredPath.slice(key.length + 1) : configuredPath;
+    const localScreenshot = files.includes(relativePath) && /\.(?:webp|png|jpe?g|avif)$/i.test(relativePath)
+      ? raw + pathEncode(key + '/' + relativePath) : '';
     entries.push({
       id: key, prompt, treeSha:folders.get(key) || null, model: typeof option.model === 'string' && option.model.trim() ? option.model.trim() : displayName(model),
       provider: Object.hasOwn(providers, option.provider) ? option.provider : providerKey(model),
       source: 'https://github.com/' + repo + '/tree/' + encodeURIComponent(ref) + '/' + pathEncode(key),
-      screenshot: safeURL(option.screenshot) || screenshots[0] || '',
+      screenshot: safeURL(option.screenshot) || localScreenshot || screenshots[0] || '',
       screenshotAlternates: screenshots,
       live: safeURL(option.preview), staticPath: staticPath || '',
       hasBuild: files.includes('package.json') && staticPath === 'index.html',
@@ -186,11 +190,12 @@ export function preservePublishedEntries(catalog, published) {
     const old = saved.get(entry.id);
     if (!old) return entry;
     const key = entry.key || old.key;
+    const legacyKey = entry.legacyKey || old.legacyKey || old.key;
     if (!entry.treeSha || entry.treeSha !== old.treeSha) {
-      return {...entry, key, previousScreenshot:entry.previousScreenshot || old.screenshot || old.still || old.previousScreenshot};
+      return {...entry, key, legacyKey, previousScreenshot:entry.previousScreenshot || old.screenshot || old.still || old.previousScreenshot};
     }
     return {
-      ...old, ...entry, key,
+      ...old, ...entry, key, legacyKey,
       screenshot:entry.screenshot || old.screenshot,
       still:old.still || entry.still,
       screenshotAlternates:[...(entry.screenshotAlternates || []), ...(old.screenshotAlternates || []), old.screenshot].filter(Boolean),

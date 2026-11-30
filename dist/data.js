@@ -12,7 +12,17 @@ export function duration(ms) {
   return seconds < 60 ? numerical(seconds) + ' s' : Math.floor(seconds/60) + 'm ' + Math.floor(seconds%60) + 's';
 }
 export const slug = s => String(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-export const runKey = e => e.key || e.full?.match(/previews\/([^/]+)\//)?.[1] || String(e.id);
+export const runKey = entry => entry.id;
+
+export function resolveRun(entries, id) {
+  if (!id) return undefined;
+  const exact = entries.find(entry => runKey(entry) === id);
+  if (exact) return exact;
+  // Keep unambiguous older links working. Category keys never identify a run.
+  const matches = entries.filter(entry => id !== slug(entry.prompt) &&
+    [entry.key, entry.legacyKey, entry.full?.match(/previews\/([^/]+)\//)?.[1]].includes(id));
+  return matches.length === 1 ? matches[0] : undefined;
+}
 export const axes = [['overall','Overall'],['adherence','Brief adherence'],['visual','Visual quality'],['interaction','Interaction'],['responsive','Responsiveness'],['complete','Completeness']];
 export const cred = [['input','Input tokens'],['output','Output tokens'],['total','Total tokens'],['cached','Cache-read tokens'],['cacheWrite','Cache-write tokens'],['reasoning','Reasoning tokens'],['tool','Tool-prompt tokens']];
 export const allowedStatus = ['ungraded','qualified','disqualified','failed','unattempted'];

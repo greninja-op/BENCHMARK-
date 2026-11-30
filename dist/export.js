@@ -33,7 +33,8 @@ export function configureExport(q,c,notice){
   if(!form)return;
   const {esc}=c, type=$('export-mode'), fmt=$('export-format'), search=$('export-search'), list=$('export-options'), status=$('export-status');
   const images=new Map();
-  let items=pool(q,c,type.value), keys=[...new Set(q.getAll('runs'))].filter(id=>items.some(i=>i.key===id)).slice(0,6);
+  const requested=q.getAll('runs').map(id=>type.value==='design'||type.value==='leaderboard' ? c.entryBy(id)?.id : id);
+  let items=pool(q,c,type.value), keys=[...new Set(requested)].filter(id=>items.some(i=>i.key===id)).slice(0,6);
   let recording=false;
   if(!q.has('runs')) keys=items.slice(0,3).map(i=>i.key);
   function draw(progress=1){
