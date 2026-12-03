@@ -1,0 +1,12 @@
+{
+  "name": "benchmark-studio",
+  "private": true,
+  "type": "module",
+  "description": "Evidence-first website benchmark interface. Buildless ES modules served from dist.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node scripts/browser-smoke.mjs",
+    "sync": "node scripts/sync-catalog.mjs",
+    "serve": "node scripts/serve.mjs"
+  }
+}

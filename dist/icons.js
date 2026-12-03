@@ -15,7 +15,13 @@ const paths = {
   layers:'<path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/>',
   code:'<path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-12-2 14"/>',
   link:'<path d="M13 8h6v6m0-6-8 8"/><path d="M16 13v6H5V8h6"/>',
-  refresh:'<path d="M19 8a8 8 0 1 0 .5 7M19 3v5h-5"/>'
+  refresh:'<path d="M19 8a8 8 0 1 0 .5 7M19 3v5h-5"/>',
+  gauge:'<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-6"/><circle cx="12" cy="17" r="1.4"/>',
+  target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>',
+  rules:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/><path d="M9 4V2h6v2"/>',
+  book:'<path d="M5 4h6a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H5z"/><path d="M19 4h-2a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h2z"/>',
+  award:'<circle cx="12" cy="9" r="5"/><path d="m8.5 13-2 8 5.5-3 5.5 3-2-8"/>',
+  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>'
 };
 export function icon(name) {
   if (name === 'github') return '<img src="/studio-assets/providers/github.svg" width="16" height="16" alt="" class="github-icon">';
