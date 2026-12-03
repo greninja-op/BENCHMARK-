@@ -1,0 +1,86 @@
+{
+  "revision": "31dad11ee53fb53bd1d20569447cf820093d627c",
+  "branch": "main",
+  "observedAt": "2026-12-03T14:32:27.719Z",
+  "entryCount": 28,
+  "counts": {
+    "total": 28,
+    "runnable": 26,
+    "ready": 26,
+    "available": 0,
+    "review": 2,
+    "pending": 0,
+    "failed": 0,
+    "capture": 28,
+    "hostedCapture": 14,
+    "repositoryCapture": 10,
+    "archiveCapture": 15,
+    "studioCapture": 2,
+    "externalCapture": 0,
+    "usage": 3,
+    "qualified": 0,
+    "scored": 0,
+    "reviewed": 0,
+    "ungraded": 28,
+    "unscored": 28,
+    "captureGap": 0,
+    "usageGap": 25,
+    "runnableGap": 2
+  },
+  "rawCounts": {
+    "total": 28,
+    "runnable": 0,
+    "ready": 0,
+    "available": 0,
+    "review": 0,
+    "pending": 28,
+    "failed": 0,
+    "capture": 10,
+    "hostedCapture": 0,
+    "repositoryCapture": 10,
+    "archiveCapture": 0,
+    "studioCapture": 0,
+    "externalCapture": 0,
+    "usage": 3,
+    "qualified": 0,
+    "scored": 0,
+    "reviewed": 0,
+    "ungraded": 28,
+    "unscored": 28,
+    "captureGap": 18,
+    "usageGap": 25,
+    "runnableGap": 28
+  },
+  "configurations": 24,
+  "usageRuns": [
+    "rolex submariner/Gemini 3.8 Flash High",
+    "rolex submariner/Gemini 4 Hydrogen Extra High",
+    "rolex submariner/GLM 5.3 Max"
+  ],
+  "cohorts": [
+    {
+      "key": "airpods max|unconfirmed|rubric-unrecorded|input-standard|attempts-unrecorded|effort-unrecorded|harness-unrecorded",
+      "runs": 18
+    },
+    {
+      "key": "rolex submariner|unconfirmed|rubric-unrecorded|input-standard|attempts-unrecorded|effort-unrecorded|harness-unrecorded",
+      "runs": 6
+    },
+    {
+      "key": "rolex submariner|unconfirmed|rubric-unrecorded|input-standard|attempts-unrecorded|high|harness-unrecorded",
+      "runs": 1
+    },
+    {
+      "key": "rolex submariner|unconfirmed|rubric-unrecorded|input-standard|attempts-unrecorded|medium|harness-unrecorded",
+      "runs": 1
+    },
+    {
+      "key": "rolex submariner|unconfirmed|rubric-unrecorded|input-standard|multi-attempt|xhigh|harness-unrecorded",
+      "runs": 1
+    },
+    {
+      "key": "rolex submariner|unconfirmed|rubric-unrecorded|input-standard|single-attempt|effort-unrecorded|harness-unrecorded",
+      "runs": 1
+    }
+  ]
+}

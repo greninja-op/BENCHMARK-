@@ -3,7 +3,7 @@
     "airpods max": {
       "title": "AirPods Max",
       "summary": "Build a photorealistic, interactive product showcase with scroll-driven 3D.",
-      "provenance": "Verified opening and summarized requirements. Full original prompt and per-run revisions are unavailable.",
+      "provenance": "Verified opening and a seven-stage requirement summary. The source manifest has no brief record; the full original prompt and per-run revisions are unavailable. Grading is withheld until a reviewer verifies the canonical brief.",
       "source": "https://github.com/greninja-op/Benchmarks/tree/47cfb99ad0922f7de684cf395cb9b36d926a2de4/airpods%20max",
       "prompt": "Verified opening of the code-only brief:\n\n# Role & Objective\nYou are a Principal Creative Technologist, 3D WebGL/Graphics Engineer, and Apple-caliber UI/UX Designer. Build a photorealistic, interactive, scroll-driven product showcase website for **Apple AirPods Max**—completely in code with **zero external 3D embeds or Spline dependencies**.\n\nSummary of the remaining requirements (paraphrased): model the headphones and materials in code, use reference imagery for hardware accuracy, and choreograph a seven-stage scroll sequence. The stages cover the hero entrance, colorway changes, a macro zoom to the controls, acoustic knit and canopy detail, magnetic cushion detachment, an engineering exploded view, and a Smart Case finale. Target smooth performance and responsive interaction. Other AirPods Max conversations used an alternate Spline-based brief. The exact brief revision for each published run requires source confirmation.",
       "criteria": [
@@ -12,6 +12,23 @@
         "Responsive controls and scroll behavior",
         "Working preview, with stable fallbacks where needed",
         "Model and prompt provenance for every published measurement"
+      ],
+      "revision": "airpods-code-only-r1 (partial)"
+    },
+    "rolex submariner": {
+      "title": "Rolex Submariner",
+      "revision": "submariner-production-brief-r1 (unconfirmed)",
+      "summary": "Build a photorealistic, interactive, scroll-driven showcase for the Rolex Submariner Date 126613LB.",
+      "provenance": "The full task text is committed inside one submission (PROMPT.md) and references an 18-page PDF that is not committed. No manifest-level brief revision exists. Grading is withheld until a reviewer verifies the canonical brief.",
+      "source": "https://github.com/greninja-op/Benchmarks/blob/31dad11ee53fb53bd1d20569447cf820093d627c/rolex%20submariner/Gemini%203.8%20Flash%20High/PROMPT.md",
+      "prompt": "PROJECT SUBMARINER\n\nAutonomous Creative Engineering, Photorealistic 3D Development & Continuous Visual Verification.\n\nBuild a photorealistic, interactive, scroll-driven product showcase website for the Rolex Submariner Date 126613LB. The experience must behave like a professionally directed product film controlled by scrolling. Cover eleven phases: studio arrival, date and sapphire optics, crown and time adjustment, ceramic bezel, front exploded view, rear explosion and reassembly, Chromalight, dry pre-dive preparation, water impact, underwater depth, and the final signature. Scroll forward, backward, slowly or rapidly without breaking visual or mechanical continuity. Test desktop, tablet and mobile with responsive camera framing. Measure performance rather than claiming it.\n\nThe attached Submariner_Animation_Production_Brief.pdf is referenced as the primary specification. It is not committed to the source repository; the canonical brief and its revision require verification before any score is published.",
+      "criteria": [
+        "All eleven phases remain reachable and reversible",
+        "Mechanical behavior for date, crown and bezel is inspectable",
+        "Front and rear exploded views reassemble in the designed order",
+        "Chromalight and water sequences stay continuous when reversed",
+        "Responsive framing at desktop, tablet and phone widths",
+        "Performance measured on the frozen artifact, not asserted"
       ]
     }
   },

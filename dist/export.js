@@ -1,5 +1,125 @@
+import { runEvidence, publicScore, captureState, previewState, hasCaptures, coverage } from './evidence-model.js';
+import { evaluateFit, parseWeights, weightFormula } from './fit.js';
+
 const formats={wide:[1280,720,'Landscape 16:9'],square:[960,960,'Square 1:1'],vertical:[720,1280,'Vertical 9:16']};
 const modeList=[['design','Design comparison'],['leaderboard','Leaderboard'],['history','Model history'],['usage','Plan allowance']];
+const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const number = value => value == null ? '' : value;
+const csvCell = value => {
+  const text = value == null ? '' : String(value);
+  return /[",\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+};
+function downloadFile(name, text, type) {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  const link = document.createElement('a');
+  link.href = url; link.download = name; link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
+const dataColumns = [
+  'id','task','model','provider','provider_raw','configured_model','resolved_model','run_id','effort','harness',
+  'git_revision','tree_sha','source_revision','source_url','report_url',
+  'preview_state','build_status','hosted_status','preview_url',
+  'capture_state','screenshot_url','screenshot_revision','previous_screenshot_revision',
+  'qualification','qualified','prompt_revision','rubric_revision',
+  'score_overall','score_adherence','score_visual','score_interaction','score_responsive','score_complete',
+  'usage_input','usage_output','usage_total','usage_cache_read','usage_cache_write','usage_reasoning','usage_tool',
+  'usage_input_source','usage_output_source','usage_total_source','usage_elapsed_source','usage_attempts_source',
+  'usage_semantics','usage_caveat',
+  'elapsed_ms','elapsed_source','attempts','tool_calls','ttft_ms','runtime_workspace_ms','runtime_browser_qa_ms',
+  'cost_amount','cost_currency','cost_source','browser_verified','reviewer_checks','missing_fields'
+];
+
+function exportRow(entry, catalog) {
+  const evidence = runEvidence(entry);
+  const scores = evidence.scores || {};
+  const provenance = evidence.provenance || {};
+  const row = {
+    id: entry.id, task: entry.prompt, model: entry.model, provider: entry.provider,
+    provider_raw: entry.publisher?.providerRaw || '', configured_model: entry.configuredModel || '',
+    resolved_model: entry.resolvedModel || '', run_id: entry.runId || '', effort: evidence.effort || '',
+    harness: evidence.harness || '', git_revision: catalog.revision || '', tree_sha: entry.treeSha || '',
+    source_revision: entry.sourceRevision || '', source_url: entry.source || '', report_url: entry.report || '',
+    preview_state: previewState(entry), build_status: entry.buildStatus || '', hosted_status: entry.hosted?.status || '',
+    preview_url: entry.live || entry.full || '',
+    capture_state: captureState(entry), screenshot_url: entry.screenshot || '',
+    screenshot_revision: entry.hosted?.treeSha || entry.treeSha || '', previous_screenshot_revision: entry.previousScreenshotRevision || '',
+    qualification: evidence.status, qualified: evidence.status === 'qualified' ? 'true' : 'false',
+    prompt_revision: evidence.promptRevision || '', rubric_revision: evidence.rubricRevision || '',
+    score_overall: number(publicScore(entry)), score_adherence: number(scores.adherence), score_visual: number(scores.visual),
+    score_interaction: number(scores.interaction), score_responsive: number(scores.responsive), score_complete: number(scores.complete),
+    usage_input: number(evidence.usage?.input), usage_output: number(evidence.usage?.output), usage_total: number(evidence.usage?.total),
+    usage_cache_read: number(evidence.usage?.cached), usage_cache_write: number(evidence.usage?.cacheWrite),
+    usage_reasoning: number(evidence.usage?.reasoning), usage_tool: number(evidence.usage?.tool),
+    usage_input_source: provenance.input || '', usage_output_source: provenance.output || '',
+    usage_total_source: evidence.totalSource || '', usage_elapsed_source: provenance.elapsedMs || '',
+    usage_attempts_source: provenance.attempts || '', usage_semantics: evidence.usageSemantics || '',
+    usage_caveat: evidence.usageCaveat || '', elapsed_ms: number(evidence.elapsedMs), elapsed_source: evidence.elapsedSource || '',
+    attempts: number(evidence.attempts), tool_calls: number(evidence.toolCalls), ttft_ms: number(evidence.ttftMs),
+    runtime_workspace_ms: number(evidence.runtime?.workspaceElapsedMs), runtime_browser_qa_ms: number(evidence.runtime?.browserQaElapsedMs),
+    cost_amount: number(evidence.cost?.amount), cost_currency: evidence.cost?.currency || '', cost_source: evidence.cost?.source || '',
+    browser_verified: evidence.browserVerified ? 'true' : 'false', reviewer_checks: number(evidence.checks?.length || 0),
+    missing_fields: ''
+  };
+  row.missing_fields = dataColumns.filter(column => column !== 'missing_fields' && (row[column] === '' || row[column] == null)).join(';');
+  return row;
+}
+
+export function buildExport(q, c) {
+  const mode = q.get('mode') || 'data';
+  const filters = { coverage: q.get('coverage') || 'discovered', task: q.get('task') || '', provider: q.get('provider') || '', search: q.get('q') || '' };
+  const rows = c.filterRuns(c.entries, filters).map(entry => exportRow(entry, c.catalog));
+  const meta = {
+    generated_at: new Date().toISOString(), repo: c.catalog.repo, branch: c.catalog.branch,
+    revision: c.catalog.revision, snapshot_observed_at: c.catalog.snapshot?.observedAt || c.catalog.observedAt || '',
+    rubric: c.rubric, filters, units: { elapsed_ms: 'ms', cost: 'USD' },
+    provenance: { publisher_manifest: 'Declared by the submission manifest', legacy_evidence: 'Nested legacy evidence', derived: 'Calculated from published input + output only when cache semantics are verified' },
+    row_count: rows.length
+  };
+  if (mode === 'fit') {
+    const weights = parseWeights(Object.fromEntries(['adherence','visual','interaction','responsive','complete'].map(key => [key, q.get('w_' + key)])));
+    const result = evaluateFit(c.entries, { task: filters.task, cohort: q.get('cohort') || '', weights, maxElapsedMs: q.get('maxElapsed'), maxCost: q.get('maxCost') });
+    meta.fit = { formula: weightFormula(weights), weights, sample_size: result.sampleSize, note: result.note, excluded: result.excluded.map(row => ({ id: row.entry.id, reason: row.reason, detail: row.detail })) };
+    const scores = new Map(result.rows.map(row => [row.entry.id, row.score]));
+    for (const row of rows) row.weighted_score = number(scores.get(row.id));
+    meta.row_count = rows.length;
+  }
+  return { meta, rows, columns: [...dataColumns, ...(mode === 'fit' ? ['weighted_score'] : [])] };
+}
+
+function renderDataExport(q, c) {
+  const mode = q.get('mode') === 'fit' ? 'fit' : 'data';
+  const table = buildExport(q, c);
+  const preview = table.rows.slice(0, 25);
+  return '<div class="intro"><h1>Machine-readable export</h1><p>Download the applied filters, metric units, rubric revision, per-field provenance, missing fields and raw run rows. This export never invents a value to fill a gap.</p></div>' +
+    '<div class="tiles">' + [['Mode', mode === 'fit' ? 'Model fit' : 'Evidence table'], ['Rows', String(table.rows.length)], ['Rubric', c.rubric], ['Revision', (c.catalog.revision || '').slice(0, 12)]].map(([label, value]) => '<div class="tile"><span>' + esc(label) + '</span><strong>' + esc(value) + '</strong></div>').join('') + '</div>' +
+    '<div class="row"><button class="btn primary" type="button" id="export-data-csv">Download CSV</button><button class="btn" type="button" id="export-data-json">Download JSON</button><button class="btn" type="button" id="export-data-share">Copy export link</button></div>' +
+    '<p class="muted" role="status" id="export-status">Filters: ' + esc(JSON.stringify(table.meta.filters)) + ' · Generated ' + esc(table.meta.generated_at) + '</p>' +
+    (mode === 'fit' && table.meta.fit ? '<section class="panel"><h2>Applied fit</h2><p class="mono">' + esc(table.meta.fit.formula) + '</p><p>' + esc(table.meta.fit.note) + '</p>' + (table.meta.fit.excluded.length ? '<p>' + table.meta.fit.excluded.length + ' excluded runs are listed in the JSON and CSV export.</p>' : '<p>No runs were excluded by these filters.</p>') + '</section>' : '') +
+    '<div class="scroll" tabindex="0" role="region" aria-label="Export preview"><table><thead><tr>' + table.columns.map(column => '<th scope="col">' + esc(column) + '</th>').join('') + '</tr></thead><tbody>' + preview.map(row => '<tr>' + table.columns.map(column => '<td>' + esc(row[column] ?? '') + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>' +
+    '<p class="muted">Showing the first ' + preview.length + ' of ' + table.rows.length + ' rows. The download contains every matching row.</p>';
+}
+
+function configureDataExport(q, c, notice) {
+  const status = document.getElementById('export-status');
+  const table = buildExport(q, c);
+  const save = (format) => {
+    if (format === 'csv') {
+      const text = [table.columns.join(','), ...table.rows.map(row => table.columns.map(column => csvCell(row[column])).join(','))].join('\n');
+      downloadFile('benchmark-studio-evidence.csv', text, 'text/csv;charset=utf-8');
+    } else {
+      downloadFile('benchmark-studio-evidence.json', JSON.stringify(table, null, 2), 'application/json');
+    }
+    if (status) status.textContent = 'Export ready · ' + table.rows.length + ' rows · ' + new Date().toISOString();
+  };
+  document.getElementById('export-data-csv')?.addEventListener('click', () => save('csv'));
+  document.getElementById('export-data-json')?.addEventListener('click', () => save('json'));
+  document.getElementById('export-data-share')?.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(location.href); if (status) status.textContent = 'Export link copied.'; }
+    catch { notice('Clipboard access unavailable.'); }
+  });
+}
+
 function pool(q,c,mode){
   if(mode==='history')return c.histories.map(x=>({key:x.id,name:x.name,note:x.measurements?.length+' observations'}));
   if(mode==='usage')return c.plans.map(x=>({key:x.id,name:x.name,note:x.windows?.length+' usage windows'}));
@@ -13,7 +133,9 @@ function pool(q,c,mode){
   return rows;
 }
 export function renderExport(q,c){
-  const {esc,opt}=c, mode=q.get('mode')||'design';
+  const mode=q.get('mode')||'design';
+  if(mode==='data'||mode==='fit')return renderDataExport(q,c);
+  const {esc,opt}=c;
   return '<div class="intro"><h1>Export results</h1><p>Compose a shareable image or a ten-second video from published screenshots and benchmark evidence.</p></div><div class="grid two"><section class="panel"><h2>Composition</h2><div class="fields"><label class="field">Content<select id="export-mode">'+modeList.map(([id,label])=>opt(id,label,mode)).join('')+'</select></label><label class="field">Format<select id="export-format">'+Object.entries(formats).map(([id,value])=>opt(id,value[2],q.get('format')||'wide')).join('')+'</select></label></div><label class="field">Find a result<input type="search" id="export-search"></label><div class="row"><button class="btn" type="button" id="pick-top">Pick first results</button><button class="btn" id="pick-clear" type="button">Clear selection</button></div><fieldset id="export-options"><legend>Included results</legend></fieldset></section><section class="panel"><h2>Preview</h2><canvas id="export-canvas" aria-label="Export composition"></canvas><div class="row"><button class="btn primary" type="button" id="export-image">Download PNG</button><button class="btn" type="button" id="export-video">Record video</button><button class="btn" type="button" id="export-share">Copy link</button></div><p id="export-status" role="status"></p></section></div>';
 }
 function wrapped(ctx,message,x,y,width,maxLines=2,step=28){
@@ -29,6 +151,8 @@ function wrapped(ctx,message,x,y,width,maxLines=2,step=28){
   }
 }
 export function configureExport(q,c,notice){
+  const mode=q.get('mode')||'design';
+  if(mode==='data'||mode==='fit'){configureDataExport(q,c,notice);return;}
   const $=id=>document.getElementById(id), form=$('export-canvas');
   if(!form)return;
   const {esc}=c, type=$('export-mode'), fmt=$('export-format'), search=$('export-search'), list=$('export-options'), status=$('export-status');

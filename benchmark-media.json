@@ -518,5 +518,15 @@
     "file": "dist/previews/airpods-max-muse-wonder-max-662f4d/view.html",
     "sha": "15e6c8d773d31bd520ad7dc1f0f422220718e7d0",
     "size": 519
+  },
+  {
+    "file": "dist/studio-assets/captures/amazon-ergo-airpods.png",
+    "sha": "c602940abf6fcd5ae75b082111064805ed7091e5",
+    "size": 382144
+  },
+  {
+    "file": "dist/studio-assets/captures/chatgpt-6-1-terra-high-rolex.png",
+    "sha": "0b7df39832deaed0c26aefb026d98019e8d7096e",
+    "size": 195899
   }
 ]

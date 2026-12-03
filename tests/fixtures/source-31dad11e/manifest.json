@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "path": "airpods max/Chatgpt 6 luna",
+      "key": "airpods-max",
+      "modelKey": "chatgpt-6-luna"
+    },
+    {
+      "path": "airpods max/Chatgpt 6.1 sol",
+      "key": "airpods-max",
+      "modelKey": "chatgpt-6-1-sol",
+      "screenshot": "airpods max/Chatgpt 6.1 sol/screenshots/hero.jpg"
+    },
+    {
+      "path": "airpods max/Chatgpt 6.1 terra",
+      "key": "airpods-max",
+      "modelKey": "chatgpt-6-1-terra"
+    },
+    {
+      "path": "airpods max/Chatgpt 6.2 sol",
+      "key": "airpods-max",
+      "modelKey": "chatgpt-6-2-sol"
+    },
+    {
+      "path": "airpods max/Claude Haiku 5.5 (max)",
+      "key": "airpods-max",
+      "modelKey": "claude-haiku-5-5-max"
+    },
+    {
+      "path": "airpods max/Claude opus 5.5 (Medium) Agy",
+      "key": "airpods-max",
+      "modelKey": "claude-opus-5-5-medium-agy"
+    },
+    {
+      "path": "airpods max/Claude Opus 5.5 (Medium) Kiro",
+      "key": "airpods-max",
+      "modelKey": "claude-opus-5-5-medium-kiro"
+    },
+    {
+      "path": "airpods max/deepseek v4.1 flash 1017 max",
+      "key": "airpods-max",
+      "modelKey": "deepseek-v4-1-flash-1017-max",
+      "screenshot": "airpods max/deepseek v4.1 flash 1017 max/screenshots/desktop-01-hero.png"
+    },
+    {
+      "path": "airpods max/gemini 3.8 flash (High)",
+      "key": "airpods-max",
+      "modelKey": "gemini-3-8-flash-high"
+    },
+    {
+      "path": "airpods max/Gemini 4 carbon (Medium)",
+      "key": "airpods-max",
+      "modelKey": "gemini-4-carbon-medium"
+    },
+    {
+      "path": "airpods max/Gemini 4 Hydrogen (Max) Ai studio",
+      "key": "airpods-max",
+      "modelKey": "gemini-4-hydrogen-max-ai-studio"
+    },
+    {
+      "path": "airpods max/Gemini 4 Neon (high)",
+      "key": "airpods-max",
+      "modelKey": "gemini-4-neon-high"
+    },
+    {
+      "path": "airpods max/glm 5.3 flash (max)",
+      "key": "airpods-max",
+      "modelKey": "glm-5-3-flash-max"
+    },
+    {
+      "path": "airpods max/HungerG (Max) Qoder stealth",
+      "key": "airpods-max",
+      "modelKey": "hungerg-max-qoder-stealth"
+    },
+    {
+      "path": "airpods max/Muse Ember (Max)",
+      "key": "airpods-max",
+      "modelKey": "muse-ember-max"
+    },
+    {
+      "path": "airpods max/Muse Spark 1.3 (xhigh)",
+      "key": "airpods-max",
+      "modelKey": "muse-spark-1-3-xhigh"
+    },
+    {
+      "path": "airpods max/Muse Wonder (Max)",
+      "key": "airpods-max",
+      "modelKey": "muse-wonder-max"
+    },
+    {
+      "path": "rolex submariner/deepseek v4.1 flash 1017 max",
+      "key": "rolex-submariner",
+      "modelKey": "deepseek-v4-1-flash-1017-max",
+      "screenshot": "rolex submariner/deepseek v4.1 flash 1017 max/screenshots/hero.webp"
+    },
+    {
+      "path": "rolex submariner/Gemini 4 Neon (high)",
+      "key": "rolex-submariner",
+      "modelKey": "gemini-4-neon-high",
+      "screenshot": "rolex submariner/Gemini 4 Neon (high)/qa/reports/prod-verify-desktop.png"
+    },
+    {
+      "path": "rolex submariner/Gemini 3.8 Flash High",
+      "key": "rolex-submariner",
+      "modelKey": "gemini-3-8-flash-high",
+      "provider": "gemini",
+      "configuredModel": "Gemini 3.8 Flash High",
+      "resolvedModel": "gemini-3.8-flash-high",
+      "effort": "high",
+      "screenshot": "rolex submariner/Gemini 3.8 Flash High/qa/screenshots/desktop/p0000-final.png",
+      "usage": {
+        "inputTokens": 565509,
+        "outputTokens": 100655,
+        "cacheReadTokens": 6750125,
+        "cacheWriteTokens": 0,
+        "elapsedMs": 36962000,
+        "toolCalls": 74
+      }
+    },
+    {
+      "path": "rolex submariner/GLM 5.3 Flash Max",
+      "key": "rolex-submariner",
+      "modelKey": "glm-5-3-flash-max",
+      "screenshot": "rolex submariner/GLM 5.3 Flash Max/qa/screenshots/desktop/p0000-final.png"
+    },
+    {
+      "path": "rolex submariner/Muse Spark 1.3 Contributor",
+      "key": "rolex-submariner",
+      "modelKey": "muse-spark-1-3-contributor"
+    },
+    {
+      "path": "rolex submariner/GLM 5.3 Max",
+      "key": "rolex-submariner",
+      "modelKey": "glm-5-3-max",
+      "runId": "glm53max-submariner-pub",
+      "provider": "manual",
+      "configuredModel": "GLM 5.3 Max",
+      "screenshot": "rolex submariner/GLM 5.3 Max/screenshots/hero.webp",
+      "usage": {
+        "inputTokens": 1134877,
+        "outputTokens": 327013,
+        "cacheReadTokens": 68279040,
+        "cacheWriteTokens": 0,
+        "elapsedMs": 8221193,
+        "toolCalls": 319,
+        "attempts": 1
+      },
+      "resolvedModel": "glm-5.3",
+      "sourceRevision": "4c3f9a5d7fa4b8a912278f612129730ae0d4f526df4e3624191fcd232ab7a376",
+      "evidence": {
+        "hero": {
+          "path": "rolex submariner/GLM 5.3 Max/screenshots/hero.webp",
+          "revision": "4c3f9a5d7fa4b8a912278f612129730ae0d4f526df4e3624191fcd232ab7a376",
+          "width": 1440,
+          "height": 900,
+          "preserved": false
+        },
+        "mobile": {
+          "path": "rolex submariner/GLM 5.3 Max/screenshots/mobile.webp",
+          "revision": "4c3f9a5d7fa4b8a912278f612129730ae0d4f526df4e3624191fcd232ab7a376"
+        }
+      }
+    },
+    {
+      "path": "rolex submariner/Gemini 4 Hydrogen Extra High",
+      "key": "rolex-submariner",
+      "modelKey": "gemini-4-hydrogen-extra-high",
+      "provider": "gemini",
+      "configuredModel": "Gemini 4 Hydrogen Extra High",
+      "resolvedModel": "gemini-4-hydrogen-xhigh",
+      "effort": "xhigh",
+      "screenshot": "rolex submariner/Gemini 4 Hydrogen Extra High/screenshots/hero.webp",
+      "usage": {
+        "inputTokens": 14942300,
+        "outputTokens": 2399337,
+        "cacheReadTokens": 277609587,
+        "cacheWriteTokens": 0,
+        "elapsedMs": 44082000,
+        "attempts": 15,
+        "toolCalls": 2857
+      },
+      "sourceRevision": "12953c1440dd95e75a0147ebd0e16375d7b98ef484cb9dce7092aeb6821ca2da",
+      "evidence": {
+        "hero": {
+          "path": "rolex submariner/Gemini 4 Hydrogen Extra High/screenshots/hero.webp",
+          "revision": "12953c1440dd95e75a0147ebd0e16375d7b98ef484cb9dce7092aeb6821ca2da",
+          "width": 1440,
+          "height": 900,
+          "preserved": false
+        },
+        "mobile": {
+          "path": "rolex submariner/Gemini 4 Hydrogen Extra High/screenshots/mobile.webp",
+          "revision": "12953c1440dd95e75a0147ebd0e16375d7b98ef484cb9dce7092aeb6821ca2da"
+        }
+      }
+    },
+    {
+      "path": "rolex submariner/Chatgpt 6.2 sol Medium",
+      "key": "rolex-submariner",
+      "modelKey": "chatgpt-6-2-sol",
+      "runId": "96ab6976-5360-5986-a5b9-b806f44c784f",
+      "provider": "codex",
+      "configuredModel": "GPT-6.2 Sol",
+      "effort": "medium",
+      "screenshot": "rolex submariner/Chatgpt 6.2 sol Medium/screenshots/hero.webp",
+      "sourceRevision": "f6f822073ccb07522d5df2c3cbc90428dbd77f670135a98283aa224ff2ef788b",
+      "evidence": {
+        "hero": {
+          "path": "rolex submariner/Chatgpt 6.2 sol Medium/screenshots/hero.webp",
+          "revision": "f6f822073ccb07522d5df2c3cbc90428dbd77f670135a98283aa224ff2ef788b",
+          "width": 1440,
+          "height": 900,
+          "preserved": false
+        },
+        "mobile": {
+          "path": "rolex submariner/Chatgpt 6.2 sol Medium/screenshots/mobile.webp",
+          "revision": "f6f822073ccb07522d5df2c3cbc90428dbd77f670135a98283aa224ff2ef788b",
+          "width": 540,
+          "height": 960
+        },
+        "report": "rolex submariner/Chatgpt 6.2 sol Medium/qa/reports/acceptance.md",
+        "runtime": {
+          "workspaceElapsedMs": 1583421,
+          "browserQaElapsedMs": 370587,
+          "usageSource": "Provider telemetry was not exposed for the ChatGPT Work session."
+        }
+      }
+    }
+  ]
+}

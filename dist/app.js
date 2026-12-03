@@ -3,6 +3,11 @@ import { fetchPreviewIndex, withHostedPreviews } from './hosted-previews.js';
 import { icon } from './icons.js';
 import { loadFrame } from './preview-frame.js';
 import { axes, cred, slug, runKey, resolveRun, normalizeUsage, runEvidence, publicScore, ranks, aggregate, indexed, labelStatus, numberOrNull, numerical, duration, money, quoteCost, isoDate } from './data.js';
+import { coverage, cohorts, cohortKey, cohortSummary, captureState, previewState, hasUsage, hasCaptures, qualificationState, rubric, rubricVersions } from './evidence-model.js';
+import { evaluateFit, defaultWeights } from './fit.js';
+import { eligibility } from './rubric.js';
+import { scatterChart } from './charts.js';
+import { dashboardView, runsView, evaluationView, cohortsView, fitView, researchView, sponsorsView, changelogView, filterRuns } from './views.js';
 import { renderExport, configureExport } from './export.js';
 import { closeControls, enhanceControls } from './controls.js';
 const $ = selector => document.querySelector(selector);
@@ -47,14 +52,22 @@ const score = entry => ratings[ratingKey(entry)] ?? null;
 const modelLink = entry => '<a class="text-link" href="'+href('models',modelKey(entry))+'">'+esc(entry.model)+'</a>';
 const isPublishedSource = data => typeof data?.repo === 'string' &&
   data.repo.toLowerCase() === original.repo.toLowerCase() && data.branch === original.branch;
-const publishedCatalogKey = 'published-catalog-v3';
-const savedPublished = read(publishedCatalogKey,null);
+const publishedCatalogKey = 'published-catalog-v4';
+const savedPublished = read(publishedCatalogKey,null) || read('published-catalog-v3',null);
 const savedImport = read('catalog',null,true);
 let published = isPublishedSource(savedPublished) && Array.isArray(savedPublished.entries) ? savedPublished : original;
 let custom = Array.isArray(savedImport?.entries) && typeof savedImport.repo === 'string' && !isPublishedSource(savedImport)
   ? preservePublishedEntries(savedImport,original) : null;
 let previewIndex = read('hosted-preview-index',null);
 let catalog = custom || withHostedPreviews(published,previewIndex);
+const savedSync = read('last-sync',null);
+const sync = {
+  state: custom ? 'custom' : 'snapshot',
+  lastSuccess: savedSync?.lastSuccess || published.snapshot?.observedAt || published.observedAt || null,
+  lastAttempt: savedSync?.lastAttempt || null,
+  message: '',
+  previewRevision: published.snapshot?.previewRevision || previewIndex?.revision || ''
+};
 const ratings = read('ratings',{},true);
 let selected = [], filter={search:'',vendor:'',sort:'model',layout:read('layout',read('list',true,true)?'list':'grid')}, current='', phone=false;
 let toastTimer;
@@ -80,24 +93,45 @@ async function syncPublishedCatalog(){
   if(custom || document.hidden || catalogPending || Date.now()<nextCatalogCheck) return;
   catalogPending = true;
   nextCatalogCheck = Date.now()+catalogRefreshMs;
+  sync.lastAttempt = new Date().toISOString();
+  sync.state = 'loading';
   try{
     const checked = published;
     const [source,hosted] = await Promise.allSettled([refreshPublishedCatalog(checked),fetchPreviewIndex()]);
     let changed = false;
-    if(source.status==='fulfilled' && source.value!==checked && published===checked){
-      published = preservePublishedEntries(preservePublishedEntries(source.value,original),checked);
-      persist(publishedCatalogKey,published);
-      changed = true;
-    }
-    if(source.status==='rejected' && [403,429].includes(source.reason?.status)){
-      nextCatalogCheck = Math.max(Date.now()+300_000,source.reason.retryAt||0);
+    if(source.status==='fulfilled'){
+      sync.lastSuccess = new Date().toISOString();
+      sync.state = 'live';
+      sync.message = '';
+      sync.revision = source.value.revision;
+      if(source.value!==checked && published===checked){
+        published = preservePublishedEntries(preservePublishedEntries(source.value,original),checked);
+        persist(publishedCatalogKey,published);
+        changed = true;
+      }
+    } else {
+      sync.state = 'stale';
+      const reason = source.reason;
+      sync.message = reason?.status===403||reason?.status===429
+        ? 'GitHub rate-limited the live check. Counts and captures come from the last verified snapshot.'
+        : 'The live source could not be checked. Counts and captures come from the last verified snapshot.';
+      if([403,429].includes(reason?.status)){
+        nextCatalogCheck = Math.max(Date.now()+300_000,reason.retryAt||0);
+      }
     }
     if(hosted.status==='fulfilled' && JSON.stringify(hosted.value)!==JSON.stringify(previewIndex)){
       previewIndex = hosted.value;
+      sync.previewRevision = previewIndex.revision;
       persist('hosted-preview-index',previewIndex);
       changed = true;
+    } else if(hosted.status==='rejected'){
+      sync.previewStale = true;
     }
-    if(custom || !changed) return;
+    persist('last-sync',{lastSuccess:sync.lastSuccess,lastAttempt:sync.lastAttempt,state:sync.state});
+    if(custom || !changed) {
+      if(['dashboard','home'].includes(route().name)){renderPending=true;renderCatalogUpdate();}
+      return;
+    }
     catalog = withHostedPreviews(published,previewIndex);
     selected = selected.filter(entryBy);
     renderPending = true;
@@ -114,11 +148,11 @@ function alert(message){
 }
 function route(){
   try{const raw=location.hash.replace(/^#\/?/,'');const [path,search]=raw.split('?');const [name,id]=path.split('/');
-    return {name:({showcase:'gallery',leaderboard:'leaderboard',main:'home',content:'home'}[name]||name||'home'),id:decodeURIComponent(id||''),q:new URLSearchParams(search)};
-  }catch{return {name:'home',id:'',q:new URLSearchParams()};}
+    return {name:({showcase:'gallery',leaderboard:'leaderboard',main:'dashboard',content:'dashboard',home:'dashboard',coverage:'dashboard',overview:'dashboard'}[name]||name||'dashboard'),id:decodeURIComponent(id||''),q:new URLSearchParams(search)};
+  }catch{return {name:'dashboard',id:'',q:new URLSearchParams()};}
 }
-const workspace=[['gallery','Showcase','grid'],['compare','Compare','compare'],['leaderboard','Leaderboard','chart'],['settings','Settings','settings']];
-const research=[['models','Models','layers'],['prompts','Prompts','code'],['history','Model history','chart'],['usage','Plan limits','layers'],['journal','Journal','list'],['export','Export','desktop']];
+const workspace=[['gallery','Showcase','grid'],['dashboard','Coverage','gauge'],['compare','Compare','compare'],['leaderboard','Leaderboard','chart'],['fit','Model fit','target'],['settings','Settings','settings']];
+const research=[['evaluation','Evaluation','rules'],['cohorts','Cohorts','layers'],['runs','Runs','list'],['models','Models','layers'],['prompts','Prompts','code'],['history','Model history','chart'],['usage','Plan limits','layers'],['research','Research','book'],['sponsors','Sponsors','award'],['journal','Journal','list'],['changelog','Changelog','clock'],['export','Export','desktop']];
 function nav(active){
   const source=safe('https://github.com/'+catalog.repo);
   const navLink=([name,title,graphic])=>'<a class="nav-link" href="'+href(name)+'" '+(active===name?'aria-current="page"':'')+'>'+icon(graphic)+esc(title)+'</a>';
@@ -203,6 +237,19 @@ function toolbar(entries, showLayout){
 }
 const statePill = e => pill(labelStatus(e.status),e.status==='qualified'?'good':/failed|disqualified/.test(e.status)?'bad':'');
 const evidenceCost = e => e.cost&&e.cost.currency ? money(e.cost.amount,e.cost.currency) : 'Not recorded';
+const usageSummary = e => {
+  if(!e.usage) return 'Not recorded';
+  if(e.usage.total!=null) return numerical(e.usage.total);
+  if(e.usage.input!=null||e.usage.output!=null) return numerical(e.usage.input)+' in / '+numerical(e.usage.output)+' out';
+  return 'Published (total withheld)';
+};
+const runtimeSummary = e => {
+  const runtime=e.runtime||{}, parts=[];
+  if(runtime.workspaceElapsedMs!=null)parts.push('workspace '+duration(runtime.workspaceElapsedMs));
+  if(runtime.browserQaElapsedMs!=null)parts.push('browser QA '+duration(runtime.browserQaElapsedMs));
+  return parts.join(' · ')||'Not recorded';
+};
+const previewPill = entry => {const state=previewState(entry);return pill(state==='available'?'preview':state,state==='ready'?'good':state==='review'||state==='failed'?'bad':'');};
 function modelIdentity(entry,url=href('run',runKey(entry))){
   const logo=safe(entry.logo)||(providers[entry.provider]?.[1]?'/studio-assets/providers/'+providers[entry.provider][1]+'.svg':'');
   return '<div class="card-title"><span class="provider-icon"><span aria-hidden="true">'+esc(provider(entry).slice(0,2).toUpperCase())+'</span>'+(logo?'<img src="'+esc(logo)+'" alt="" width="18" height="18">':'')+'</span><div class="model-text"><strong><a href="'+url+'">'+esc(entry.model)+'</a></strong><p>'+esc(provider(entry))+'</p></div></div>';
@@ -214,19 +261,20 @@ function scoreline(value,label='Rating',fallback='Unrated'){
   return '<div class="card-rating"><div class="score-line"><span>'+label+'</span><strong>'+esc(value??fallback)+'</strong></div>'+meter(value,value==null?fallback:label+' '+value+' out of 100')+'</div>';
 }
 function runCard(entry){
-  const id=runKey(entry), live=previewable(entry), on=selected.includes(id);
+  const id=runKey(entry), live=previewable(entry), on=selected.includes(id), e=runEvidence(entry);
+  const badges=[pill(previewState(entry),previewState(entry)==='ready'?'good':previewState(entry)==='review'?'bad':''),hasCaptures(entry)?'':pill('capture missing'),hasUsage(entry)?(e.usageSemantics==='verified'?pill('usage verified','good'):pill('usage caveat')):''].filter(Boolean).join(' ');
   return '<article class="card"><div class="browser-window"><button class="card-image" type="button" data-action="quick-preview" data-id="'+esc(id)+'" aria-label="'+esc('Preview '+entry.model)+'">'+cover(entry)+'</button></div>'+
     '<div class="card-body"><div class="entry-header">'+modelIdentity(entry)+'<button class="select-entry" type="button" data-action="select" data-id="'+esc(id)+'" aria-pressed="'+on+'" aria-label="'+esc((on?'Remove ':'Compare ')+entry.model)+'">'+icon(on?'check':'plus')+'</button></div>'+
-    scoreline(score(entry))+'<div class="card-actions">'+btn(live?'Preview':'Details','quick-preview','',id)+btn('Rate','quick-rate','',id)+'</div></div></article>';
+    '<div class="card-badges">'+badges+'</div>'+scoreline(score(entry))+'<div class="card-actions">'+btn(live?'Preview':'Details','quick-preview','',id)+btn('Rate','quick-rate','',id)+'</div></div></article>';
 }
 function activeBrief(id){return id||groups()[0];}
 function visibleRows(id){
   const entries=filterEntries(findEntries(id));
   const count=$('#result-count');
   if(count)count.textContent=entries.length+' of '+findEntries(id).length+' submissions';
-  if(route().q.get('tab')==='results') return table(['Model','Qualification','Published score','Tokens','Elapsed','Recorded cost','Personal'],entries.map(entry=>{
-    const e=runEvidence(entry);
-    return [renderRunLink(entry),statePill(e),esc(numerical(publicScore(entry))),esc(numerical(e.usage?.total)),esc(duration(e.elapsedMs)),esc(evidenceCost(e)),esc(score(entry)??'Unrated')];
+  if(route().q.get('tab')==='results') return table(['Model','Preview','Capture','Qualification','Published score','Telemetry','Elapsed','Recorded cost','Personal'],entries.map(entry=>{
+    const e=runEvidence(entry), capture=captureState(entry);
+    return [renderRunLink(entry),previewPill(entry),esc(capture),statePill(e),esc(numerical(publicScore(entry))),esc(usageSummary(e)),esc(duration(e.elapsedMs)),esc(evidenceCost(e)),esc(score(entry)??'Unrated')];
   }));
   return entries.length?'<div class="gallery '+(filter.layout==='list'?'list':'')+'">'+map(entries,runCard)+'</div>':notice('No matching runs.');
 }
@@ -239,9 +287,9 @@ function gallery(id,q){
     ? [{screenshot:'/studio-assets/original-hero.jpg'},...entries.slice(0,5)] : entries.filter(asset).slice(0,5);
   if (!art.length) art.push(...entries.slice(0,5));
   const metric=(key,value,label)=>'<span>'+icon(key)+value+' '+label+'</span>';
-  const hero='<section class="hero"><div class="hero-copy"><p class="eyebrow">Benchmark brief</p><h2>'+esc(info.title)+'</h2><p>'+esc(info.summary)+'</p><div class="hero-meta">'+metric('layers',entries.length,'submissions')+metric('play',entries.filter(previewable).length,'previews')+metric('grid',new Set(entries.map(provider)).size,'providers')+'</div></div><div class="hero-media">'+thumbnail(art,info.title+' website preview')+'</div></section>';
+  const hero='<section class="hero"><div class="hero-copy"><p class="eyebrow">Benchmark brief</p><h2>'+esc(info.title)+'</h2><p>'+esc(info.summary)+'</p><div class="hero-meta">'+metric('layers',entries.length,'submissions')+metric('play',entries.filter(entry=>['ready','available'].includes(previewState(entry))).length,'previews')+metric('grid',new Set(entries.map(provider)).size,'providers')+metric('desktop',entries.filter(hasCaptures).length,'captures')+'</div></div><div class="hero-media">'+thumbnail(art,info.title+' website preview')+'</div></section>';
   const switcher=groups().length>1?'<select id="brief-select" aria-label="Select benchmark">'+map(groups(),key=>opt(key,brief(key).title,id))+'</select>':'';
-  const actions='<div class="tabs" aria-label="Benchmark views">'+map([['gallery','Gallery'],['results','Results'],['prompt','Prompt']],([value,label])=>'<a class="tab" '+(tab===value?'aria-current="page"':'')+' href="'+href('gallery',id,{tab:value})+'">'+label+'</a>')+link('Export',href('export','',{brief:id,mode:'design'}))+'</div>';
+  const actions='<div class="tabs" aria-label="Benchmark views">'+map([['gallery','Gallery'],['results','Results'],['prompt','Prompt']],([value,label])=>'<a class="tab" '+(tab===value?'aria-current="page"':'')+' href="'+href('gallery',id,{tab:value})+'">'+label+'</a>')+link('Evidence',href('runs','',{task:id}))+link('Export',href('export','',{brief:id,mode:'design'}))+'</div>';
   return intro('Website benchmarks','Explore how different models respond to the same website brief.')+switcher+hero+
     '<div class="section-heading"><div><h2>'+(tab==='prompt'?'Benchmark prompt':tab==='results'?'Published results':'Submissions')+'</h2>'+(tab==='gallery'?'<p>Open a preview, add a rating, or select up to three to compare.</p>':'')+'</div><span class="count" id="result-count" aria-live="polite">'+(tab==='prompt'?'':entries.length+' of '+entries.length+' submissions')+'</span></div>'+
     '<div class="gallery-controls">'+(tab==='prompt'?'':toolbar(entries,tab==='gallery'))+actions+'</div>'+
@@ -257,8 +305,9 @@ function preview(entry,id,small=false){
       ? entry.buildStatus==='review' && !entry.inline ? 'The preview built, but browser verification found an issue.' : ''
       : entry.buildStatus==='failed' ? 'This submission’s static preview could not be built.' :
         custom ? 'No runnable preview is published for this submission.' : 'The automatic preview for this revision is pending.';
+    const previous=entry.previousScreenshot&&!entry.screenshot&&!entry.still?'Showing a capture from revision '+esc((entry.previousScreenshotRevision||'').slice(0,12)||'not recorded')+'. It is labelled as a previous revision and is not treated as current evidence.':'';
     return ('<div class="preview-shell">'+thumbnail([entry],entry.model+' screenshot','thumbnail-fit')+'</div>')+
-      (status?notice(status):'')+'<div class="row">'+(available?btn('Run preview','run-preview','primary',id):external('Open source',safe(entry.source)))+
+      (status?notice(status):'')+(previous?notice(previous):'')+'<div class="row">'+(available?btn('Run preview','run-preview','primary',id):external('Open source',safe(entry.source)))+
       external('Open fullscreen',safe(entry.full||entry.live))+'</div>';
   }
   const inline=safe(entry.inline), direct=safe(entry.live||entry.full);
@@ -271,11 +320,27 @@ function run(routeId){
   const previous=related[i-1],next=related[i+1]; const technical = entry.technical;
   const effort=e.effort||entry.model.match(/\((XHigh|Max|High|Medium|Low)\)/i)?.[1]||'Not recorded';
   const harness=e.harness||entry.model.match(/\b(AI Studio|AGY|Kiro|Qoder Stealth)$/i)?.[1]||'Not recorded';
-  return intro(entry.model,info.title+' · '+provider(entry),'Run evidence')+'<div class="row">'+statePill(e)+link('Back to benchmark',href('gallery',entry.prompt))+link('Model profile',href('models',modelKey(entry)))+external('Source at revision',safe(entry.source))+btn('Copy run link','copy-url')+btn('Download evidence JSON','run-json','',id)+btn(selected.includes(id)?'Remove from comparison':'Compare','select','',id)+'</div>'+head('Submitted website')+'<div class="panel" id="active-preview">'+preview(entry,id)+'</div>'+head('Generation metrics')+tiles([['Elapsed',duration(e.elapsedMs)],['Time to first token',duration(e.ttftMs)],['Output tokens/sec over elapsed time',e.elapsedMs>0&&e.usage?.output!=null?numerical(e.usage.output/(e.elapsedMs/1000)):'Not recorded'],['Actual run cost',cost],['Public score',numerical(publicScore(entry))]])+
-    '<div class="grid two">'+group('Token consumption',tiles(cred.map(([key,label])=>[label,numerical(e.usage?.[key])]))+'<p>Only published provider or harness measurements are shown. Usage categories can overlap.</p>'+external('Usage evidence',safe(e.source)))+
-    group('Run configuration',tiles([['Provider',provider(entry)],['Recorded API ID',e.apiId||'Not recorded'],['Effort',effort],['Harness',harness],['Attempts',numerical(e.attempts)],['Tool calls',numerical(e.toolCalls)],['Run date',isoDate(e.date)],['Prompt revision',e.promptRevision||'Not confirmed'],['Source revision',entry.source?.match(/\/tree\/([a-f0-9]{40})\//)?.[1]?.slice(0,12)||catalog.revision?.slice(0,12)||'Not recorded']])+(e.notes?'<p>'+esc(e.notes)+'</p>':'')+(e.artifactHash?'<p>Artifact checksum '+esc(e.artifactHash)+'</p>':''))+'</div>'+
-    (technical?head('Website implementation')+group('Source dependencies',tiles(Object.entries(technical.stack||{}))+external('Pinned package manifest',safe(technical.manifest))):'')+head('Prompt and scorecard','Open the benchmark brief and inspect the published evaluation.')+'<div class="grid two">'+group('Benchmark prompt','<p>'+esc(info.summary)+'</p>'+link('Open prompt',href('gallery',entry.prompt,{tab:'prompt'}))+(e.promptText?'<pre class="prompt">'+esc(e.promptText)+'</pre>':''))+
-    group('Scorecard',tiles(axes.map(([key,label])=>[label,numerical(publicScore(entry,key))]))+(e.rubricRevision?'<p>Rubric '+esc(e.rubricRevision)+'</p>':'')+'<form id="rating-form" class="inline-form" data-id="'+esc(id)+'">'+field('Personal rating','rating','number',score(entry)??'','min="0" max="100" step="1"')+'<button class="btn primary" type="submit">Save rating</button>'+btn('Clear rating','clear-rating','',id)+'</form>')+'</div>'+head('Other runs')+'<div class="row">'+(previous?link(previous.model,href('run',runKey(previous))):'')+(next?link(next.model,href('run',runKey(next))):'')+'</div>';
+  const capture=captureState(entry), eligibilityInfo=eligibility(entry);
+  const sourceLabel={ 'publisher-manifest':'Publisher manifest', 'legacy-evidence':'Legacy nested evidence', derived:'Derived from input + output', publisher:'Publisher' };
+  const tokenRows=cred.map(([key,label])=>{
+    const value=e.usage?.[key];
+    const provenance=key==='total' ? (e.totalSource ? sourceLabel[e.totalSource]||e.totalSource : (e.usage ? 'Withheld until cache semantics are verified' : 'Not published')) : (e.provenance?.[key] ? sourceLabel[e.provenance[key]]||e.provenance[key] : 'Not published');
+    return ['<strong>'+esc(label)+'</strong>',key==='total'&&value==null&&e.usage?'Withheld':esc(numerical(value)),esc(provenance)];
+  });
+  const checkRows=Array.isArray(e.checks)&&e.checks.length?table(['Check','Result','Evidence','Notes'],e.checks.map(check=>[esc(check.label||check.id||'Check'),esc(check.result||check.status||'Recorded'),esc(check.evidence||check.artifact||'—'),esc(check.notes||'')])):'';
+  return intro(entry.model,info.title+' · '+provider(entry),'Run evidence')+'<div class="row">'+statePill(e)+previewPill(entry)+link('Back to benchmark',href('gallery',entry.prompt))+link('Model profile',href('models',modelKey(entry)))+external('Source at revision',safe(entry.source))+btn('Copy run link','copy-url')+btn('Download evidence JSON','run-json','',id)+btn(selected.includes(id)?'Remove from comparison':'Compare','select','',id)+'</div>'+
+    head('Submitted website')+'<div class="panel" id="active-preview">'+preview(entry,id)+'</div>'+
+    head('Generation metrics')+tiles([['Elapsed',duration(e.elapsedMs)],['Elapsed source',e.elapsedSource?sourceLabel[e.elapsedSource]||e.elapsedSource:'Not recorded'],['Time to first token',duration(e.ttftMs)],['Attempts',numerical(e.attempts)],['Tool calls',numerical(e.toolCalls)],['Actual run cost',cost],['Public score',numerical(publicScore(entry))]])+
+    '<div class="grid two">'+
+    group('Token consumption',(e.usage?table(['Counter','Value','Source'],tokenRows):notice('No token counters are published for this run.'))+(e.usageCaveat?'<div class="notice"><p>'+esc(e.usageCaveat)+'</p></div>':'')+'<p>Only published provider or harness measurements are shown. Counter categories can overlap; a withheld total is not an estimate.</p>'+external('Usage evidence',safe(e.source||entry.report)))+
+    group('Run configuration',tiles([['Provider',provider(entry)+(entry.publisher?.providerRaw&&entry.publisher.providerRaw!==entry.provider?' ('+entry.publisher.providerRaw+')':'')],['Configured model',e.configuredModel||entry.configuredModel||'Not recorded'],['Resolved / exact model',e.resolvedModel||entry.resolvedModel||e.apiId||'Not recorded'],['Publisher run ID',entry.runId||'Not recorded'],['Effort',effort],['Harness',harness],['Run date',isoDate(e.date)],['Prompt revision',e.promptRevision||'Not confirmed'],['Rubric revision',e.rubricRevision||'Not recorded'],['Source revision',entry.source?.match(/\/tree\/([a-f0-9]{40})\//)?.[1]?.slice(0,12)||catalog.revision?.slice(0,12)||'Not recorded'],['Artifact revision',entry.sourceRevision?entry.sourceRevision.slice(0,12):'Not recorded'],['Capture state',capture],['Capture provenance',entry.capture?.source==='studio'?'Studio capture · '+entry.capture.viewport+' · '+isoDate(entry.capture.capturedAt):entry.hosted?.screenshotStatus==='available'?'Hosted capture · '+entry.hosted.treeSha.slice(0,12):'Repository or archive capture'],['Browser verified',e.browserVerified?'Yes':'No']])+(e.notes?'<p>'+esc(e.notes)+'</p>':'')+(e.artifactHash?'<p>Artifact checksum '+esc(e.artifactHash)+'</p>':'')+(entry.report?external('Reviewer report',safe(entry.report)):''))+'</div>'+
+    head('Runtime and evidence coverage')+'<div class="grid two">'+group('Activity durations',tiles([['Submission workspace time',duration(e.runtime?.workspaceElapsedMs)],['Browser QA time',duration(e.runtime?.browserQaElapsedMs)],['Runtime note',e.runtime?.usageSource||'Not recorded']])+'<p>Workspace and browser-QA durations are evidence of those activities. They are not model generation latency and are never added to elapsed time.</p>')+
+    group('Qualification state',tiles([['Qualification',labelStatus(e.status)],['Public score',numerical(publicScore(entry))],['Publishable evidence',eligibilityInfo.publishable?'Yes':'No'],['Reviewer checks',String(Array.isArray(e.checks)?e.checks.length:0)]])+(eligibilityInfo.blockers.length?'<ul>'+map(eligibilityInfo.blockers,item=>'<li>'+esc(item)+'</li>')+'</ul><p>These are reasons the current record cannot be published as a qualified result. They are not negative scores.</p>':'<p>All recorded publication blockers are cleared.</p>'))+'</div>'+
+    (checkRows?head('Reviewer checks')+checkRows:'')+
+    (technical?head('Website implementation')+group('Source dependencies',tiles(Object.entries(technical.stack||{}))+external('Pinned package manifest',safe(technical.manifest))):'')+
+    head('Prompt and scorecard','Open the benchmark brief and inspect the published evaluation.')+'<div class="grid two">'+group('Benchmark prompt','<p>'+esc(info.summary)+'</p>'+link('Open prompt',href('gallery',entry.prompt,{tab:'prompt'}))+(e.promptText?'<pre class="prompt">'+esc(e.promptText)+'</pre>':''))+
+    group('Scorecard',tiles(axes.map(([key,label])=>[label,numerical(publicScore(entry,key))]))+(e.rubricRevision?'<p>Rubric '+esc(e.rubricRevision)+'</p>':'<p>No rubric revision is attached, so no published score can be interpreted.</p>')+'<form id="rating-form" class="inline-form" data-id="'+esc(id)+'">'+field('Personal rating','rating','number',score(entry)??'','min="0" max="100" step="1"')+'<button class="btn primary" type="submit">Save rating</button>'+btn('Clear rating','clear-rating','',id)+'</form>')+'</div>'+
+    head('Other runs')+'<div class="row">'+(previous?link(previous.model,href('run',runKey(previous))):'')+(next?link(next.model,href('run',runKey(next))):'')+'</div>';
 }
 function compareIds(q){
   return [...new Set((q.has('runs')?q.getAll('runs'):selected).map(entryBy).filter(Boolean).map(runKey))].slice(0,3);
@@ -285,35 +350,44 @@ function compare(q){
   const ids=compareIds(q);
   if(!ids.length)return intro('Compare runs','Select up to three runs from a benchmark gallery.')+link('Browse benchmarks',href('gallery'),'primary');
   const entries=ids.map(entryBy);
-  return intro('Compare runs','Replay the same brief and inspect the evidence side by side.')+'<div class="toolbar">'+'<label>Viewport <select data-size>'+opt('desktop','Desktop',phone?'phone':'desktop')+opt('phone','Phone',phone?'phone':'desktop')+'</select></label>'+btn('Swap sides','swap','',ids.join('|'))+btn('Reload running previews','reload-all')+btn('Copy comparison link','share-compare','',ids.join('|'))+link('Export comparison',href('export')+'?'+new URLSearchParams(ids.map(id=>['runs',id])))+link('Add runs',href('gallery',entries[0].prompt))+'</div><div class="compare" style="--cols:'+entries.length+'">'+map(entries,entry=>{
+  const groups=[...new Set(entries.map(cohortKey))];
+  const sameCohort=groups.length===1;
+  const fit=sameCohort?evaluateFit(entries,{task:entries[0].prompt}):null;
+  const chart=fit&&fit.qualityElapsed.rows.length>=2?'<section class="panel"><h2>Quality versus elapsed</h2>'+scatterChart(fit.qualityElapsed.rows,{x:'elapsedMs',xLabel:'Elapsed',yLabel:'Weighted quality',format:duration,frontier:fit.qualityElapsed.frontier})+'</section>':'';
+  return intro('Compare runs','Replay the same brief and inspect the evidence side by side.')+'<div class="toolbar">'+'<label>Viewport <select data-size>'+opt('desktop','Desktop',phone?'phone':'desktop')+opt('phone','Phone',phone?'phone':'desktop')+'</select></label>'+btn('Swap sides','swap','',ids.join('|'))+btn('Reload running previews','reload-all')+btn('Copy comparison link','share-compare','',ids.join('|'))+link('Export comparison',href('export')+'?'+new URLSearchParams(ids.map(id=>['runs',id])))+link('Add runs',href('gallery',entries[0].prompt))+'</div>'+
+    (sameCohort?'<div class="notice"><p><strong>Comparable cohort.</strong> '+esc(cohortSummary(groups[0]))+'. Scores are not merged across cohorts.</p></div>':'<div class="notice"><p><strong>Not a single cohort.</strong> These runs differ in prompt revision, rubric, attempt protocol, effort or harness. They are shown together for inspection, but no combined ranking or trade-off chart is produced.</p></div>')+
+    '<div class="compare" style="--cols:'+entries.length+'">'+map(entries,entry=>{
     const id=runKey(entry),e=runEvidence(entry);
-    return '<article class="panel"><div class="row spread"><h2>'+renderRunLink(entry)+'</h2>'+btn('Remove','remove-compare','',id)+'</div><p>'+esc(brief(entry.prompt).title)+' · '+esc(provider(entry))+'</p>'+preview(entry,id,true)+tiles([['Outcome',labelStatus(e.status)],['Public score',numerical(publicScore(entry))],['Personal',score(entry)??'Unrated'],['Tokens',numerical(e.usage?.total)],['Elapsed',duration(e.elapsedMs)],['Cost',evidenceCost(e)]])+'</article>';
-  })+'</div>';
+    return '<article class="panel"><div class="row spread"><h2>'+renderRunLink(entry)+'</h2>'+btn('Remove','remove-compare','',id)+'</div><p>'+esc(brief(entry.prompt).title)+' · '+esc(provider(entry))+'</p>'+preview(entry,id,true)+'<div class="row">'+statePill(e)+previewPill(entry)+'</div>'+tiles([['Public score',numerical(publicScore(entry))],['Personal',score(entry)??'Unrated'],['Telemetry',usageSummary(e)],['Elapsed',duration(e.elapsedMs)],['Cost',evidenceCost(e)],['Capture',captureState(entry)],['Attempts',numerical(e.attempts)],['Cohort',cohortSummary(cohortKey(entry))]])+'</article>';
+  })+'</div>'+chart;
 }
-function leaderboardRows(pool,tab,providerFilter){
+function leaderboardRows(pool,tab,providerFilter,cohortFilter=''){
   const measured=entry=>tab==='personal'?score(entry):publicScore(entry,tab);
-  const models=aggregate(pool);
+  const scoped=cohortFilter?pool.filter(entry=>cohortKey(entry)===cohortFilter):pool;
+  const models=aggregate(scoped);
   const matches=entry=>(!providerFilter||entry.provider===providerFilter)&&[entry.model,provider(entry)].join(' ').toLowerCase().includes(filter.search.trim().toLowerCase());
-  if(tab==='matrix')return table(['Model',...groups().map(id=>brief(id).title),'Qualified / attempted'],models.filter(m=>matches(m.entries[0])).map(m=>[modelLink(m.entries[0]),...groups().map(id=>{
+  if(tab==='matrix')return table(['Model',...groups().map(id=>brief(id).title),'Qualified / attempted'],aggregate(pool).filter(m=>matches(m.entries[0])).map(m=>[modelLink(m.entries[0]),...groups().map(id=>{
     const matching=m.entries.filter(e=>e.prompt===id);return matching.length?map(matching,e=>'<a href="'+href('run',runKey(e))+'">'+statePill(runEvidence(e))+'</a>'):'Unattempted';
   }),m.entries.filter(e=>runEvidence(e).status==='qualified').length+' / '+m.entries.filter(e=>runEvidence(e).status!=='unattempted').length]));
+  if(tab!=='personal'&&!cohortFilter)return notice('Scores are ranked only inside a fixed evidence cohort. Choose a cohort above; runs from different prompt revisions, attempt protocols, effort or harness are not merged into one ranking.');
   const winners=models.map(m=>m.entries.reduce((best,e)=>(measured(e)??-1)>(measured(best)??-1)?e:best));
   const ratingCount=winners.filter(e=>measured(e)!=null).length;
   const ranked=ranks(winners,measured).filter(r=>matches(r.entry));
-  const progress=tab==='personal'?'<div class="leader-summary"><div class="score-line"><span>Rating progress</span><strong>'+ratingCount+' / '+winners.length+'</strong></div>'+meter(winners.length?ratingCount/winners.length*100:0,'Rating progress')+'</div>':'';
+  const progress=tab==='personal'?'<div class="leader-summary"><div class="score-line"><span>Rating progress</span><strong>'+ratingCount+' / '+winners.length+'</strong></div>'+meter(winners.length?ratingCount/winners.length*100:0,'Rating progress')+'</div>':'<div class="leader-summary"><div class="score-line"><span>Sample size</span><strong>'+ranked.filter(r=>r.score!=null).length+' of '+winners.length+' models scored</strong></div><p>'+esc(cohortSummary(cohortFilter))+'</p></div>';
   if(!ranked.length)return progress+notice('No matching models.');
   return progress+'<div class="leaderboard" role="table" aria-label="Model rankings"><div class="leader-row head" role="row">'+map(['Rank','Model','Score','Review'],label=>'<span role="columnheader">'+label+'</span>')+'</div>'+
     map(ranked,({entry,score:rating,rank})=>'<div class="leader-row" role="row"><span class="rank" role="cell">'+(rank??'–')+'</span><div role="cell">'+modelIdentity(entry,href('models',modelKey(entry)))+'</div><div role="cell">'+scoreline(rating,'',tab==='personal'?'Unrated':'Unranked')+'</div><div role="cell">'+(tab==='personal'?btn('Rate','quick-rate','',runKey(entry)):link('View run',href('run',runKey(entry))))+'</div></div>')+'</div>';
 }
 function leaderboard(id,q){
-  const tab=q.get('axis')||'personal', scope=id||(groups().length===1?groups()[0]:'');
+  const tab=q.get('axis')||'personal', scope=id||(groups().length===1?groups()[0]:''), cohort=q.get('cohort')||'';
   const pool=scope?findEntries(scope):catalog.entries, providerFilter=q.get('provider')||'';
   const tabs=[['personal','Personal'],...axes,['matrix','Coverage']];
-  return intro('Leaderboard',tab==='personal'?'Rankings are calculated from your percentage ratings for each benchmark.':'Explore published rubric scores and qualification coverage.')+
+  const cohortOptions=scope?cohorts(pool):[];
+  return intro('Leaderboard',tab==='personal'?'Rankings are calculated from your percentage ratings for each benchmark.':'Published rubric scores are ranked only inside one evidence cohort.')+
     '<div class="section-heading"><div><h2>'+esc(scope?brief(scope).title:'All benchmarks')+'</h2></div></div>'+
-    '<div class="toolbar">'+searchField('board-search')+'<select id="board-provider" aria-label="Provider">'+providerOptions(pool,providerFilter)+'</select>'+(groups().length>1?'<select id="scope" aria-label="Benchmark">'+opt('','All benchmarks',scope)+map(groups(),key=>opt(key,brief(key).title,scope))+'</select>':'')+'</div>'+
-    '<div class="tabs" aria-label="Leaderboard metric">'+map(tabs,([key,label])=>'<a class="tab" '+(key===tab?'aria-current="page"':'')+' href="'+href('leaderboard',scope,{axis:key,...(providerFilter?{provider:providerFilter}:{})})+'">'+label+'</a>')+link('Export',href('export','',{mode:'leaderboard',axis:tab,brief:scope}))+'</div>'+
-    '<div id="board-results">'+leaderboardRows(pool,tab,providerFilter)+'</div>';
+    '<div class="toolbar">'+searchField('board-search')+'<select id="board-provider" aria-label="Provider">'+providerOptions(pool,providerFilter)+'</select>'+(groups().length>1?'<select id="scope" aria-label="Benchmark">'+opt('','All benchmarks',scope)+map(groups(),key=>opt(key,brief(key).title,scope))+'</select>':'')+(scope?'<select id="board-cohort" aria-label="Evidence cohort">'+opt('','Choose a cohort',cohort)+map(cohortOptions,group=>opt(group.key,group.label+' · '+group.entries.length+' runs',cohort))+'</select>':'')+'</div>'+
+    '<div class="tabs" aria-label="Leaderboard metric">'+map(tabs,([key,label])=>'<a class="tab" '+(key===tab?'aria-current="page"':'')+' href="'+href('leaderboard',scope,{axis:key,...(providerFilter?{provider:providerFilter}:{}),...(cohort?{cohort}:{})})+'">'+label+'</a>')+link('Export',href('export','',{mode:'leaderboard',axis:tab,brief:scope,cohort}))+'</div>'+
+    (tab!=='personal'&&tab!=='matrix'&&!scope?'<div class="notice"><p>Choose a benchmark and then a cohort before reading a published-score ranking. A cross-task model score is not published.</p></div>':'<div id="board-results">'+leaderboardRows(pool,tab,providerFilter,cohort)+'</div>');
 }
 function modelDirectory(id){
   const models=aggregate(catalog.entries);
@@ -322,16 +396,17 @@ function modelDirectory(id){
   const first=model.entries[0], e=runEvidence(first);
   const spec=content.models?.[id]||{}, docs=spec.sources||content.providers?.[first.provider]||[];
   const source = ([label,url])=>external(label,safe(url));
-  const usage=model.entries.map(runEvidence).filter(e=>e.usage?.total!=null);
-  return intro(model.model,provider(first)+' · '+model.entries.length+' benchmark runs')+tiles([['Qualified',model.entries.filter(x=>runEvidence(x).status==='qualified').length],['Measured usage',usage.length+' of '+model.entries.length+' runs'],['Recorded tokens',usage.length?numerical(usage.reduce((sum,e)=>sum+e.usage.total,0)):'Not recorded']])+
-    head('Model specifications')+'<div class="grid two">'+group('Identity and limits',tiles([['API model ID',spec.apiId||e.apiId||'Not verified'],['Context window',spec.contextWindow?numerical(spec.contextWindow)+' tokens':'Not verified'],['Max output',spec.maxOutput?numerical(spec.maxOutput)+' tokens':'Not verified'],['Modalities',spec.modalities?.join(', ')||'Not verified'],['Release date',isoDate(spec.releaseDate)],['Knowledge cutoff',spec.knowledgeCutoff||'Not verified'],['Weights',spec.weights||'Not verified'],['Tool support',spec.tools?.join(', ')||'Not verified']])+'<p>'+(spec.notes?esc(spec.notes):'The submitted name is shown as recorded. Version-specific specifications require an exact provider model ID.')+'</p><div class="row">'+map(docs,source)+'</div>')+
+  const usage=model.entries.map(runEvidence).filter(e=>e.usage);
+  const totals=usage.map(e=>e.usage.total).filter(value=>value!=null);
+  return intro(model.model,provider(first)+' · '+model.entries.length+' benchmark runs')+tiles([['Qualified',model.entries.filter(x=>runEvidence(x).status==='qualified').length],['Published telemetry',usage.length+' of '+model.entries.length+' runs'],['Recorded totals',totals.length?numerical(totals.reduce((sum,value)=>sum+value,0)):'Withheld or not published'],['Caveated counters',String(usage.filter(e=>e.usageSemantics!=='verified').length)]])+
+    head('Model specifications')+'<div class="grid two">'+group('Identity and limits',tiles([['API model ID',spec.apiId||first.resolvedModel||e.apiId||'Not verified'],['Configured label',first.configuredModel||model.model],['Context window',spec.contextWindow?numerical(spec.contextWindow)+' tokens':'Not verified'],['Max output',spec.maxOutput?numerical(spec.maxOutput)+' tokens':'Not verified'],['Modalities',spec.modalities?.join(', ')||'Not verified'],['Release date',isoDate(spec.releaseDate)],['Knowledge cutoff',spec.knowledgeCutoff||'Not verified'],['Weights',spec.weights||'Not verified'],['Tool support',spec.tools?.join(', ')||'Not verified']])+'<p>'+(spec.notes?esc(spec.notes):'The submitted name is shown as recorded. Version-specific specifications require an exact provider model ID.')+'</p><div class="row">'+map(docs,source)+'</div>')+
     group('API rates and estimator',tiles([['Input / 1M',money(spec.rates?.input)],['Cache read / 1M',money(spec.rates?.cached)],['Output / 1M',money(spec.rates?.output)],['Rates checked',isoDate(spec.rates?.date)]])+(Array.isArray(spec.rates?.tiers)?table(['Tier','Input / 1M','Cache read / 1M','Output / 1M'],spec.rates.tiers.map(t=>[esc(t.name),esc(money(t.input)),esc(money(t.cached)),esc(money(t.output))])):'')+
-    '<form class="stack" id="estimate" data-id="'+esc(id)+'"><div class="fields">'+field('Input tokens','input','number','100000','min="0" step="1" required')+field('Output tokens','output','number','20000','min="0" step="1" required')+field('Cached input tokens','cached','number','0','min="0" step="1" required')+'</div><div><button class="btn" type="submit">Estimate API cost</button></div><p id="estimate-result" role="status">Uses the published rate card when available.</p></form>')+'</div>'+
-    head('Benchmark runs')+table(['Benchmark','Result','Qualification','Tokens','Elapsed','Cost'],model.entries.map(entry=>{const e=runEvidence(entry);return ['<a class="text-link" href="'+href('gallery',entry.prompt)+'">'+esc(brief(entry.prompt).title)+'</a>',renderRunLink(entry),statePill(e),esc(numerical(e.usage?.total)),esc(duration(e.elapsedMs)),esc(evidenceCost(e))];}));
+    '<form class="stack" id="estimate" data-id="'+esc(id)+'"><div class="fields">'+field('Input tokens','input','number','100000','min="0" step="1" required')+field('Output tokens','output','number','20000','min="0" step="1" required')+field('Cached input tokens','cached','number','0','min="0" step="1" required')+'</div><div><button class="btn" type="submit">Estimate API cost</button></div><p id="estimate-result" role="status">Uses the published rate card when available. An API estimate is not a recorded charge.</p></form>')+'</div>'+
+    head('Benchmark runs')+table(['Benchmark','Result','Preview','Qualification','Telemetry','Elapsed','Cost'],model.entries.map(entry=>{const evidence=runEvidence(entry);return ['<a class="text-link" href="'+href('gallery',entry.prompt)+'">'+esc(brief(entry.prompt).title)+'</a>',renderRunLink(entry),previewPill(entry),statePill(evidence),esc(usageSummary(evidence)),esc(duration(evidence.elapsedMs)),esc(evidenceCost(evidence))];}));
 }
 function modelRows(models){
-  return table(['Model','Provider','Runs','Measured tokens','Qualification'],models.map(m=>{
-    const evidence=m.entries.map(runEvidence), count=evidence.filter(e=>e.usage?.total!=null).length;
+  return table(['Model','Provider','Runs','Telemetry','Qualification'],models.map(m=>{
+    const evidence=m.entries.map(runEvidence), count=evidence.filter(e=>e.usage||e.elapsedMs!=null).length;
     return [modelLink(m.entries[0]),esc(provider(m.entries[0])),String(evidence.length),count+' of '+evidence.length, evidence.filter(e=>e.status==='qualified').length+' / '+evidence.filter(e=>e.status!=='unattempted').length];
   }));
 }
@@ -378,16 +453,41 @@ function journal(id){
   if(id){const item=posts.find(p=>p.id===id);return item?intro(item.title,item.summary)+group('Article','<p>'+esc(item.date||'')+'</p>'+map(item.paragraphs||[],p=>'<p>'+esc(p)+'</p>')+link('All articles',href('journal'))):missing('Article');}
   return intro('Journal','Release notes and guides to interpreting benchmark evidence.')+'<div class="row">'+link('RSS feed','/feed.xml')+'</div>'+head('Articles')+'<div class="stack">'+map(posts,p=>group(p.title,'<p>'+esc(p.date)+' · '+esc(p.summary)+'</p>'+link('Read article',href('journal',p.id))))+'</div>';
 }
-function method(){return intro('How we evaluate runs','Each public score traces to a reproducible brief and an identified result.')+'<div class="grid two">'+group('Qualification','<p>A run is qualified only after a reviewer verifies that the site starts, can be inspected, and satisfies the required brief constraints. Failed, disqualified, unattempted, and ungraded states are displayed separately.</p>')+group('Rubric v1','<ul><li>Brief adherence and required features</li><li>Visual quality and hierarchy</li><li>Interaction and accessibility</li><li>Responsiveness and performance</li><li>Completeness and robustness</li></ul><p>The overall score can be published directly or calculated as the equally weighted mean of all five recorded scores.</p>')+group('Usage and cost','<p>Use provider or harness exports for token counts. Keep the input, output, reasoning and cache categories reported by the provider. Recorded spending is distinct from API-rate estimates and subscription fees.</p>')+group('Repeat measurements','<p>A history needs dated observations with matching model identifiers, prompts and harness settings. The first valid observation is indexed to 100%. Subscription limits require an identified plan, window and unit.</p>')+'</div>';}
+function method(){return intro('How we evaluate runs','Every public score must trace to a frozen artifact, a verified brief, a versioned rubric and raw browser evidence.')+
+  '<div class="row">'+link('Evaluation and checks',href('evaluation'))+link('Cohorts',href('cohorts'))+link('Model fit',href('fit'))+link('Research directory',href('research'))+link('Sponsorship policy',href('sponsors'))+'</div>'+
+  '<div class="grid two">'+
+  group('Evidence states','<p>Discovered, previewable, captured, measured, reviewed and qualified are separate states. A preview can build and still be ungraded. A capture can exist for a previous revision and is labelled as such. A published counter can be present while its cache semantics remain ambiguous.</p><p>Counts on the coverage dashboard use the same predicates as their drill-down pages.</p>')+
+  group('Qualification','<p>A run is qualified only after a reviewer verifies that the frozen artifact starts, can be inspected, satisfies the required brief constraints and has raw screenshots of the selected steps. Failed, disqualified, unattempted and ungraded states are displayed separately. No score is inferred from code presence.</p>')+
+  group('Cohorts and comparability','<p>A cohort fixes task, prompt revision, rubric revision, input mode, attempt protocol, effort and harness. Multi-attempt or repaired runs form their own cohort. Scores from different cohorts are never merged into a default global rank.</p>')+
+  group('Rubric v2','<ul>'+map(axes.slice(1),([key,label])=>'<li>'+esc(label)+' · '+Math.round((rubric.weights[key]||0)*100)+'%</li>')+'</ul><p>'+esc(rubric.note)+'</p><p>Rubric '+esc(rubricVersions.v1.label)+' remains visible for old records but does not qualify new runs.</p>')+
+  group('Usage and cost','<p>Use provider or harness exports. Keep input, output, cache-read, cache-write, reasoning and tool categories as reported. Zero is a valid observation. Recorded charges, conditional API-rate estimates and subscription access are separate. A counter with unverified cache semantics keeps its raw value; totals and price estimates are withheld.</p><p>Workspace and browser-QA durations are not generation latency.</p>')+
+  group('Browser and sample policy','<p>Review frozen artifacts in the published desktop and phone profiles. Screenshots and interaction steps must come from the same source tree and revision. One measured run supports a descriptive statement. Two comparable runs support a descriptive comparison with the sample size shown. Confidence intervals and “wins” are withheld until the methodology supports them.</p>')+
+  group('Source revisions','<p>Each run links to its exact source path and Git revision. Screenshots and captures are matched by tree SHA. Ambiguous old aliases fail closed rather than opening an unrelated run.</p><p>The bundled snapshot is dated and pinned; a failed live check is shown as stale data, not as an empty catalog.</p>')+
+  group('Sponsorship and independence','<p>Sponsors are kept out of scores, rank order, review workflow, voting and recommendations. See the sponsorship policy and disclosure rules.</p>'+link('Sponsorship policy',href('sponsors')))+
+  '</div>';}
 function settings(){
   return intro('Workspace settings','Connect a GitHub catalog or prepare a run record from a provider response.')+'<div class="grid two">'+group('Appearance','<label class="field">Site theme<select id="theme">'+map(Object.entries(themeNames),([id,label])=>opt(id,label,read('appearance','light')))+'</select></label>')+group('GitHub source','<form id="repo-form" class="stack">'+field('Repository','repo','text',catalog.repo,'required')+field('Branch','branch','text',catalog.branch||'')+field('Read-only token for private repositories','token','password','','autocomplete="off"')+'<div class="row"><button class="btn primary" type="submit">Sync GitHub</button>'+btn('Restore published catalog','restore')+'</div><p id="sync-status" role="status">A token is used for this request only. The imported catalog is stored in this browser.</p></form>')+
     group('Prepare run evidence','<form id="evidence-form" class="stack"><label class="field">Run<select name="run" required>'+opt('','Select a result','')+map(catalog.entries,e=>opt(runKey(e),e.model+' · '+brief(e.prompt).title,''))+'</select></label><div class="fields">'+field('Exact API model ID','apiId')+field('Run date','date','date')+field('Generation seconds','seconds','number','','min="0" step="0.001"')+field('Recorded USD cost','cost','number','','min="0" step="0.000001"')+field('Prompt revision','revision')+field('Evidence URL','source','url')+field('Harness or IDE','harness')+field('Reasoning effort','effort')+field('Time to first token in milliseconds','ttft','number','','min="0" step="1"')+field('Number of attempts','attempts','number','','min="0" step="1"')+field('Tool calls','toolCalls','number','','min="0" step="1"')+field('Artifact checksum','checksum')+field('Rubric revision','rubric')+'</div><label class="field">Qualification<select name="status">'+map(['ungraded','qualified','disqualified','failed','unattempted'],key=>opt(key,labelStatus(key),'ungraded'))+'</select></label><details><summary>Published rubric scores</summary><div class="fields">'+map(axes,([key,label])=>field(label,'score-'+key,'number','','min="0" max="100" step="1"'))+'</div></details><label class="field">Run notes<textarea name="notes" maxlength="3000"></textarea></label><label class="field">Provider payload<select name="format">'+map([['normalized','Normalized'],['openai','OpenAI'],['anthropic','Anthropic'],['google','Google Gemini']],([key,label])=>opt(key,label,'normalized'))+'</select></label><label class="field">Usage object JSON<textarea name="usage" placeholder="{&quot;input&quot;: 1200, &quot;output&quot;: 450}"></textarea></label><div><button class="btn primary" type="submit">Download JSON</button></div><p>Exports only recognized token fields. Add the resulting record to the benchmark repository after review.</p></form>')+'</div>';
 }
 function missing(type){return intro(type+' unavailable','This item is absent from the active catalog.')+link('Return to benchmarks',href('gallery'),'primary');}
-const pages={home:()=>home(),gallery:({id,q})=>gallery(id,q),run:({id})=>run(id),leaderboard:({id,q})=>leaderboard(id,q),models:({id})=>modelDirectory(id),compare:({q})=>compare(q),history:({id,q})=>history(id,q),usage:({id,q})=>history(id,q,true),prompts:({id,q})=>prompts(id,q),people:({id})=>intro(id,'Published community contributions.')+promptList('community',id),submit:()=>submit(),journal:({id})=>journal(id),method:()=>method(),settings:()=>settings(),privacy:()=>intro('Privacy','Theme, catalog and personal ratings are stored in your browser.')+group('External services','<p>GitHub catalog sync goes directly to GitHub. Previewing a submission may load external resources used by the original project. Benchmark Studio installs no advertising or analytics scripts.</p>')+group('Site support','<p>For sponsorship and project inquiries, use the repository’s discussion channel.</p>'+external('Open project discussions',githubWeb+'/discussions')),export:({q})=>renderExport(q,exportContext())};
-function exportContext(){return {entries:catalog.entries,brief,runKey,entryBy,publicScore,score,asset,evidenceCost,histories:content.histories||[],plans:content.plans||[],runEvidence,duration,numerical,esc,href,opt,link};}
+function viewContext(){
+  return {
+    entries: catalog.entries, catalog, content, sync, previewRevision: sync.previewRevision,
+    selected, esc, href, opt, link, external, tiles, table, group, intro, head, notice, pill,
+    provider, brief, score, runKey, entryBy, runEvidence, publicScore, duration, numerical, money, labelStatus, slug,
+    coverage, cohorts, captureState, previewState, hasUsage, hasCaptures, qualificationState, cohortKey
+  };
+}
+const pages={
+  dashboard:()=>dashboardView(viewContext()),
+  home:()=>dashboardView(viewContext()),
+  gallery:({id,q})=>gallery(id,q),run:({id})=>run(id),leaderboard:({id,q})=>leaderboard(id,q),models:({id})=>modelDirectory(id),compare:({q})=>compare(q),history:({id,q})=>history(id,q),usage:({id,q})=>history(id,q,true),prompts:({id,q})=>prompts(id,q),people:({id})=>intro(id,'Published community contributions.')+promptList('community',id),submit:()=>submit(),journal:({id})=>journal(id),
+  runs:({q})=>runsView(viewContext(),q),evaluation:()=>evaluationView(viewContext()),cohorts:()=>cohortsView(viewContext()),fit:({q})=>fitView(viewContext(),q),research:()=>researchView(viewContext()),sponsors:()=>sponsorsView(viewContext()),changelog:()=>changelogView(viewContext()),
+  method:()=>method(),settings:()=>settings(),privacy:()=>intro('Privacy','Theme, catalog and personal ratings are stored in your browser.')+group('External services','<p>GitHub catalog sync goes directly to GitHub. Previewing a submission may load external resources used by the original project. Benchmark Studio installs no advertising or analytics scripts.</p>')+group('Site support','<p>For sponsorship and project inquiries, use the repository’s discussion channel.</p>'+external('Open project discussions',githubWeb+'/discussions')),export:({q})=>renderExport(q,exportContext())
+};
+function exportContext(){return {entries:catalog.entries,catalog,sync,rubric:rubric.id,brief,runKey,entryBy,publicScore,score,asset,evidenceCost,histories:content.histories||[],plans:content.plans||[],runEvidence,duration,numerical,money,esc,href,opt,link,filterRuns,coverage};}
 function syncTray(){
-  const show=selected.length&&['home','gallery','run','leaderboard'].includes(route().name);
+  const show=selected.length&&['dashboard','gallery','run','leaderboard','compare'].includes(route().name);
   $('#tray').innerHTML=show?'<div class="row"><strong>'+selected.length+' selected</strong>'+link('Compare',compareHref(selected),'primary')+btn('Clear','clear-selection')+'</div>':'';
 }
 function openQuickDialog(entry,mode){
@@ -411,7 +511,7 @@ function render(force=false){
     if(!current.startsWith(r.name+'|'+r.id+'|'))filter={...filter,search:'',vendor:'',sort:'model'};
     current=key;if(!force)window.scrollTo(0,0);
   }
-  const name=['home','run'].includes(r.name)?'gallery':r.name==='people'||r.name==='submit'?'prompts':r.name;
+  const name=['run'].includes(r.name)?'gallery':r.name==='people'||r.name==='submit'?'prompts':r.name;
   nav(name);
   $('#content').innerHTML=Object.hasOwn(pages,r.name)?pages[r.name](r):missing('Page');
   enhanceControls($('#content'));
@@ -454,6 +554,12 @@ document.addEventListener('click',event=>{
   case 'swap': location.hash=compareHref(compareIds(r.q).reverse());break;
   case 'share-compare': copy(new URL(compareHref(compareIds(r.q)),location.href).href);break;
   case 'copy-url':copy(location.href);break;
+  case 'sync-now':
+    nextCatalogCheck=0;
+    sync.state='loading';
+    render(true);
+    void syncPublishedCatalog();
+    break;
   case 'copy-prompt': {const p=brief(id).prompt?brief(id):(content.community||[]).find(x=>x.id===id);if(p?.prompt)copy(p.prompt);break;}
   case 'run-preview':loaded.add(id);render(true);break;
   case 'stop-preview':if($('#quick-dialog').open){$('#quick-dialog').close();break;}loaded.delete(id);render(true);break;
@@ -463,6 +569,8 @@ document.addEventListener('click',event=>{
   case 'restore':
     custom=null;
     catalog=withHostedPreviews(published,previewIndex);
+    sync.state='snapshot';
+    sync.message='';
     selected=[];
     persist('catalog',null,true);
     nextCatalogCheck=0;
@@ -474,7 +582,7 @@ document.addEventListener('click',event=>{
 });
 document.addEventListener('input',event=>{
   const t=event.target;
-  if(t.id==='board-search'){const r=route(),scope=r.id||(groups().length===1?groups()[0]:'');filter.search=t.value;$('#board-results').innerHTML=leaderboardRows(scope?findEntries(scope):catalog.entries,r.q.get('axis')||'personal',r.q.get('provider')||'');}
+  if(t.id==='board-search'){const r=route(),scope=r.id||(groups().length===1?groups()[0]:'');filter.search=t.value;$('#board-results').innerHTML=leaderboardRows(scope?findEntries(scope):catalog.entries,r.q.get('axis')||'personal',r.q.get('provider')||'',r.q.get('cohort')||'');}
   if(t.id==='search'){filter.search=t.value;updateResults();}
   if(t.id==='model-search')$('#model-results').innerHTML=modelRows(aggregate(catalog.entries).filter(m=>m.model.toLowerCase().includes(t.value.toLowerCase())));
   if(t.id==='prompt-search')$('#prompt-results').innerHTML=promptList(route().q.get('view'),t.value,$('#prompt-sort').value);
@@ -485,14 +593,22 @@ document.addEventListener('change',event=>{
   if(t.id==='brief-select')location.hash=href('gallery',t.value,{tab:r.q.get('tab')||'gallery'});
   if(t.id==='theme'){persist('appearance',t.value);applyTheme();}
   if(['vendor','sort','layout'].includes(t.id)){filter[t.id]=t.value;if(t.id==='layout')persist('layout',t.value);updateResults();}
-  if(t.id==='scope'||t.id==='board-provider')location.hash=href('leaderboard',t.id==='scope'?t.value:r.id,{axis:r.q.get('axis')||'personal',provider:t.id==='board-provider'?t.value:(r.q.get('provider')||'')});
+  if(t.id==='scope'||t.id==='board-provider'||t.id==='board-cohort')location.hash=href('leaderboard',t.id==='scope'?t.value:r.id,{axis:r.q.get('axis')||'personal',provider:t.id==='board-provider'?t.value:(r.q.get('provider')||''),cohort:t.id==='board-cohort'?t.value:(r.q.get('cohort')||'')});
   if(t.id==='trend-sort')location.hash=href(r.name,'',{sort:t.value});
   if(t.id==='prompt-sort')$('#prompt-results').innerHTML=promptList(r.q.get('view'),$('#prompt-search').value,t.value);
 });
 document.addEventListener('submit',async event=>{
-  const form=event.target; if(!['repo-form','rating-form','quick-rating','estimate','evidence-form','submit-prompt'].includes(form.id))return;
+  const form=event.target; if(!['repo-form','rating-form','quick-rating','estimate','evidence-form','submit-prompt','runs-filters','fit-form'].includes(form.id))return;
   event.preventDefault();
   const data=Object.fromEntries(new FormData(form));
+  if(form.id==='runs-filters'){
+    const params=Object.fromEntries(Object.entries(data).filter(([,value])=>value!==''&&value!=null));
+    location.hash=href('runs','',params);return;
+  }
+  if(form.id==='fit-form'){
+    const params=Object.fromEntries(Object.entries(data).filter(([,value])=>value!==''&&value!=null));
+    location.hash=href('fit','',params);return;
+  }
   if(form.id==='quick-rating'||form.id==='rating-form'){const e=entryBy(form.dataset.id), value=numberOrNull(data.rating);if(e&&value!=null&&value<=100){ratings[ratingKey(e)]=value;alert(persist('ratings',ratings,true)?'Personal rating saved.':'Rating saved for this session.');if(form.id==='quick-rating'){$('#quick-dialog').close();render(true);}}return;}
   if(form.id==='repo-form'){
     const status=$('#sync-status');const submit=form.querySelector('[type=submit]');submit.disabled=true;status.textContent='Reading repository…';
@@ -501,7 +617,12 @@ document.addEventListener('submit',async event=>{
       custom=isPublishedSource(imported)?null:imported;
       if(!custom){
         published=imported;
+        sync.state='live';
+        sync.lastSuccess=new Date().toISOString();
+        sync.message='';
         persist(publishedCatalogKey,published);
+      } else {
+        sync.state='custom';
       }
       catalog=custom||withHostedPreviews(published,previewIndex);
       selected=[];

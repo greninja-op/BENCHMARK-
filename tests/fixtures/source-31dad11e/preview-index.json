@@ -1,0 +1,243 @@
+{
+  "revision": "31dad11ee53fb53bd1d20569447cf820093d627c",
+  "entries": [
+    {
+      "id": "airpods max/Amazon Ergo",
+      "treeSha": "6db19eccc20a396992dca1145be2a704ffa8c976",
+      "key": "576c40a2dbb089c4",
+      "status": "ready",
+      "path": "runs/576c40a2dbb089c4/index.html",
+      "screenshotStatus": "pending"
+    },
+    {
+      "id": "airpods max/Chatgpt 6 luna",
+      "treeSha": "ed8da4a488d9140bb9373e87cb96c5d419b601cb",
+      "key": "012e4b0964b31299",
+      "status": "ready",
+      "path": "runs/012e4b0964b31299/index.html",
+      "screenshotStatus": "pending"
+    },
+    {
+      "id": "airpods max/Chatgpt 6.1 sol",
+      "treeSha": "6c5cb3488afb67960a63d8f58e464a7d8ad8e3a2",
+      "key": "cbb7bff344a5801d",
+      "status": "ready",
+      "path": "runs/cbb7bff344a5801d/index.html",
+      "screenshot": "captures/cbb7bff344a5801d.jpg",
+      "screenshotStatus": "available"
+    },
+    {
+      "id": "airpods max/Chatgpt 6.1 terra",
+      "treeSha": "355e7cc737f964074560ca29424ff9510facfd3a",
+      "key": "df76d44c1d415983",
+      "status": "ready",
+      "path": "runs/df76d44c1d415983/index.html",
+      "screenshot": "captures/df76d44c1d415983.jpg",
+      "screenshotStatus": "available"
+    },
+    {
+      "id": "airpods max/Chatgpt 6.2 sol",
+      "treeSha": "853f254953ca584c923605e28cc7bc5c780f45e1",
+      "key": "e92bfc1e5145f9da",
+      "status": "ready",
+      "path": "runs/e92bfc1e5145f9da/index.html",
+      "screenshot": "captures/e92bfc1e5145f9da.webp",
+      "screenshotStatus": "available"
+    },
+    {
+      "id": "airpods max/Claude Haiku 5.5 (max)",
+      "treeSha": "090cfaad00527e8d9c07eb6ce119277fe4ec4a4e",
+      "key": "61a774abf3c32757",
+      "status": "ready",
+      "path": "runs/61a774abf3c32757/index.html",
+      "screenshotStatus": "pending"
+    },
+    {
+      "id": "airpods max/Claude Opus 5.5 (Medium) Kiro",
+      "treeSha": "3c191b321c2a02cfea22ff84f55241f1580d5510",
+      "key": "f02298dfa530d269",
+      "status": "ready",
+      "path": "runs/f02298dfa530d269/index.html",
+      "screenshotStatus": "pending"
+    },
+    {
+      "id": "airpods max/Claude opus 5.5 (Medium) Agy",
+      "treeSha": "2dc67f4654b52b4aa58a70bc80386998d5ab0167",
+      "key": "63c769f3fd0c7817",
+      "status": "ready",
+      "path": "runs/63c769f3fd0c7817/index.html",
+      "screenshotStatus": "pending"
+    },
+    {
+      "id": "airpods max/Gemini 4 Hydrogen (Max) Ai studio",
+      "treeSha": "6e75d0a5c7e20d73b89c93575872c88b6e133e68",
+      "key": "a764cfbe766ad017",
+      "status": "ready",
+      "path": "runs/a764cfbe766ad017/index.html",
+      "screenshot": "captures/a764cfbe766ad017.jpg",
+      "screenshotStatus": "available"
+    },
+    {
+      "id": "airpods max/Gemini 4 Neon (high)",
+      "treeSha": "4484d9b7ecc60722ba73802bdc992c29fafaf850",
+      "key": "9c5210316f22acf4",
+      "status": "ready",
+      "path": "runs/9c5210316f22acf4/index.html",
+      "screenshotStatus": "pending"
+    },
+    {
+      "id": "airpods max/Gemini 4 carbon (Medium)",
+      "treeSha": "793710b19a6d76cb08d97f5f0c1b5d1fcb3d1d0c",
+      "key": "918e9ead7fafbe67",
+      "status": "ready",
+      "path": "runs/918e9ead7fafbe67/index.html",
+      "screenshotStatus": "pending"
+    },
+    {
+      "id": "airpods max/HungerG (Max) Qoder stealth",
+      "treeSha": "e88d65831aa016ad83de84da8ef762cb7ddc286e",
+      "key": "d3b34063a72c6f33",
+      "status": "ready",
+      "path": "runs/d3b34063a72c6f33/index.html",
+      "screenshotStatus": "pending"
+    },
+    {
+      "id": "airpods max/Muse Ember (Max)",
+      "treeSha": "bba5815e83b870c9c8ea466aab3f324537d4aa60",
+      "key": "30eccf67b62fe9d2",
+      "status": "ready",
+      "path": "runs/30eccf67b62fe9d2/index.html",
+      "screenshot": "captures/30eccf67b62fe9d2.jpg",
+      "screenshotStatus": "available"
+    },
+    {
+      "id": "airpods max/Muse Spark 1.3 (xhigh)",
+      "treeSha": "4accf1335e3d64910a4d2e1468b3453865950bdf",
+      "key": "ab8bd4b70f7e2a57",
+      "status": "ready",
+      "path": "runs/ab8bd4b70f7e2a57/index.html",
+      "screenshotStatus": "pending"
+    },
+    {
+      "id": "airpods max/Muse Wonder (Max)",
+      "treeSha": "320e32432e35017f3071420ef7c931def3e98f95",
+      "key": "8d8760ca126d1bb7",
+      "status": "ready",
+      "path": "runs/8d8760ca126d1bb7/index.html",
+      "screenshotStatus": "pending"
+    },
+    {
+      "id": "airpods max/deepseek v4.1 flash 1017 max",
+      "treeSha": "b1b614867c62952daead1ae9b42fa223f53a26f6",
+      "key": "dc49df7df7127a06",
+      "status": "ready",
+      "path": "runs/dc49df7df7127a06/index.html",
+      "screenshot": "captures/dc49df7df7127a06.png",
+      "screenshotStatus": "available"
+    },
+    {
+      "id": "airpods max/gemini 3.8 flash (High)",
+      "treeSha": "2e0cae95e4ddafd606f1a6877f40a925e553e46b",
+      "key": "6ad9bafd82e0cc19",
+      "status": "ready",
+      "path": "runs/6ad9bafd82e0cc19/index.html",
+      "screenshotStatus": "pending"
+    },
+    {
+      "id": "airpods max/glm 5.3 flash (max)",
+      "treeSha": "b2a57621a63755ff172324382058d93339896eee",
+      "key": "58436b8e41c38c0a",
+      "status": "ready",
+      "path": "runs/58436b8e41c38c0a/index.html",
+      "screenshot": "captures/58436b8e41c38c0a.jpg",
+      "screenshotStatus": "available"
+    },
+    {
+      "id": "rolex submariner/Amazon Ergo",
+      "treeSha": "34408d76469ada5b7024e4063f65fab4ec854d9d",
+      "key": "68dca1bbd6dc5b1a",
+      "status": "ready",
+      "path": "runs/68dca1bbd6dc5b1a/index.html",
+      "screenshot": "captures/68dca1bbd6dc5b1a.jpg",
+      "screenshotStatus": "available"
+    },
+    {
+      "id": "rolex submariner/Chatgpt 6.1 terra high",
+      "treeSha": "5e641b489f31477494edb9fd75496480c2282a4a",
+      "key": "9eb47bb2ff1a0754",
+      "status": "review",
+      "path": "runs/9eb47bb2ff1a0754/index.html",
+      "screenshotStatus": "pending"
+    },
+    {
+      "id": "rolex submariner/Chatgpt 6.2 sol Medium",
+      "treeSha": "ce7c18e5213cef603c9fd446a7e56f44328f5f79",
+      "key": "8543c6ff0447ec11",
+      "status": "ready",
+      "path": "runs/8543c6ff0447ec11/index.html",
+      "screenshot": "captures/8543c6ff0447ec11.webp",
+      "screenshotStatus": "available"
+    },
+    {
+      "id": "rolex submariner/GLM 5.3 Flash Max",
+      "treeSha": "84bfafdbfdce9ff93d65e6fb522329f9f1d10ac8",
+      "key": "66e4b76c88987a16",
+      "status": "ready",
+      "path": "runs/66e4b76c88987a16/index.html",
+      "screenshotStatus": "pending"
+    },
+    {
+      "id": "rolex submariner/GLM 5.3 Max",
+      "treeSha": "c98ce77b1b5d3d3287c2a41a5da08de147b577d0",
+      "key": "059e1b12d864a7c9",
+      "status": "ready",
+      "path": "runs/059e1b12d864a7c9/index.html",
+      "screenshot": "captures/059e1b12d864a7c9.webp",
+      "screenshotStatus": "available"
+    },
+    {
+      "id": "rolex submariner/Gemini 3.8 Flash High",
+      "treeSha": "3f89731a623a9bdca8d04ae24623bef8f94c13a1",
+      "key": "fe306dd37040b026",
+      "status": "ready",
+      "path": "runs/fe306dd37040b026/index.html",
+      "screenshotStatus": "pending"
+    },
+    {
+      "id": "rolex submariner/Gemini 4 Hydrogen Extra High",
+      "treeSha": "5981c413e6013fb8db0b26e018e061726ec10c26",
+      "key": "97acda11be55dfef",
+      "status": "ready",
+      "path": "runs/97acda11be55dfef/index.html",
+      "screenshot": "captures/97acda11be55dfef.webp",
+      "screenshotStatus": "available"
+    },
+    {
+      "id": "rolex submariner/Gemini 4 Neon (high)",
+      "treeSha": "ff2aba68faf238aa305285a0d15129415d771cfc",
+      "key": "9146ee3b1477d51e",
+      "status": "ready",
+      "path": "runs/9146ee3b1477d51e/index.html",
+      "screenshot": "captures/9146ee3b1477d51e.png",
+      "screenshotStatus": "available"
+    },
+    {
+      "id": "rolex submariner/Muse Spark 1.3 Contributor",
+      "treeSha": "34d5074ab89bd3fe83b01658db0ab12bfea33ab9",
+      "key": "ed396f9f636eefe7",
+      "status": "ready",
+      "path": "runs/ed396f9f636eefe7/index.html",
+      "screenshot": "captures/ed396f9f636eefe7.jpg",
+      "screenshotStatus": "available"
+    },
+    {
+      "id": "rolex submariner/deepseek v4.1 flash 1017 max",
+      "treeSha": "0cb65fc69817e1df1f20f9a58665384b18ae0bea",
+      "key": "453f7bf2507e669e",
+      "status": "review",
+      "path": "runs/453f7bf2507e669e/index.html",
+      "screenshot": "captures/453f7bf2507e669e.webp",
+      "screenshotStatus": "available"
+    }
+  ]
+}

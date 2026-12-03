@@ -1,3 +1,5 @@
+import { canonicalProvider, publisherEvidence } from './evidence-model.js';
+
 export const starter = 'greninja-op/Benchmarks';
 export const providers = {
   openai: ['OpenAI', 'openai'], anthropic: ['Anthropic', 'anthropic'],
@@ -49,6 +51,14 @@ function screenshotPaths(files) {
   return [...new Set(candidates.flatMap(pattern => files.filter(path => pattern.test(path))))].slice(0, 8);
 }
 
+function artifactPath(key, value) {
+  if (typeof value !== 'string' || !value.trim()) return '';
+  const path = value.trim().replace(/^\.\//, '');
+  const relative = path.startsWith(key + '/') ? path.slice(key.length + 1) : path;
+  if (!relative || relative.startsWith('../') || relative.includes('/../') || relative.startsWith('/')) return '';
+  return relative;
+}
+
 export function discover(tree, repo, ref, manifest = {}) {
   const blobs = tree.filter(item => item.type === 'blob');
   const folders = new Map(tree.filter(item => item.type === 'tree').map(item => [item.path,item.sha]));
@@ -78,17 +88,38 @@ export function discover(tree, repo, ref, manifest = {}) {
     const relativePath = configuredPath.startsWith(key + '/') ? configuredPath.slice(key.length + 1) : configuredPath;
     const localScreenshot = files.includes(relativePath) && /\.(?:webp|png|jpe?g|avif)$/i.test(relativePath)
       ? raw + pathEncode(key + '/' + relativePath) : '';
+    const modelProvider = providerKey(model);
+    const provider = canonicalProvider(option.provider) !== 'other' ? canonicalProvider(option.provider) : modelProvider;
+    const {evidence, publisher} = publisherEvidence(option, { provider });
+    const ownRaw = value => value.startsWith('https://raw.githubusercontent.com/' + repo + '/' + encodeURIComponent(ref) + '/' + pathEncode(key + '/')) ? value : '';
+    const configuredShot = ownRaw(safeURL(option.screenshot));
+    const nestedHero = artifactPath(key, evidence.artifacts?.hero?.path);
+    const nestedScreenshot = files.includes(nestedHero) && /\.(?:webp|png|jpe?g|avif)$/i.test(nestedHero)
+      ? raw + pathEncode(key + '/' + nestedHero) : '';
+    const nestedMobile = artifactPath(key, evidence.artifacts?.mobile?.path);
+    const mobileScreenshot = files.includes(nestedMobile) && /\.(?:webp|png|jpe?g|avif)$/i.test(nestedMobile)
+      ? raw + pathEncode(key + '/' + nestedMobile) : '';
+    const reportPath = artifactPath(key, typeof evidence.artifacts?.report === 'string' ? evidence.artifacts.report : evidence.artifacts?.report?.path);
+    const report = files.includes(reportPath) && /\.(?:md|txt|json)$/i.test(reportPath)
+      ? 'https://github.com/' + repo + '/blob/' + encodeURIComponent(ref) + '/' + pathEncode(key + '/' + reportPath) : '';
     entries.push({
       id: key, prompt, treeSha:folders.get(key) || null, model: typeof option.model === 'string' && option.model.trim() ? option.model.trim() : displayName(model),
-      provider: Object.hasOwn(providers, option.provider) ? option.provider : providerKey(model),
+      provider,
       source: 'https://github.com/' + repo + '/tree/' + encodeURIComponent(ref) + '/' + pathEncode(key),
-      screenshot: safeURL(option.screenshot) || localScreenshot || screenshots[0] || '',
-      screenshotAlternates: screenshots,
+      screenshot: configuredShot || localScreenshot || nestedScreenshot || screenshots[0] || '',
+      screenshotAlternates: [...new Set([mobileScreenshot, nestedScreenshot, ...screenshots].filter(Boolean))],
       live: safeURL(option.preview), staticPath: staticPath || '',
       hasBuild: files.includes('package.json') && staticPath === 'index.html',
       key: typeof option.key === 'string' ? option.key : undefined,
       modelKey: typeof option.modelKey === 'string' ? option.modelKey : undefined,
-      evidence: option.evidence && typeof option.evidence === 'object' && !Array.isArray(option.evidence) ? option.evidence : undefined,
+      runId: publisher.runId || undefined,
+      configuredModel: publisher.configuredModel || undefined,
+      resolvedModel: publisher.resolvedModel || undefined,
+      effort: publisher.effort || undefined,
+      sourceRevision: publisher.sourceRevision || undefined,
+      publisher,
+      evidence,
+      report,
       logo: safeURL(option.logo), providerName: typeof option.providerName === 'string' ? option.providerName.trim() : ''
     });
   }
@@ -160,7 +191,7 @@ async function readCatalog(metadata, target, revision, token) {
       entry.full = website + pathEncode(entry.id + '/' + entry.staticPath);
     }
   }
-  return {repo:metadata.full_name, branch:target, revision, private:metadata.private, briefs:manifest.briefs, entries};
+  return {repo:metadata.full_name, branch:target, revision, private:metadata.private, briefs:manifest.briefs, manifestVersion:manifest.version ?? null, observedAt:new Date().toISOString(), entries};
 }
 
 export async function importRepository(repo, branch, token) {
@@ -183,6 +214,7 @@ export async function refreshPublishedCatalog(current) {
   return readCatalog({full_name:repo, owner:{login:owner}, name, private:false}, branch, head);
 }
 
+const unique = values => [...new Set(values.filter(Boolean))];
 export function preservePublishedEntries(catalog, published) {
   if (catalog.repo.toLowerCase() !== published.repo.toLowerCase()) return catalog;
   const saved = new Map(published.entries.map(entry => [entry.id,entry]));
@@ -192,14 +224,26 @@ export function preservePublishedEntries(catalog, published) {
     const key = entry.key || old.key;
     const legacyKey = entry.legacyKey || old.legacyKey || old.key;
     if (!entry.treeSha || entry.treeSha !== old.treeSha) {
-      return {...entry, key, legacyKey, previousScreenshot:entry.previousScreenshot || old.screenshot || old.still || old.previousScreenshot};
+      return {...entry, key, legacyKey,
+        previousScreenshot:entry.previousScreenshot || old.screenshot || old.still || old.previousScreenshot,
+        previousScreenshotRevision:old.treeSha || null,
+        report:entry.report || old.report,
+        publisher:entry.publisher || old.publisher,
+        runId:entry.runId || old.runId,
+        configuredModel:entry.configuredModel || old.configuredModel,
+        resolvedModel:entry.resolvedModel || old.resolvedModel,
+        effort:entry.effort || old.effort,
+        sourceRevision:entry.sourceRevision || old.sourceRevision,
+        screenshotAlternates:[...new Set([...(entry.screenshotAlternates || []), ...(old.screenshotAlternates || []), old.screenshot].filter(Boolean))]};
     }
     return {
       ...old, ...entry, key, legacyKey,
       screenshot:entry.screenshot || old.screenshot,
       still:old.still || entry.still,
-      screenshotAlternates:[...(entry.screenshotAlternates || []), ...(old.screenshotAlternates || []), old.screenshot].filter(Boolean),
+      report:entry.report || old.report,
+      screenshotAlternates:[...new Set([...(entry.screenshotAlternates || []), ...(old.screenshotAlternates || []), old.screenshot].filter(Boolean))],
       previousScreenshot:entry.previousScreenshot || old.previousScreenshot,
+      previousScreenshotRevision:entry.previousScreenshotRevision || old.previousScreenshotRevision,
       full:entry.live || entry.full || (old.full?.startsWith('.') ? old.full : ''),
       inline:old.inline?.startsWith('.') ? old.inline : entry.inline || old.inline,
       evidence:entry.evidence
