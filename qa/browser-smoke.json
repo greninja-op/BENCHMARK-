@@ -1,0 +1,275 @@
+{
+  "generatedAt": "2026-12-03T14:54:39.562Z",
+  "base": "http://localhost:8000",
+  "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "routes": [
+    {
+      "name": "dashboard",
+      "hash": "#/dashboard",
+      "ok": true,
+      "heading": "Benchmark coverage",
+      "textLength": 2678,
+      "exceptions": [],
+      "consoleErrors": [],
+      "metrics": {
+        "width": 762,
+        "scrollWidth": 801,
+        "height": 2827,
+        "tables": 1,
+        "iframes": 0
+      }
+    },
+    {
+      "name": "gallery",
+      "hash": "#/gallery",
+      "ok": true,
+      "heading": "Website benchmarks",
+      "textLength": 2298,
+      "exceptions": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 403 ()",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "metrics": {
+        "width": 762,
+        "scrollWidth": 762,
+        "height": 3204,
+        "tables": 0,
+        "iframes": 0
+      }
+    },
+    {
+      "name": "gallery-results",
+      "hash": "#/gallery?tab=results",
+      "ok": true,
+      "heading": "Website benchmarks",
+      "textLength": 2359,
+      "exceptions": [],
+      "consoleErrors": [],
+      "metrics": {
+        "width": 762,
+        "scrollWidth": 762,
+        "height": 2276,
+        "tables": 1,
+        "iframes": 0
+      }
+    },
+    {
+      "name": "runs",
+      "hash": "#/runs",
+      "ok": true,
+      "heading": "Runs and evidence",
+      "textLength": 3271,
+      "exceptions": [],
+      "consoleErrors": [],
+      "metrics": {
+        "width": 762,
+        "scrollWidth": 762,
+        "height": 3675,
+        "tables": 1,
+        "iframes": 0
+      }
+    },
+    {
+      "name": "runs-filtered",
+      "hash": "#/runs?coverage=usage",
+      "ok": true,
+      "heading": "Runs and evidence",
+      "textLength": 831,
+      "exceptions": [],
+      "consoleErrors": [],
+      "metrics": {
+        "width": 762,
+        "scrollWidth": 762,
+        "height": 990,
+        "tables": 1,
+        "iframes": 0
+      }
+    },
+    {
+      "name": "evaluation",
+      "hash": "#/evaluation",
+      "ok": true,
+      "heading": "Evaluation and qualification",
+      "textLength": 9044,
+      "exceptions": [],
+      "consoleErrors": [],
+      "metrics": {
+        "width": 762,
+        "scrollWidth": 762,
+        "height": 6788,
+        "tables": 3,
+        "iframes": 0
+      }
+    },
+    {
+      "name": "cohorts",
+      "hash": "#/cohorts",
+      "ok": true,
+      "heading": "Cohorts and comparability",
+      "textLength": 1980,
+      "exceptions": [],
+      "consoleErrors": [],
+      "metrics": {
+        "width": 762,
+        "scrollWidth": 762,
+        "height": 2643,
+        "tables": 1,
+        "iframes": 0
+      }
+    },
+    {
+      "name": "fit",
+      "hash": "#/fit?task=rolex%20submariner",
+      "ok": true,
+      "heading": "Model fit",
+      "textLength": 3019,
+      "exceptions": [],
+      "consoleErrors": [],
+      "metrics": {
+        "width": 762,
+        "scrollWidth": 762,
+        "height": 2377,
+        "tables": 1,
+        "iframes": 0
+      }
+    },
+    {
+      "name": "research",
+      "hash": "#/research",
+      "ok": true,
+      "heading": "External research directory",
+      "textLength": 3280,
+      "exceptions": [],
+      "consoleErrors": [],
+      "metrics": {
+        "width": 762,
+        "scrollWidth": 762,
+        "height": 2719,
+        "tables": 1,
+        "iframes": 0
+      }
+    },
+    {
+      "name": "sponsors",
+      "hash": "#/sponsors",
+      "ok": true,
+      "heading": "Sponsors and independence",
+      "textLength": 1362,
+      "exceptions": [],
+      "consoleErrors": [],
+      "metrics": {
+        "width": 762,
+        "scrollWidth": 762,
+        "height": 1328,
+        "tables": 0,
+        "iframes": 0
+      }
+    },
+    {
+      "name": "changelog",
+      "hash": "#/changelog",
+      "ok": true,
+      "heading": "Changelog",
+      "textLength": 1031,
+      "exceptions": [],
+      "consoleErrors": [],
+      "metrics": {
+        "width": 762,
+        "scrollWidth": 762,
+        "height": 1091,
+        "tables": 0,
+        "iframes": 0
+      }
+    },
+    {
+      "name": "leaderboard",
+      "hash": "#/leaderboard",
+      "ok": true,
+      "heading": "Leaderboard",
+      "textLength": 1265,
+      "exceptions": [],
+      "consoleErrors": [],
+      "metrics": {
+        "width": 762,
+        "scrollWidth": 762,
+        "height": 2489,
+        "tables": 0,
+        "iframes": 0
+      }
+    },
+    {
+      "name": "method",
+      "hash": "#/method",
+      "ok": true,
+      "heading": "How we evaluate runs",
+      "textLength": 2782,
+      "exceptions": [],
+      "consoleErrors": [],
+      "metrics": {
+        "width": 762,
+        "scrollWidth": 762,
+        "height": 2413,
+        "tables": 0,
+        "iframes": 0
+      }
+    },
+    {
+      "name": "export-data",
+      "hash": "#/export?mode=data&task=rolex%20submariner",
+      "ok": true,
+      "heading": "Machine-readable export",
+      "textLength": 13791,
+      "exceptions": [],
+      "consoleErrors": [],
+      "metrics": {
+        "width": 762,
+        "scrollWidth": 762,
+        "height": 2138,
+        "tables": 1,
+        "iframes": 0
+      }
+    },
+    {
+      "name": "export-fit",
+      "hash": "#/export?mode=fit&task=rolex%20submariner",
+      "ok": true,
+      "heading": "Machine-readable export",
+      "textLength": 14027,
+      "exceptions": [],
+      "consoleErrors": [],
+      "metrics": {
+        "width": 762,
+        "scrollWidth": 762,
+        "height": 2385,
+        "tables": 1,
+        "iframes": 0
+      }
+    },
+    {
+      "name": "run",
+      "hash": "#/run/rolex%20submariner%2FGemini%204%20Hydrogen%20Extra%20High",
+      "ok": true,
+      "heading": "Gemini 4 Hydrogen Extra High",
+      "textLength": 2592,
+      "exceptions": [],
+      "consoleErrors": [],
+      "metrics": {
+        "width": 762,
+        "scrollWidth": 762,
+        "height": 3999,
+        "tables": 1,
+        "iframes": 0
+      }
+    }
+  ]
+}
