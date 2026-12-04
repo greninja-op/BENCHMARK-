@@ -25,7 +25,7 @@ The app is an evidence-first benchmark for AI-generated websites. It keeps disco
 
 ## Development
 
-The frontend is a buildless ES-module application. `npm run serve` starts a local server on port 8000 (or `PORT=...`), and `npm test` runs the Node test suite. Vercel serves `dist`.
+The frontend is a buildless ES-module application. `npm run dev` starts a local server on port 8000 (or `PORT=...`); `npm run serve` is an alias. `npm test` runs the Node test suite. Vercel serves `dist`.
 
 - `dist/benchmarks.json` is a pinned fallback snapshot. It is refreshed by `npm run sync`, which fetches `greninja-op/Benchmarks`, writes the snapshot and regenerates the regression fixture under `tests/fixtures/`.
 - The app checks the live source when opened and every two minutes while visible. A failed check is shown as stale data and preserves the last verified snapshot.

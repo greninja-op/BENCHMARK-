@@ -75,7 +75,7 @@ See `git status` / the handoff commit. Core additions: `dist/evidence-model.js`,
 
 ```bash
 npm test
-npm run serve          # http://localhost:8000
+npm run dev            # http://localhost:8000 (npm run serve is an alias)
 npm run test:browser   # requires Chrome/Chromium; set CHROME_PATH if needed
 npm run sync           # refreshes dist/benchmarks.json and the pinned fixture
 ```
