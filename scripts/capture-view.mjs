@@ -6,7 +6,7 @@ import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const [url, out, width = '1440', height = '1500', mobile = 'false'] = process.argv.slice(2);
+const [url, out, width = '1440', height = '1500', mobile = 'false', full = 'true'] = process.argv.slice(2);
 if (!url || !out) throw Error('Usage: node scripts/capture-view.mjs <url> <out.png> [width] [height] [mobile]');
 const candidates = [
   process.env.CHROME_PATH, 'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -43,7 +43,7 @@ await send('Emulation.setDeviceMetricsOverride', {
 });
 await send('Page.navigate', { url });
 await wait(5000);
-const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true });
+const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: full === 'true' });
 await writeFile(out, Buffer.from(shot.result.data, 'base64'));
 console.log(out);
 socket.close();

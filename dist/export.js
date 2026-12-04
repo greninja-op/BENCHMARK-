@@ -91,12 +91,16 @@ function renderDataExport(q, c) {
   const mode = q.get('mode') === 'fit' ? 'fit' : 'data';
   const table = buildExport(q, c);
   const preview = table.rows.slice(0, 25);
-  return '<div class="intro"><h1>Machine-readable export</h1><p>Download the applied filters, metric units, rubric revision, per-field provenance, missing fields and raw run rows. This export never invents a value to fill a gap.</p></div>' +
+  const summaryColumns = ['preview_state','capture_state','qualification','usage_semantics','missing_fields'];
+  const filterSummary = table.meta.filters.task || 'All benchmarks';
+  const cards = '<div class="export-cards">' + preview.map(row => '<article class="export-card"><div class="export-card-head"><strong>' + esc(row.model || row.id) + '</strong><span>' + esc(row.id) + '</span></div><dl>' + summaryColumns.map(column => '<div><dt>' + esc(column.replaceAll('_', ' ')) + '</dt><dd>' + esc(row[column] ?? '—') + '</dd></div>').join('') + '</dl></article>').join('') + '</div>';
+  return '<div class="intro"><h1>Machine-readable export</h1><p>Download the filtered evidence as CSV or JSON. Fields, units and provenance are included.</p></div>' +
     '<div class="tiles">' + [['Mode', mode === 'fit' ? 'Model fit' : 'Evidence table'], ['Rows', String(table.rows.length)], ['Rubric', c.rubric], ['Revision', (c.catalog.revision || '').slice(0, 12)]].map(([label, value]) => '<div class="tile"><span>' + esc(label) + '</span><strong>' + esc(value) + '</strong></div>').join('') + '</div>' +
     '<div class="row"><button class="btn primary" type="button" id="export-data-csv">Download CSV</button><button class="btn" type="button" id="export-data-json">Download JSON</button><button class="btn" type="button" id="export-data-share">Copy export link</button></div>' +
-    '<p class="muted" role="status" id="export-status">Filters: ' + esc(JSON.stringify(table.meta.filters)) + ' · Generated ' + esc(table.meta.generated_at) + '</p>' +
+    '<p class="muted export-status" role="status" id="export-status">' + esc(filterSummary) + ' · ' + table.rows.length + ' rows</p>' +
     (mode === 'fit' && table.meta.fit ? '<section class="panel"><h2>Applied fit</h2><p class="mono">' + esc(table.meta.fit.formula) + '</p><p>' + esc(table.meta.fit.note) + '</p>' + (table.meta.fit.excluded.length ? '<p>' + table.meta.fit.excluded.length + ' excluded runs are listed in the JSON and CSV export.</p>' : '<p>No runs were excluded by these filters.</p>') + '</section>' : '') +
-    '<div class="scroll" tabindex="0" role="region" aria-label="Export preview"><table><thead><tr>' + table.columns.map(column => '<th scope="col">' + esc(column) + '</th>').join('') + '</tr></thead><tbody>' + preview.map(row => '<tr>' + table.columns.map(column => '<td>' + esc(row[column] ?? '') + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>' +
+    '<div class="export-table-wrap"><div class="scroll" tabindex="0" role="region" aria-label="Export preview"><table><thead><tr>' + table.columns.map(column => '<th scope="col">' + esc(column) + '</th>').join('') + '</tr></thead><tbody>' + preview.map(row => '<tr>' + table.columns.map(column => '<td>' + esc(row[column] ?? '') + '</td>').join('') + '</tr>').join('') + '</tbody></table></div></div>' +
+    cards +
     '<p class="muted">Showing the first ' + preview.length + ' of ' + table.rows.length + ' rows. The download contains every matching row.</p>';
 }
 

@@ -96,6 +96,7 @@ The example numbers above are illustrative and are never loaded as published rec
 ## Evaluation and release gates
 
 - `npm test` runs routing, pinned-source ingestion, legacy evidence, zero/ambiguity, cohort, coverage-reconciliation, model-fit and export tests.
+- `npm run test:responsive` checks every route at nine widths from 320px to 1440px for page-level overflow.
 - The pinned fixture is `tests/fixtures/source-31dad11e/` (28 runs at source revision `31dad11ee53fb53bd1d20569447cf820093d627c`).
 - `QA_REPORT.md` records the release checks, counts and known gaps for this change.
 - No AI-generation call is made by the app, tests or QA scripts.

@@ -25,7 +25,7 @@ const head = (title, description='',action='') => '<div class="section-heading">
 const notice = message => '<div class="notice"><p>'+esc(message)+'</p></div>';
 const group = (title, body) => '<section class="panel"><h2>'+esc(title)+'</h2>'+body+'</section>';
 const tiles = values => '<div class="tiles">'+map(values,([title,value])=>'<div class="tile"><span>'+esc(title)+'</span><strong>'+esc(value)+'</strong></div>')+'</div>';
-const table = (columns,rows,empty='No results.') => rows.length?'<div class="scroll" tabindex="0" role="region" aria-label="'+esc(columns.join(', '))+'"><table><thead><tr>'+map(columns,c=>'<th scope="col">'+esc(c)+'</th>')+'</tr></thead><tbody>'+map(rows,r=>'<tr>'+map(r,c=>'<td>'+c+'</td>')+'</tr>')+'</tbody></table></div>':notice(empty);
+const table = (columns,rows,empty='No results.',stack=true) => rows.length?'<div class="scroll'+(stack?' responsive-table':'')+'" tabindex="0" role="region" aria-label="'+esc(columns.join(', '))+'"><table><thead><tr>'+map(columns,(c,index)=>'<th scope="col">'+esc(c)+'</th>')+'</tr></thead><tbody>'+map(rows,r=>'<tr>'+map(r,(c,index)=>'<td data-label="'+esc(columns[index]||'')+'">'+(c!==''&&c!=null?'<div class="cell-value">'+c+'</div>':'')+'</td>')+'</tr>')+'</tbody></table></div>':notice(empty);
 const field = (label,name,type='text',value='',attrs='') => '<label class="field">'+esc(label)+'<input name="'+name+'" type="'+type+'" value="'+esc(value)+'" '+attrs+'></label>';
 const size = '[data-size]';
 const json = url => fetch(url).then(r=>{ if(!r.ok) throw Error('Could not read '+url); return r.json(); });
@@ -156,7 +156,7 @@ const research=[['evaluation','Evaluation','rules'],['cohorts','Cohorts','layers
 function nav(active){
   const source=safe('https://github.com/'+catalog.repo);
   const navLink=([name,title,graphic])=>'<a class="nav-link" href="'+href(name)+'" '+(active===name?'aria-current="page"':'')+'>'+icon(graphic)+esc(title)+'</a>';
-  const more=$('#research-nav')?.open || research.some(([name])=>name===active);
+  const more=$('#research-nav')?.open || (matchMedia('(min-width:1000px)').matches && research.some(([name])=>name===active));
   $('#sidebar').innerHTML='<a class="brand" href="#/home"><span class="brand-icon">'+icon('logo')+'</span><span>Benchmark <span class="brand-secondary">Studio</span></span></a>'+
     '<nav aria-label="Workspace"><p class="nav-label">Workspace</p>'+map(workspace,navLink)+'</nav>'+
     '<details id="research-nav" class="research-nav" '+(more?'open':'')+'><summary>More tools</summary><nav aria-label="More tools">'+map(research,navLink)+'</nav></details>'+
@@ -328,7 +328,7 @@ function run(routeId){
     return ['<strong>'+esc(label)+'</strong>',key==='total'&&value==null&&e.usage?'Withheld':esc(numerical(value)),esc(provenance)];
   });
   const checkRows=Array.isArray(e.checks)&&e.checks.length?table(['Check','Result','Evidence','Notes'],e.checks.map(check=>[esc(check.label||check.id||'Check'),esc(check.result||check.status||'Recorded'),esc(check.evidence||check.artifact||'—'),esc(check.notes||'')])):'';
-  return intro(entry.model,info.title+' · '+provider(entry),'Run evidence')+'<div class="row">'+statePill(e)+previewPill(entry)+link('Back to benchmark',href('gallery',entry.prompt))+link('Model profile',href('models',modelKey(entry)))+external('Source at revision',safe(entry.source))+btn('Copy run link','copy-url')+btn('Download evidence JSON','run-json','',id)+btn(selected.includes(id)?'Remove from comparison':'Compare','select','',id)+'</div>'+
+  return intro(entry.model,info.title+' · '+provider(entry),'Run evidence')+'<div class="row run-actions">'+statePill(e)+previewPill(entry)+link('Back to benchmark',href('gallery',entry.prompt))+link('Model profile',href('models',modelKey(entry)))+external('Source at revision',safe(entry.source))+btn('Copy run link','copy-url')+btn('Download evidence JSON','run-json','',id)+btn(selected.includes(id)?'Remove from comparison':'Compare','select','',id)+'</div>'+
     head('Submitted website')+'<div class="panel" id="active-preview">'+preview(entry,id)+'</div>'+
     head('Generation metrics')+tiles([['Elapsed',duration(e.elapsedMs)],['Elapsed source',e.elapsedSource?sourceLabel[e.elapsedSource]||e.elapsedSource:'Not recorded'],['Time to first token',duration(e.ttftMs)],['Attempts',numerical(e.attempts)],['Tool calls',numerical(e.toolCalls)],['Actual run cost',cost],['Public score',numerical(publicScore(entry))]])+
     '<div class="grid two">'+

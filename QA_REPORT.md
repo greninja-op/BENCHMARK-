@@ -43,6 +43,7 @@ Both are labelled **Studio capture**, dated, viewport-recorded (`1440x900`) and 
   - chart rendering, empty-chart states, coverage bars and duration units;
   - CSV/JSON export metadata, units, provenance and missing fields.
 - 16/16 browser smoke routes pass with zero uncaught exceptions (`npm run test:browser`; results in `qa/browser-smoke.json`).
+- 153/153 responsive route/viewport checks pass at 320, 360, 390, 480, 768, 900, 1024, 1280 and 1440px with no page-level horizontal overflow (`npm run test:responsive`; results in `qa/responsive-smoke.json`).
 - Interaction spot checks passed: retry sync, runs coverage filter, fit submit, quick-preview dialog and iframe, leaderboard scope change.
 - The captured dashboard shows the stale-source state because the audit exhausted the unauthenticated GitHub API rate limit. Counts and captures remain from the pinned snapshot; the retry action is present and returns without errors.
 - CSV and JSON downloads produced a 10-row filtered export with metadata, units, rubric and per-field provenance.

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T14:54:39.562Z",
+  "generatedAt": "2026-12-04T12:14:24.100Z",
   "base": "http://localhost:8000",
   "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
   "routes": [
@@ -7,14 +7,14 @@
       "name": "dashboard",
       "hash": "#/dashboard",
       "ok": true,
-      "heading": "Benchmark coverage",
-      "textLength": 2678,
+      "heading": "Coverage",
+      "textLength": 619,
       "exceptions": [],
       "consoleErrors": [],
       "metrics": {
         "width": 762,
-        "scrollWidth": 801,
-        "height": 2827,
+        "scrollWidth": 762,
+        "height": 815,
         "tables": 1,
         "iframes": 0
       }
@@ -27,12 +27,6 @@
       "textLength": 2298,
       "exceptions": [],
       "consoleErrors": [
-        "Failed to load resource: the server responded with a status of 403 ()",
-        "Failed to load resource: the server responded with a status of 404 (Not Found)",
-        "Failed to load resource: the server responded with a status of 404 (Not Found)",
-        "Failed to load resource: the server responded with a status of 404 (Not Found)",
-        "Failed to load resource: the server responded with a status of 404 (Not Found)",
-        "Failed to load resource: the server responded with a status of 404 (Not Found)",
         "Failed to load resource: the server responded with a status of 404 (Not Found)",
         "Failed to load resource: the server responded with a status of 404 (Not Found)",
         "Failed to load resource: the server responded with a status of 404 (Not Found)",
@@ -58,7 +52,7 @@
       "metrics": {
         "width": 762,
         "scrollWidth": 762,
-        "height": 2276,
+        "height": 6882,
         "tables": 1,
         "iframes": 0
       }
@@ -68,13 +62,13 @@
       "hash": "#/runs",
       "ok": true,
       "heading": "Runs and evidence",
-      "textLength": 3271,
+      "textLength": 3249,
       "exceptions": [],
       "consoleErrors": [],
       "metrics": {
         "width": 762,
         "scrollWidth": 762,
-        "height": 3675,
+        "height": 9709,
         "tables": 1,
         "iframes": 0
       }
@@ -84,13 +78,13 @@
       "hash": "#/runs?coverage=usage",
       "ok": true,
       "heading": "Runs and evidence",
-      "textLength": 831,
+      "textLength": 820,
       "exceptions": [],
       "consoleErrors": [],
       "metrics": {
         "width": 762,
         "scrollWidth": 762,
-        "height": 990,
+        "height": 1692,
         "tables": 1,
         "iframes": 0
       }
@@ -106,7 +100,7 @@
       "metrics": {
         "width": 762,
         "scrollWidth": 762,
-        "height": 6788,
+        "height": 8591,
         "tables": 3,
         "iframes": 0
       }
@@ -122,7 +116,7 @@
       "metrics": {
         "width": 762,
         "scrollWidth": 762,
-        "height": 2643,
+        "height": 2698,
         "tables": 1,
         "iframes": 0
       }
@@ -138,7 +132,7 @@
       "metrics": {
         "width": 762,
         "scrollWidth": 762,
-        "height": 2377,
+        "height": 2955,
         "tables": 1,
         "iframes": 0
       }
@@ -154,7 +148,7 @@
       "metrics": {
         "width": 762,
         "scrollWidth": 762,
-        "height": 2719,
+        "height": 3799,
         "tables": 1,
         "iframes": 0
       }
@@ -170,7 +164,7 @@
       "metrics": {
         "width": 762,
         "scrollWidth": 762,
-        "height": 1328,
+        "height": 1394,
         "tables": 0,
         "iframes": 0
       }
@@ -218,7 +212,7 @@
       "metrics": {
         "width": 762,
         "scrollWidth": 762,
-        "height": 2413,
+        "height": 2638,
         "tables": 0,
         "iframes": 0
       }
@@ -228,13 +222,13 @@
       "hash": "#/export?mode=data&task=rolex%20submariner",
       "ok": true,
       "heading": "Machine-readable export",
-      "textLength": 13791,
+      "textLength": 20090,
       "exceptions": [],
       "consoleErrors": [],
       "metrics": {
         "width": 762,
         "scrollWidth": 762,
-        "height": 2138,
+        "height": 4114,
         "tables": 1,
         "iframes": 0
       }
@@ -244,13 +238,13 @@
       "hash": "#/export?mode=fit&task=rolex%20submariner",
       "ok": true,
       "heading": "Machine-readable export",
-      "textLength": 14027,
+      "textLength": 20326,
       "exceptions": [],
       "consoleErrors": [],
       "metrics": {
         "width": 762,
         "scrollWidth": 762,
-        "height": 2385,
+        "height": 4361,
         "tables": 1,
         "iframes": 0
       }
@@ -266,7 +260,7 @@
       "metrics": {
         "width": 762,
         "scrollWidth": 762,
-        "height": 3999,
+        "height": 4515,
         "tables": 1,
         "iframes": 0
       }

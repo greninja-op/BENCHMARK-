@@ -1,0 +1,1241 @@
+{
+  "generatedAt": "2026-12-04T12:20:53.383Z",
+  "base": "http://localhost:8000",
+  "widths": [
+    320,
+    360,
+    390,
+    480,
+    768,
+    900,
+    1024,
+    1280,
+    1440
+  ],
+  "results": [
+    {
+      "width": 320,
+      "name": "dashboard",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Coverage",
+      "ok": true
+    },
+    {
+      "width": 320,
+      "name": "gallery",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Website benchmarks",
+      "ok": true
+    },
+    {
+      "width": 320,
+      "name": "runs",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Runs and evidence",
+      "ok": true
+    },
+    {
+      "width": 320,
+      "name": "evaluation",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Evaluation and qualification",
+      "ok": true
+    },
+    {
+      "width": 320,
+      "name": "cohorts",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Cohorts and comparability",
+      "ok": true
+    },
+    {
+      "width": 320,
+      "name": "fit",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Model fit",
+      "ok": true
+    },
+    {
+      "width": 320,
+      "name": "research",
+      "overflow": 0,
+      "outside": [],
+      "heading": "External research directory",
+      "ok": true
+    },
+    {
+      "width": 320,
+      "name": "sponsors",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Sponsors and independence",
+      "ok": true
+    },
+    {
+      "width": 320,
+      "name": "leaderboard",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Leaderboard",
+      "ok": true
+    },
+    {
+      "width": 320,
+      "name": "models",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Model directory",
+      "ok": true
+    },
+    {
+      "width": 320,
+      "name": "method",
+      "overflow": 0,
+      "outside": [],
+      "heading": "How we evaluate runs",
+      "ok": true
+    },
+    {
+      "width": 320,
+      "name": "export",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Machine-readable export",
+      "ok": true
+    },
+    {
+      "width": 320,
+      "name": "run",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Gemini 4 Hydrogen Extra High",
+      "ok": true
+    },
+    {
+      "width": 320,
+      "name": "compare",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Compare runs",
+      "ok": true
+    },
+    {
+      "width": 320,
+      "name": "settings",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Workspace settings",
+      "ok": true
+    },
+    {
+      "width": 320,
+      "name": "prompts",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Prompt library",
+      "ok": true
+    },
+    {
+      "width": 320,
+      "name": "journal",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Journal",
+      "ok": true
+    },
+    {
+      "width": 360,
+      "name": "dashboard",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Coverage",
+      "ok": true
+    },
+    {
+      "width": 360,
+      "name": "gallery",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Website benchmarks",
+      "ok": true
+    },
+    {
+      "width": 360,
+      "name": "runs",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Runs and evidence",
+      "ok": true
+    },
+    {
+      "width": 360,
+      "name": "evaluation",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Evaluation and qualification",
+      "ok": true
+    },
+    {
+      "width": 360,
+      "name": "cohorts",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Cohorts and comparability",
+      "ok": true
+    },
+    {
+      "width": 360,
+      "name": "fit",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Model fit",
+      "ok": true
+    },
+    {
+      "width": 360,
+      "name": "research",
+      "overflow": 0,
+      "outside": [],
+      "heading": "External research directory",
+      "ok": true
+    },
+    {
+      "width": 360,
+      "name": "sponsors",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Sponsors and independence",
+      "ok": true
+    },
+    {
+      "width": 360,
+      "name": "leaderboard",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Leaderboard",
+      "ok": true
+    },
+    {
+      "width": 360,
+      "name": "models",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Model directory",
+      "ok": true
+    },
+    {
+      "width": 360,
+      "name": "method",
+      "overflow": 0,
+      "outside": [],
+      "heading": "How we evaluate runs",
+      "ok": true
+    },
+    {
+      "width": 360,
+      "name": "export",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Machine-readable export",
+      "ok": true
+    },
+    {
+      "width": 360,
+      "name": "run",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Gemini 4 Hydrogen Extra High",
+      "ok": true
+    },
+    {
+      "width": 360,
+      "name": "compare",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Compare runs",
+      "ok": true
+    },
+    {
+      "width": 360,
+      "name": "settings",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Workspace settings",
+      "ok": true
+    },
+    {
+      "width": 360,
+      "name": "prompts",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Prompt library",
+      "ok": true
+    },
+    {
+      "width": 360,
+      "name": "journal",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Journal",
+      "ok": true
+    },
+    {
+      "width": 390,
+      "name": "dashboard",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Coverage",
+      "ok": true
+    },
+    {
+      "width": 390,
+      "name": "gallery",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Website benchmarks",
+      "ok": true
+    },
+    {
+      "width": 390,
+      "name": "runs",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Runs and evidence",
+      "ok": true
+    },
+    {
+      "width": 390,
+      "name": "evaluation",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Evaluation and qualification",
+      "ok": true
+    },
+    {
+      "width": 390,
+      "name": "cohorts",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Cohorts and comparability",
+      "ok": true
+    },
+    {
+      "width": 390,
+      "name": "fit",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Model fit",
+      "ok": true
+    },
+    {
+      "width": 390,
+      "name": "research",
+      "overflow": 0,
+      "outside": [],
+      "heading": "External research directory",
+      "ok": true
+    },
+    {
+      "width": 390,
+      "name": "sponsors",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Sponsors and independence",
+      "ok": true
+    },
+    {
+      "width": 390,
+      "name": "leaderboard",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Leaderboard",
+      "ok": true
+    },
+    {
+      "width": 390,
+      "name": "models",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Model directory",
+      "ok": true
+    },
+    {
+      "width": 390,
+      "name": "method",
+      "overflow": 0,
+      "outside": [],
+      "heading": "How we evaluate runs",
+      "ok": true
+    },
+    {
+      "width": 390,
+      "name": "export",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Machine-readable export",
+      "ok": true
+    },
+    {
+      "width": 390,
+      "name": "run",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Gemini 4 Hydrogen Extra High",
+      "ok": true
+    },
+    {
+      "width": 390,
+      "name": "compare",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Compare runs",
+      "ok": true
+    },
+    {
+      "width": 390,
+      "name": "settings",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Workspace settings",
+      "ok": true
+    },
+    {
+      "width": 390,
+      "name": "prompts",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Prompt library",
+      "ok": true
+    },
+    {
+      "width": 390,
+      "name": "journal",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Journal",
+      "ok": true
+    },
+    {
+      "width": 480,
+      "name": "dashboard",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Coverage",
+      "ok": true
+    },
+    {
+      "width": 480,
+      "name": "gallery",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Website benchmarks",
+      "ok": true
+    },
+    {
+      "width": 480,
+      "name": "runs",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Runs and evidence",
+      "ok": true
+    },
+    {
+      "width": 480,
+      "name": "evaluation",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Evaluation and qualification",
+      "ok": true
+    },
+    {
+      "width": 480,
+      "name": "cohorts",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Cohorts and comparability",
+      "ok": true
+    },
+    {
+      "width": 480,
+      "name": "fit",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Model fit",
+      "ok": true
+    },
+    {
+      "width": 480,
+      "name": "research",
+      "overflow": 0,
+      "outside": [],
+      "heading": "External research directory",
+      "ok": true
+    },
+    {
+      "width": 480,
+      "name": "sponsors",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Sponsors and independence",
+      "ok": true
+    },
+    {
+      "width": 480,
+      "name": "leaderboard",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Leaderboard",
+      "ok": true
+    },
+    {
+      "width": 480,
+      "name": "models",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Model directory",
+      "ok": true
+    },
+    {
+      "width": 480,
+      "name": "method",
+      "overflow": 0,
+      "outside": [],
+      "heading": "How we evaluate runs",
+      "ok": true
+    },
+    {
+      "width": 480,
+      "name": "export",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Machine-readable export",
+      "ok": true
+    },
+    {
+      "width": 480,
+      "name": "run",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Gemini 4 Hydrogen Extra High",
+      "ok": true
+    },
+    {
+      "width": 480,
+      "name": "compare",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Compare runs",
+      "ok": true
+    },
+    {
+      "width": 480,
+      "name": "settings",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Workspace settings",
+      "ok": true
+    },
+    {
+      "width": 480,
+      "name": "prompts",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Prompt library",
+      "ok": true
+    },
+    {
+      "width": 480,
+      "name": "journal",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Journal",
+      "ok": true
+    },
+    {
+      "width": 768,
+      "name": "dashboard",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Coverage",
+      "ok": true
+    },
+    {
+      "width": 768,
+      "name": "gallery",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Website benchmarks",
+      "ok": true
+    },
+    {
+      "width": 768,
+      "name": "runs",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Runs and evidence",
+      "ok": true
+    },
+    {
+      "width": 768,
+      "name": "evaluation",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Evaluation and qualification",
+      "ok": true
+    },
+    {
+      "width": 768,
+      "name": "cohorts",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Cohorts and comparability",
+      "ok": true
+    },
+    {
+      "width": 768,
+      "name": "fit",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Model fit",
+      "ok": true
+    },
+    {
+      "width": 768,
+      "name": "research",
+      "overflow": 0,
+      "outside": [],
+      "heading": "External research directory",
+      "ok": true
+    },
+    {
+      "width": 768,
+      "name": "sponsors",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Sponsors and independence",
+      "ok": true
+    },
+    {
+      "width": 768,
+      "name": "leaderboard",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Leaderboard",
+      "ok": true
+    },
+    {
+      "width": 768,
+      "name": "models",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Model directory",
+      "ok": true
+    },
+    {
+      "width": 768,
+      "name": "method",
+      "overflow": 0,
+      "outside": [],
+      "heading": "How we evaluate runs",
+      "ok": true
+    },
+    {
+      "width": 768,
+      "name": "export",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Machine-readable export",
+      "ok": true
+    },
+    {
+      "width": 768,
+      "name": "run",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Gemini 4 Hydrogen Extra High",
+      "ok": true
+    },
+    {
+      "width": 768,
+      "name": "compare",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Compare runs",
+      "ok": true
+    },
+    {
+      "width": 768,
+      "name": "settings",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Workspace settings",
+      "ok": true
+    },
+    {
+      "width": 768,
+      "name": "prompts",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Prompt library",
+      "ok": true
+    },
+    {
+      "width": 768,
+      "name": "journal",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Journal",
+      "ok": true
+    },
+    {
+      "width": 900,
+      "name": "dashboard",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Coverage",
+      "ok": true
+    },
+    {
+      "width": 900,
+      "name": "gallery",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Website benchmarks",
+      "ok": true
+    },
+    {
+      "width": 900,
+      "name": "runs",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Runs and evidence",
+      "ok": true
+    },
+    {
+      "width": 900,
+      "name": "evaluation",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Evaluation and qualification",
+      "ok": true
+    },
+    {
+      "width": 900,
+      "name": "cohorts",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Cohorts and comparability",
+      "ok": true
+    },
+    {
+      "width": 900,
+      "name": "fit",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Model fit",
+      "ok": true
+    },
+    {
+      "width": 900,
+      "name": "research",
+      "overflow": 0,
+      "outside": [],
+      "heading": "External research directory",
+      "ok": true
+    },
+    {
+      "width": 900,
+      "name": "sponsors",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Sponsors and independence",
+      "ok": true
+    },
+    {
+      "width": 900,
+      "name": "leaderboard",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Leaderboard",
+      "ok": true
+    },
+    {
+      "width": 900,
+      "name": "models",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Model directory",
+      "ok": true
+    },
+    {
+      "width": 900,
+      "name": "method",
+      "overflow": 0,
+      "outside": [],
+      "heading": "How we evaluate runs",
+      "ok": true
+    },
+    {
+      "width": 900,
+      "name": "export",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Machine-readable export",
+      "ok": true
+    },
+    {
+      "width": 900,
+      "name": "run",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Gemini 4 Hydrogen Extra High",
+      "ok": true
+    },
+    {
+      "width": 900,
+      "name": "compare",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Compare runs",
+      "ok": true
+    },
+    {
+      "width": 900,
+      "name": "settings",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Workspace settings",
+      "ok": true
+    },
+    {
+      "width": 900,
+      "name": "prompts",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Prompt library",
+      "ok": true
+    },
+    {
+      "width": 900,
+      "name": "journal",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Journal",
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "name": "dashboard",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Coverage",
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "name": "gallery",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Website benchmarks",
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "name": "runs",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Runs and evidence",
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "name": "evaluation",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Evaluation and qualification",
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "name": "cohorts",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Cohorts and comparability",
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "name": "fit",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Model fit",
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "name": "research",
+      "overflow": 0,
+      "outside": [],
+      "heading": "External research directory",
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "name": "sponsors",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Sponsors and independence",
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "name": "leaderboard",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Leaderboard",
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "name": "models",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Model directory",
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "name": "method",
+      "overflow": 0,
+      "outside": [],
+      "heading": "How we evaluate runs",
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "name": "export",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Machine-readable export",
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "name": "run",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Gemini 4 Hydrogen Extra High",
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "name": "compare",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Compare runs",
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "name": "settings",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Workspace settings",
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "name": "prompts",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Prompt library",
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "name": "journal",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Journal",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "dashboard",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Coverage",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "gallery",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Website benchmarks",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "runs",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Runs and evidence",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "evaluation",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Evaluation and qualification",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "cohorts",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Cohorts and comparability",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "fit",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Model fit",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "research",
+      "overflow": 0,
+      "outside": [],
+      "heading": "External research directory",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "sponsors",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Sponsors and independence",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "leaderboard",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Leaderboard",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "models",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Model directory",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "method",
+      "overflow": 0,
+      "outside": [],
+      "heading": "How we evaluate runs",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "export",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Machine-readable export",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "run",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Gemini 4 Hydrogen Extra High",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "compare",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Compare runs",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "settings",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Workspace settings",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "prompts",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Prompt library",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "journal",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Journal",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "dashboard",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Coverage",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "gallery",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Website benchmarks",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "runs",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Runs and evidence",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "evaluation",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Evaluation and qualification",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "cohorts",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Cohorts and comparability",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "fit",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Model fit",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "research",
+      "overflow": 0,
+      "outside": [],
+      "heading": "External research directory",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "sponsors",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Sponsors and independence",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "leaderboard",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Leaderboard",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "models",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Model directory",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "method",
+      "overflow": 0,
+      "outside": [],
+      "heading": "How we evaluate runs",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "export",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Machine-readable export",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "run",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Gemini 4 Hydrogen Extra High",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "compare",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Compare runs",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "settings",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Workspace settings",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "prompts",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Prompt library",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "journal",
+      "overflow": 0,
+      "outside": [],
+      "heading": "Journal",
+      "ok": true
+    }
+  ]
+}

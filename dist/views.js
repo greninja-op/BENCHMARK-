@@ -5,18 +5,11 @@ import {
 } from './evidence-model.js';
 import { rubric, rubricVersions, benchmarkBriefs, browserProfiles, eligibility, reviewerChecklist, samplePolicy } from './rubric.js';
 import { evaluateFit, defaultWeights, parseWeights } from './fit.js';
-import { scatterChart, coverageBar } from './charts.js';
+import { scatterChart } from './charts.js';
 import { externalBenchmarks, sourceLabels, sponsorPolicy, sponsors, sponsorStatus, releases } from './program.js';
 
 const map = (items, fn) => items.map(fn).join('');
-const mapJoin = (items, fn, separator = ', ') => items.map(fn).join(separator);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-const pct = (value, total) => total ? Math.round(value / total * 100) + '%' : '0%';
-const dateLabel = value => {
-  if (!value) return 'Not recorded';
-  const date = new Date(value);
-  return Number.isFinite(+date) ? new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeStyle: 'short' }).format(date) : String(value);
-};
 const shortRevision = value => typeof value === 'string' && value.length > 12 ? value.slice(0, 12) : value || 'Not recorded';
 const external = (label, url, note = '') => url ? '<a class="text-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + '</a>' + (note ? ' <span class="muted">' + esc(note) + '</span>' : '') : '';
 
@@ -77,24 +70,36 @@ export function filterRuns(entries, filters = {}) {
 
 const countFor = (entries, key) => coverage(entries)[key] ?? 0;
 
-function syncPanel(ctx) {
+const compactDate = value => {
+  if (!value) return 'Not yet';
+  const date = new Date(value);
+  return Number.isFinite(+date)
+    ? new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(date)
+    : String(value);
+};
+
+function snapshotCard(ctx) {
   const { sync } = ctx;
   const state = sync?.state || 'snapshot';
-  const labels = { live: 'Live source checked', snapshot: 'Pinned snapshot', stale: 'Stale — last verified snapshot', loading: 'Checking source', custom: 'Custom repository', error: 'Source unavailable' };
+  const labels = { live: 'Live', snapshot: 'Snapshot', stale: 'Stale', loading: 'Checking', custom: 'Custom', error: 'Unavailable' };
   const kind = state === 'live' ? 'good' : state === 'stale' || state === 'error' ? 'bad' : '';
-  return '<section class="panel coverage-status"><div class="row spread"><h2>Snapshot status</h2><div class="row">' + ctx.pill(labels[state] || state, kind) + '<button class="btn" type="button" data-action="sync-now">Retry live check</button></div></div>' +
-    '<div class="tiles">' +
-    [['Source revision', shortRevision(ctx.catalog.revision)], ['Snapshot observed', dateLabel(ctx.catalog.snapshot?.observedAt || ctx.catalog.observedAt)],
-      ['Last successful sync', dateLabel(sync?.lastSuccess)], ['Hosted preview revision', shortRevision(ctx.catalog.snapshot?.previewRevision || ctx.previewRevision)]]
-      .map(([label, value]) => '<div class="tile"><span>' + esc(label) + '</span><strong>' + esc(value) + '</strong></div>').join('') +
-    '</div>' +
-    (state === 'stale' || state === 'error' ? '<div class="notice" role="status"><p>' + esc(sync?.message || 'The live source could not be checked. Counts come from the last verified snapshot and are marked stale.') + '</p></div>' : '') +
-    '<p class="muted">A pinned snapshot is a dated observation, not a live claim. Hosted preview and capture counts describe the same source revision only when the revisions match.</p></section>';
+  const stale = state === 'stale' || state === 'error';
+  const rows = [
+    ['Source', shortRevision(ctx.catalog.revision)],
+    ['Synced', compactDate(sync?.lastSuccess)],
+    ['Previews', shortRevision(ctx.catalog.snapshot?.previewRevision || ctx.previewRevision)]
+  ];
+  return '<aside class="panel snapshot-card">' +
+    '<div class="snapshot-head"><h2>Snapshot</h2>' + ctx.pill(labels[state] || state, kind) + '</div>' +
+    '<dl class="snapshot-list">' + rows.map(([label, value]) => '<div><dt>' + esc(label) + '</dt><dd>' + esc(value) + '</dd></div>').join('') + '</dl>' +
+    (stale ? '<p class="snapshot-alert">' + esc(sync.message || 'Live source unavailable. Showing the last verified snapshot.') + '</p>' : '') +
+    '<button class="btn ghost small" type="button" data-action="sync-now"' + (state === 'loading' ? ' disabled' : '') + '>' + (state === 'loading' ? 'Checking…' : 'Refresh') + '</button>' +
+    '</aside>';
 }
 
-function metricTile(ctx, label, value, coverageKey, note = '') {
-  return '<a class="tile metric" href="' + esc(ctx.href('runs', '', { coverage: coverageKey })) + '"><span>' + esc(label) + '</span><strong>' + esc(value) + '</strong>' + (note ? '<small>' + esc(note) + '</small>' : '') + '</a>';
-}
+const statTile = (ctx, label, value, note, coverageKey) =>
+  '<a class="stat" href="' + esc(ctx.href('runs', '', { coverage: coverageKey })) + '">' +
+  '<span>' + esc(label) + '</span><strong>' + esc(value) + '</strong>' + (note ? '<small>' + esc(note) + '</small>' : '') + '</a>';
 
 export function dashboardView(ctx) {
   const { entries } = ctx;
@@ -110,47 +115,31 @@ export function dashboardView(ctx) {
       taskCounts.runnable + ' / ' + taskCounts.total,
       taskCounts.capture + ' / ' + taskCounts.total,
       taskCounts.usage + ' / ' + taskCounts.total,
-      taskCounts.qualified + ' / ' + taskCounts.total,
-      taskCounts.scored + ' / ' + taskCounts.total
+      taskCounts.qualified + ' / ' + taskCounts.total
     ];
   });
-  const missingCaptures = entries.filter(entry => !hasCaptures(entry));
-  const usageEntries = entries.filter(hasUsage);
-  const reviewEntries = entries.filter(entry => previewState(entry) === 'review');
-  const qualified = entries.filter(entry => runEvidence(entry).status === 'qualified');
-  const scored = entries.filter(entry => publicScore(entry) != null);
-  const caveats = usageEntries.filter(entry => runEvidence(entry).usageSemantics !== 'verified');
-  return ctx.intro('Benchmark coverage', 'Evidence coverage for ' + ctx.brief(groups[0]).title + ' and ' + (groups.length - 1) + ' other tasks. Counts drill through to the exact matching runs.') +
-    '<div class="row">' + ctx.link('Browse showcase', ctx.href('gallery'), 'primary') + ctx.link('Evaluation status', ctx.href('evaluation')) + ctx.link('Model fit', ctx.href('fit')) + ctx.link('Export data', ctx.href('export', '', { mode: 'data' })) + '</div>' +
-    '<div class="tiles metric-grid">' +
-    metricTile(ctx, 'Discovered runs', counts.total, 'discovered', groups.length + ' tasks') +
-    metricTile(ctx, 'Previewable', counts.runnable + ' / ' + counts.total, 'runnable', pct(counts.runnable, counts.total) + ' of discovered') +
-    metricTile(ctx, 'Capture coverage', counts.capture + ' / ' + counts.total, 'capture', counts.captureGap + ' missing · ' + counts.studioCapture + ' studio backfills') +
-    metricTile(ctx, 'Published telemetry', counts.usage + ' / ' + counts.total, 'usage', counts.usageGap + ' without usage') +
-    metricTile(ctx, 'Evaluated', counts.reviewed + ' / ' + counts.total, 'reviewed', 'with a reviewer status') +
-    metricTile(ctx, 'Qualified', counts.qualified + ' / ' + counts.total, 'qualified', counts.scored + ' with a public score') +
-    metricTile(ctx, 'Unscored', counts.unscored + ' / ' + counts.total, 'unscored', 'still discoverable') +
-    metricTile(ctx, 'Distinct configurations', String(configurations), 'discovered', 'model, effort and harness') +
+  const caveats = entries.filter(entry => hasUsage(entry) && runEvidence(entry).usageSemantics !== 'verified').length;
+  const notes = [
+    counts.review ? counts.review + ' preview' + (counts.review === 1 ? '' : 's') + ' flagged for review.' : '',
+    caveats ? caveats + ' telemetry record' + (caveats === 1 ? '' : 's') + ' withhold totals because cache-read counts exceed stored input.' : '',
+    !counts.qualified ? 'No qualified or scored runs yet; reviewer evidence is not published.' : ''
+  ].filter(Boolean);
+  return '<div class="coverage-header"><div><h1>Coverage</h1><p class="coverage-meta">' + counts.total + ' runs · ' + groups.length + ' benchmarks · ' + configurations + ' configurations</p></div>' +
+    '<div class="coverage-actions">' + ctx.link('Showcase', ctx.href('gallery')) + ctx.link('Export', ctx.href('export', '', { mode: 'data' })) + '</div></div>' +
+    '<div class="coverage-stats">' +
+    statTile(ctx, 'Runs', counts.total, groups.length + ' benchmarks', 'discovered') +
+    statTile(ctx, 'Previewable', counts.runnable + ' / ' + counts.total, counts.review ? counts.review + ' in review' : 'ready', 'runnable') +
+    statTile(ctx, 'Captures', counts.capture + ' / ' + counts.total, counts.studioCapture ? counts.studioCapture + ' studio' : 'complete', 'capture') +
+    statTile(ctx, 'Telemetry', counts.usage + ' / ' + counts.total, counts.usageGap + ' missing', 'usage') +
+    statTile(ctx, 'Qualified', counts.qualified + ' / ' + counts.total, counts.qualified ? 'reviewed' : 'awaiting review', 'qualified') +
+    statTile(ctx, 'Scored', counts.scored + ' / ' + counts.total, counts.scored ? 'published' : 'no scores', 'scored') +
     '</div>' +
-    syncPanel(ctx) +
-    '<section class="panel"><h2>Per-task breakdown</h2><p>Run, preview, capture, telemetry, qualification and score counts use the same predicates as the drill-down pages.</p>' +
-    ctx.table(['Task', 'Runs', 'Previewable', 'Capture', 'Telemetry', 'Qualified', 'Scored'], taskRows, 'No benchmarks are loaded.') + '</section>' +
-    '<div class="grid two">' + ctx.group('Capture provenance', coverageBar('Hosted preview capture', counts.hostedCapture, counts.total) + coverageBar('Repository screenshot', counts.repositoryCapture, counts.total) + coverageBar('Studio backfill', counts.studioCapture, counts.total) + coverageBar('Archive fallback', counts.archiveCapture, counts.total) + '<p>Categories can overlap because a run may have a repository screenshot and a hosted capture. <strong>' + counts.capture + ' of ' + counts.total + '</strong> runs have at least one current-or-labelled capture; studio backfills are dated captures of the frozen hosted artifact.</p>') +
-    ctx.group('Preview states', coverageBar('Ready', counts.ready, counts.total) + coverageBar('Flagged for review', counts.review, counts.total) + coverageBar('Pending or failed', counts.pending + counts.failed, counts.total) + '<p>A ready preview is not a qualification. Browser verification is a separate reviewer state.</p>') + '</div>' +
-    '<div class="grid two">' +
-    ctx.group('Evidence gaps', '<ul>' +
-      (missingCaptures.length ? '<li>' + missingCaptures.length + ' runs have no resolved capture: ' + mapJoin(missingCaptures, entry => '<a href="' + esc(ctx.href('run', entry.id)) + '">' + esc(entry.model) + '</a>') + '.</li>' : '<li>Every discovered run has a capture candidate.</li>') +
-      (reviewEntries.length ? '<li>' + reviewEntries.length + ' hosted previews are flagged for review: ' + mapJoin(reviewEntries, entry => esc(entry.model)) + '.</li>' : '') +
-      (scored.length ? '' : '<li>No run has a published rubric score, so rankings and quality trade-off charts stay in an insufficient-evidence state.</li>') +
-      (qualified.length ? '' : '<li>No run is qualified. Qualification requires a verified brief revision, reviewer checklist and raw browser evidence.</li>') +
-      '<li>Rolex prompt revision is unconfirmed. The canonical brief must be verified before grading either category.</li>' +
-      '</ul>') +
-    ctx.group('Telemetry semantics', usageEntries.length
-      ? '<p>' + usageEntries.length + ' publisher records carry usage. Values are shown with per-field provenance; zero is preserved as a real observation.</p>' +
-        (caveats.length ? '<div class="notice"><p>' + caveats.length + ' records have ambiguous cache-read semantics (the cache-read counter exceeds the stored input count). Totals, cache shares and price estimates are withheld for those records; the raw counters remain visible.</p><ul>' + map(caveats, entry => '<li>' + esc(entry.model) + ' · ' + esc(entry.prompt) + '</li>') + '</ul></div>' : '') +
-        '<p>Workspace and browser-QA durations are labelled separately from generation elapsed time. They are not treated as model latency.</p>'
-      : '<p>No publisher telemetry reaches the catalog in this snapshot.</p>') +
-    '</div>';
+    '<div class="coverage-layout">' +
+    '<section class="panel coverage-table"><div class="panel-head"><h2>By benchmark</h2><a class="text-link" href="' + esc(ctx.href('runs')) + '">All runs</a></div>' +
+    ctx.table(['Task', 'Runs', 'Preview', 'Capture', 'Usage', 'Qualified'], taskRows, 'No benchmarks are loaded.', false) + '</section>' +
+    snapshotCard(ctx) +
+    '</div>' +
+    (notes.length ? '<details class="coverage-notes"><summary>Data notes</summary><ul>' + notes.map(note => '<li>' + esc(note) + '</li>').join('') + '</ul></details>' : '');
 }
 
 function coverageOptions(active) {
@@ -161,7 +150,7 @@ export function runsView(ctx, q) {
   const filters = { coverage: q.get('coverage') || 'discovered', task: q.get('task') || '', provider: q.get('provider') || '', search: q.get('q') || '' };
   const rows = filterRuns(ctx.entries, filters);
   const options = [
-    ['discovered', 'All discovered runs'], ['runnable', 'Previewable'], ['capture', 'Has a capture'], ['usage', 'Has telemetry'],
+    ['discovered', 'All runs'], ['runnable', 'Previewable'], ['capture', 'Has a capture'], ['usage', 'Has telemetry'],
     ['qualified', 'Qualified'], ['scored', 'Scored'], ['ungraded', 'Ungraded'], ['missing-capture', 'Missing capture']
   ].map(([value, label]) => ctx.opt(value, label, filters.coverage)).join('');
   const providers = [...new Map(ctx.entries.map(entry => [entry.provider, ctx.provider(entry)])).values()].sort();
@@ -171,8 +160,8 @@ export function runsView(ctx, q) {
     '<label>Task <select name="task" id="run-task"><option value="">All tasks</option>' + map([...new Set(ctx.entries.map(entry => entry.prompt))].sort(), task => ctx.opt(task, ctx.brief(task).title, filters.task)) + '</select></label>' +
     '<label>Provider <select name="provider" id="run-provider"><option value="">All providers</option>' + map([...new Map(ctx.entries.map(entry => [entry.provider, ctx.provider(entry)]))].sort((a, b) => a[1].localeCompare(b[1])), ([id, label]) => ctx.opt(id, label, filters.provider)) + '</select></label>' +
     '<label>Search <input name="q" id="run-search" type="search" value="' + esc(filters.search) + '" placeholder="Model or run path"></label>' +
-    '<button class="btn primary" type="submit">Apply</button><a class="btn" href="' + esc(ctx.href('runs')) + '">Reset</a></form>' +
-    '<div class="section-heading"><div><h2>' + esc(runFilterList.find(([key]) => key === filters.coverage)?.[1] || 'Runs') + '</h2><p>' + rows.length + ' of ' + ctx.entries.length + ' discovered runs match. Counts include runs without a score.</p></div>' +
+    '<div class="filter-actions"><button class="btn primary" type="submit">Apply</button><a class="btn" href="' + esc(ctx.href('runs')) + '">Reset</a></div></form>' +
+    '<div class="section-heading runs-heading"><div><h2>' + esc(runFilterList.find(([key]) => key === filters.coverage)?.[1] || 'Runs') + '</h2><p>' + rows.length + ' of ' + ctx.entries.length + ' discovered runs match. Counts include runs without a score.</p></div>' +
     '<div class="row">' + ctx.link('CSV', ctx.href('export', '', { mode: 'data', format: 'csv', ...filters })) + ctx.link('JSON', ctx.href('export', '', { mode: 'data', format: 'json', ...filters })) + '</div></div>' +
     ctx.table(['Run', 'Task', 'Provider', 'Preview', 'Capture', 'Telemetry', 'Review', 'Score'], rows.map(entry => {
       const evidence = runEvidence(entry);
