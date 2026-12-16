@@ -2,7 +2,7 @@ import { axes, cred, allowedStatus, labelStatus, normalizeUsage, runEvidence, pu
 export { axes, cred, allowedStatus, labelStatus, normalizeUsage, runEvidence, publicScore };
 
 const finite = n => typeof n === 'number' && Number.isFinite(n) && n >= 0;
-export const money = (amount, currency='USD') => finite(amount) && /^[A-Z]{3}$/.test(currency) ? new Intl.NumberFormat('en',{style:'currency',currency,maximumFractionDigits:Math.max(2,amount>0&&amount<0.01 ? 6 : 4)}).format(amount) : 'Not recorded';
+export const money = (amount, currency='USD', options={}) => finite(amount) && /^[A-Z]{3}$/.test(currency) ? new Intl.NumberFormat('en',{style:'currency',currency,maximumFractionDigits:Math.max(2,amount>0&&amount<0.01 ? 6 : 4),...options}).format(amount) : 'Not recorded';
 export const numerical = n => finite(n) ? new Intl.NumberFormat('en',{maximumFractionDigits:3}).format(n) : 'Not recorded';
 export const numberOrNull = n => n === '' || n == null ? null : finite(Number(n)) ? Number(n) : null;
 export function duration(ms) {

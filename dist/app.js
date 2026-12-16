@@ -272,9 +272,10 @@ function visibleRows(id){
   const entries=filterEntries(findEntries(id));
   const count=$('#result-count');
   if(count)count.textContent=entries.length+' of '+findEntries(id).length+' submissions';
-  if(route().q.get('tab')==='results') return table(['Model','Preview','Capture','Qualification','Published score','Telemetry','Elapsed','Recorded cost','Personal'],entries.map(entry=>{
+  if(route().q.get('tab')==='results') return table(['Model','Preview','Capture','Qualification','Published score','Tokens','Elapsed','Actual cost','Estimated API price','Personal'],entries.map(entry=>{
     const e=runEvidence(entry), capture=captureState(entry);
-    return [renderRunLink(entry),previewPill(entry),esc(capture),statePill(e),esc(numerical(publicScore(entry))),esc(usageSummary(e)),esc(duration(e.elapsedMs)),esc(evidenceCost(e)),esc(score(entry)??'Unrated')];
+    const metrics=runMetrics(entry,e), summary=runMetricSummary(e,metrics);
+    return [renderRunLink(entry),previewPill(entry),esc(capture),statePill(e),esc(numerical(publicScore(entry))),esc(summary.usage),esc(summary.elapsed),esc(evidenceCost(e)),esc(summary.price),esc(score(entry)??'Unrated')];
   }));
   return entries.length?'<div class="gallery '+(filter.layout==='list'?'list':'')+'">'+map(entries,runCard)+'</div>':notice('No matching runs.');
 }
@@ -313,40 +314,68 @@ function preview(entry,id,small=false){
   const inline=safe(entry.inline), direct=safe(entry.live||entry.full);
   return '<div class="preview-shell"><iframe class="frame '+(phone?'phone':'')+'" title="'+esc(entry.model+' website preview')+'" sandbox="allow-scripts" referrerpolicy="no-referrer" '+(entry.live||!inline?'src="'+esc(direct)+'"':'data-inline="'+esc(inline)+'" data-poster="'+esc(asset(entry))+'"')+'></iframe></div><div class="row">'+btn('Stop preview','stop-preview','',id)+(!small?btn('Reload preview','reload','',id):'')+external('Open fullscreen',safe(entry.full||entry.live))+'</div>';
 }
-function estimatedRunDetails(estimates) {
-  if (!estimates) return '';
+const recordedCount = value => Number.isSafeInteger(value) && value >= 0;
+const validRange = range => recordedCount(range?.min) && recordedCount(range?.max) && range.min <= range.max;
+const formatRange = (range, format) => range.min === range.max ? format(range.min) : format(range.min)+'–'+format(range.max);
 
-  const rows = [];
-  for (const [label, range] of [
-    ['Archived prompt tokens', estimates.tokens?.prompt],
-    ['Final authored file tokens', estimates.tokens?.finalAuthoredFiles]
-  ]) {
-    if (Number.isSafeInteger(range?.min) && Number.isSafeInteger(range?.max) &&
-        range.min >= 0 && range.min <= range.max) {
-      rows.push([label, range.min === range.max ? numerical(range.min) : numerical(range.min)+'–'+numerical(range.max)]);
+function runMetrics(entry, evidence) {
+  const estimates = entry.publisher?.rawEvidence?.estimates ?? evidence.estimates;
+  const tokens = estimates?.tokens;
+  const timeline = estimates?.timeline;
+  const tokenRows = [
+    ['Archived prompt tokens', tokens?.prompt],
+    ['Final authored file tokens', tokens?.finalAuthoredFiles]
+  ].filter(([,range])=>validRange(range));
+  const timeRows = [
+    ['Reference extraction to first desktop capture', timeline?.observedToInitialCaptureMs],
+    ['Reference extraction to production browser check', timeline?.observedToProductionCheckMs]
+  ].filter(([,ms])=>recordedCount(ms));
+  const spec = content.models?.[modelKey(entry)];
+  const model = evidence.resolvedModel || entry.resolvedModel || evidence.apiId;
+  const rateSource = spec?.sources?.find(([label])=>label==='API pricing')?.[1];
+  const rates = rateSource && model && model === spec.apiId ? spec.rates : null;
+  const usage = evidence.usage;
+  let price = 'Unavailable';
+  let artifactPrice = false;
+  let priceDetail = 'Requires matching published API rates and usable token counts.';
+
+  if (rates && usage) {
+    const quote = evidence.usageSemantics === 'verified' && recordedCount(usage.cached) &&
+      (usage.cacheWrite == null || usage.cacheWrite === 0) ? quoteCost(usage,rates) : null;
+    if (quote != null) {
+      price = money(quote);
+      priceDetail = 'Standard API text rates applied to recorded input, cache-read, and output tokens. Cache-write fees and other charges are excluded.';
+    } else {
+      priceDetail = 'Recorded counters or cache charges could not be priced reliably at the available rates.';
+    }
+  } else if (rates && validRange(tokens?.prompt) && validRange(tokens?.finalAuthoredFiles)) {
+    const range = {
+      min: quoteCost({input:tokens.prompt.min,output:tokens.finalAuthoredFiles.min,cached:0},rates),
+      max: quoteCost({input:tokens.prompt.max,output:tokens.finalAuthoredFiles.max,cached:0},rates)
+    };
+    if (range.min != null && range.max != null) {
+      price = formatRange(range,value=>money(value,'USD',{maximumFractionDigits:2}));
+      artifactPrice = true;
+      priceDetail = 'Artifact-only API estimate. Uses Standard short-context rates with the archived prompt as uncached input and the final files as output. Excludes other requests, hidden reasoning, tool traffic, and fees.';
     }
   }
-  const tokenRowCount = rows.length;
-  for (const [label, ms] of [
-    ['Reference extraction to first desktop capture', estimates.timeline?.observedToInitialCaptureMs],
-    ['Reference extraction to production browser check', estimates.timeline?.observedToProductionCheckMs]
-  ]) {
-    if (Number.isSafeInteger(ms) && ms >= 0) rows.push([label, duration(ms)]);
-  }
-  const hasObservedTiming = rows.length > tokenRowCount;
-  if (!rows.length) return '';
+  return {tokens,timeline,tokenRows,timeRows,price,priceDetail,artifactPrice,rateSource:rates ? rateSource : ''};
+}
 
-  const tokenNote = tokenRowCount > 0 && typeof estimates.tokens?.method === 'string'
-    ? '<p>'+esc(estimates.tokens.method)+'</p>' : '';
-  const timingNote = hasObservedTiming && typeof estimates.timeline?.method === 'string'
-    ? '<p>'+esc(estimates.timeline.method)+'</p>' : '';
-  return group('Estimated run details', tiles(rows)+tokenNote+timingNote);
+function runMetricSummary(evidence, metrics) {
+  const usage = evidence.usage ? usageSummary(evidence) : metrics.tokenRows.map(([label,range])=>
+    formatRange(range,numerical)+' '+(label.startsWith('Archived')?'prompt':'authored')+' (estimate)').join(' / ') || 'Not recorded';
+  const elapsed = evidence.elapsedMs == null
+    ? (metrics.timeRows.length ? duration(metrics.timeRows.at(-1)[1])+' observed (last checkpoint)' : runtimeSummary(evidence))
+    : duration(evidence.elapsedMs);
+  return {usage,elapsed,price:metrics.price+(metrics.artifactPrice?' (artifacts)':'')};
 }
 
 function run(routeId){
   const entry=entryBy(routeId);if(!entry)return missing('Run');
   const id=runKey(entry);
   const e=runEvidence(entry), info=brief(entry.prompt), related=findEntries(entry.prompt), i=related.indexOf(entry), cost=evidenceCost(e);
+  const metrics=runMetrics(entry,e);
   const previous=related[i-1],next=related[i+1]; const technical = entry.technical;
   const effort=e.effort||entry.model.match(/\((XHigh|Max|High|Medium|Low)\)/i)?.[1]||'Not recorded';
   const harness=e.harness||entry.model.match(/\b(AI Studio|AGY|Kiro|Qoder Stealth)$/i)?.[1]||'Not recorded';
@@ -357,13 +386,15 @@ function run(routeId){
     const provenance=key==='total' ? (e.totalSource ? sourceLabel[e.totalSource]||e.totalSource : (e.usage ? 'Withheld until cache semantics are verified' : 'Not published')) : (e.provenance?.[key] ? sourceLabel[e.provenance[key]]||e.provenance[key] : 'Not published');
     return ['<strong>'+esc(label)+'</strong>',key==='total'&&value==null&&e.usage?'Withheld':esc(numerical(value)),esc(provenance)];
   });
+  tokenRows.push(...metrics.tokenRows.map(([label,range])=>['<strong>'+esc(label)+'</strong>',esc(formatRange(range,numerical)),'Artifact estimate']));
   const checkRows=Array.isArray(e.checks)&&e.checks.length?table(['Check','Result','Evidence','Notes'],e.checks.map(check=>[esc(check.label||check.id||'Check'),esc(check.result||check.status||'Recorded'),esc(check.evidence||check.artifact||'—'),esc(check.notes||'')])):'';
   return intro(entry.model,info.title+' · '+provider(entry),'Run evidence')+'<div class="row run-actions">'+statePill(e)+previewPill(entry)+link('Back to benchmark',href('gallery',entry.prompt))+link('Model profile',href('models',modelKey(entry)))+external('Source at revision',safe(entry.source))+btn('Copy run link','copy-url')+btn('Download evidence JSON','run-json','',id)+btn(selected.includes(id)?'Remove from comparison':'Compare','select','',id)+'</div>'+
     head('Submitted website')+'<div class="panel" id="active-preview">'+preview(entry,id)+'</div>'+
-    estimatedRunDetails(entry.publisher?.rawEvidence?.estimates ?? e.estimates)+
-    head('Generation metrics')+tiles([['Elapsed',duration(e.elapsedMs)],['Elapsed source',e.elapsedSource?sourceLabel[e.elapsedSource]||e.elapsedSource:'Not recorded'],['Time to first token',duration(e.ttftMs)],['Attempts',numerical(e.attempts)],['Tool calls',numerical(e.toolCalls)],['Actual run cost',cost],['Public score',numerical(publicScore(entry))]])+
+    head('Run metrics')+tiles([['Generation elapsed',duration(e.elapsedMs)],['Elapsed source',e.elapsedSource?sourceLabel[e.elapsedSource]||e.elapsedSource:'Not recorded'],['Time to first token',duration(e.ttftMs)],['Attempts',numerical(e.attempts)],['Tool calls',numerical(e.toolCalls)],['Actual run cost',cost],['Estimated API price',metrics.price],['Public score',numerical(publicScore(entry))],...metrics.timeRows.map(([label,ms])=>[label,duration(ms)])])+
+    '<p>'+esc(metrics.priceDetail)+'</p>'+external('API pricing',safe(metrics.rateSource))+
+    (metrics.timeRows.length&&metrics.timeline?.method?'<p>'+esc(metrics.timeline.method)+'</p>':'')+
     '<div class="grid two">'+
-    group('Token consumption',(e.usage?table(['Counter','Value','Source'],tokenRows):notice('No token counters are published for this run.'))+(e.usageCaveat?'<div class="notice"><p>'+esc(e.usageCaveat)+'</p></div>':'')+'<p>Only published provider or harness measurements are shown. Counter categories can overlap; a withheld total is not an estimate.</p>'+external('Usage evidence',safe(e.source||entry.report)))+
+    group('Token consumption',table(['Counter','Value','Source'],tokenRows)+(metrics.tokenRows.length&&metrics.tokens?.method?'<p>'+esc(metrics.tokens.method)+'</p>':'')+(e.usageCaveat?'<div class="notice"><p>'+esc(e.usageCaveat)+'</p></div>':'')+'<p>Recorded counter categories can overlap. Artifact estimates count the files named above.</p>'+external('Usage evidence',safe(e.source||entry.report)))+
     group('Run configuration',tiles([['Provider',provider(entry)+(entry.publisher?.providerRaw&&entry.publisher.providerRaw!==entry.provider?' ('+entry.publisher.providerRaw+')':'')],['Configured model',e.configuredModel||entry.configuredModel||'Not recorded'],['Resolved / exact model',e.resolvedModel||entry.resolvedModel||e.apiId||'Not recorded'],['Publisher run ID',entry.runId||'Not recorded'],['Effort',effort],['Harness',harness],['Run date',isoDate(e.date)],['Prompt revision',e.promptRevision||'Not confirmed'],['Rubric revision',e.rubricRevision||'Not recorded'],['Source revision',entry.source?.match(/\/tree\/([a-f0-9]{40})\//)?.[1]?.slice(0,12)||catalog.revision?.slice(0,12)||'Not recorded'],['Artifact revision',entry.sourceRevision?entry.sourceRevision.slice(0,12):'Not recorded'],['Capture state',capture],['Capture provenance',entry.capture?.source==='studio'?'Studio capture · '+entry.capture.viewport+' · '+isoDate(entry.capture.capturedAt):entry.hosted?.screenshotStatus==='available'?'Hosted capture · '+entry.hosted.treeSha.slice(0,12):'Repository or archive capture'],['Browser verified',e.browserVerified?'Yes':'No']])+(e.notes?'<p>'+esc(e.notes)+'</p>':'')+(e.artifactHash?'<p>Artifact checksum '+esc(e.artifactHash)+'</p>':'')+(entry.report?external('Reviewer report',safe(entry.report)):''))+'</div>'+
     head('Runtime and evidence coverage')+'<div class="grid two">'+group('Activity durations',tiles([['Submission workspace time',duration(e.runtime?.workspaceElapsedMs)],['Browser QA time',duration(e.runtime?.browserQaElapsedMs)],['Runtime note',e.runtime?.usageSource||'Not recorded']])+'<p>Workspace and browser-QA durations are evidence of those activities. They are not model generation latency and are never added to elapsed time.</p>')+
     group('Qualification state',tiles([['Qualification',labelStatus(e.status)],['Public score',numerical(publicScore(entry))],['Publishable evidence',eligibilityInfo.publishable?'Yes':'No'],['Reviewer checks',String(Array.isArray(e.checks)?e.checks.length:0)]])+(eligibilityInfo.blockers.length?'<ul>'+map(eligibilityInfo.blockers,item=>'<li>'+esc(item)+'</li>')+'</ul><p>These are reasons the current record cannot be published as a qualified result. They are not negative scores.</p>':'<p>All recorded publication blockers are cleared.</p>'))+'</div>'+
@@ -389,7 +420,8 @@ function compare(q){
     (sameCohort?'<div class="notice"><p><strong>Comparable cohort.</strong> '+esc(cohortSummary(groups[0]))+'. Scores are not merged across cohorts.</p></div>':'<div class="notice"><p><strong>Not a single cohort.</strong> These runs differ in prompt revision, rubric, attempt protocol, effort or harness. They are shown together for inspection, but no combined ranking or trade-off chart is produced.</p></div>')+
     '<div class="compare" style="--cols:'+entries.length+'">'+map(entries,entry=>{
     const id=runKey(entry),e=runEvidence(entry);
-    return '<article class="panel"><div class="row spread"><h2>'+renderRunLink(entry)+'</h2>'+btn('Remove','remove-compare','',id)+'</div><p>'+esc(brief(entry.prompt).title)+' · '+esc(provider(entry))+'</p>'+preview(entry,id,true)+'<div class="row">'+statePill(e)+previewPill(entry)+'</div>'+tiles([['Public score',numerical(publicScore(entry))],['Personal',score(entry)??'Unrated'],['Telemetry',usageSummary(e)],['Elapsed',duration(e.elapsedMs)],['Cost',evidenceCost(e)],['Capture',captureState(entry)],['Attempts',numerical(e.attempts)],['Cohort',cohortSummary(cohortKey(entry))]])+'</article>';
+    const metrics=runMetrics(entry,e), summary=runMetricSummary(e,metrics);
+    return '<article class="panel"><div class="row spread"><h2>'+renderRunLink(entry)+'</h2>'+btn('Remove','remove-compare','',id)+'</div><p>'+esc(brief(entry.prompt).title)+' · '+esc(provider(entry))+'</p>'+preview(entry,id,true)+'<div class="row">'+statePill(e)+previewPill(entry)+'</div>'+tiles([['Public score',numerical(publicScore(entry))],['Personal',score(entry)??'Unrated'],['Tokens',summary.usage],['Elapsed',summary.elapsed],['Actual cost',evidenceCost(e)],['Estimated API price',summary.price],['Capture',captureState(entry)],['Attempts',numerical(e.attempts)],['Cohort',cohortSummary(cohortKey(entry))]])+'</article>';
   })+'</div>'+chart;
 }
 function leaderboardRows(pool,tab,providerFilter,cohortFilter=''){
@@ -433,7 +465,7 @@ function modelDirectory(id){
     head('Model specifications')+'<div class="grid two">'+group('Identity and limits',tiles([['API model ID',spec.apiId||first.resolvedModel||e.apiId||'Not verified'],['Configured label',first.configuredModel||model.model],['Context window',spec.contextWindow?numerical(spec.contextWindow)+' tokens':'Not verified'],['Max output',spec.maxOutput?numerical(spec.maxOutput)+' tokens':'Not verified'],['Modalities',spec.modalities?.join(', ')||'Not verified'],['Release date',isoDate(spec.releaseDate)],['Knowledge cutoff',spec.knowledgeCutoff||'Not verified'],['Weights',spec.weights||'Not verified'],['Tool support',spec.tools?.join(', ')||'Not verified']])+'<p>'+(spec.notes?esc(spec.notes):'The submitted name is shown as recorded. Version-specific specifications require an exact provider model ID.')+'</p><div class="row">'+map(docs,source)+'</div>')+
     group('API rates and estimator',tiles([['Input / 1M',money(spec.rates?.input)],['Cache read / 1M',money(spec.rates?.cached)],['Output / 1M',money(spec.rates?.output)],['Rates checked',isoDate(spec.rates?.date)]])+(Array.isArray(spec.rates?.tiers)?table(['Tier','Input / 1M','Cache read / 1M','Output / 1M'],spec.rates.tiers.map(t=>[esc(t.name),esc(money(t.input)),esc(money(t.cached)),esc(money(t.output))])):'')+
     '<form class="stack" id="estimate" data-id="'+esc(id)+'"><div class="fields">'+field('Input tokens','input','number','100000','min="0" step="1" required')+field('Output tokens','output','number','20000','min="0" step="1" required')+field('Cached input tokens','cached','number','0','min="0" step="1" required')+'</div><div><button class="btn" type="submit">Estimate API cost</button></div><p id="estimate-result" role="status">Uses the published rate card when available. An API estimate is not a recorded charge.</p></form>')+'</div>'+
-    head('Benchmark runs')+table(['Benchmark','Result','Preview','Qualification','Telemetry','Elapsed','Cost'],model.entries.map(entry=>{const evidence=runEvidence(entry);return ['<a class="text-link" href="'+href('gallery',entry.prompt)+'">'+esc(brief(entry.prompt).title)+'</a>',renderRunLink(entry),previewPill(entry),statePill(evidence),esc(usageSummary(evidence)),esc(duration(evidence.elapsedMs)),esc(evidenceCost(evidence))];}));
+    head('Benchmark runs')+table(['Benchmark','Result','Preview','Qualification','Tokens','Elapsed','Actual cost','Estimated API price'],model.entries.map(entry=>{const evidence=runEvidence(entry);const summary=runMetricSummary(evidence,runMetrics(entry,evidence));return ['<a class="text-link" href="'+href('gallery',entry.prompt)+'">'+esc(brief(entry.prompt).title)+'</a>',renderRunLink(entry),previewPill(entry),statePill(evidence),esc(summary.usage),esc(summary.elapsed),esc(evidenceCost(evidence)),esc(summary.price)];}));
 }
 function modelRows(models){
   return table(['Model','Provider','Runs','Telemetry','Qualification'],models.map(m=>{

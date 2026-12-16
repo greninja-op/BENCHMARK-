@@ -33,6 +33,30 @@
     }
   },
   "models": {
+    "astra-6-3": {
+      "apiId": "gpt-6.3-astra",
+      "contextWindow": 1050000,
+      "maxOutput": 128000,
+      "knowledgeCutoff": "May 18, 2026",
+      "rates": {
+        "input": 8,
+        "cached": 0.4,
+        "output": 40,
+        "date": "2026-12-16",
+        "limit": 272000
+      },
+      "notes": "Standard short-context text rates in USD. OpenAI publishes separate rates for long-context requests, cache writes and other processing modes.",
+      "sources": [
+        [
+          "Model documentation",
+          "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+        ],
+        [
+          "API pricing",
+          "https://developers.openai.com/api/docs/pricing"
+        ]
+      ]
+    },
     "chatgpt-6-luna": {
       "apiId": "gpt-6-luna",
       "contextWindow": 1050000,

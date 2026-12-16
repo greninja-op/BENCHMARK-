@@ -117,7 +117,8 @@ export function publisherEvidence(option = {}, hint = {}) {
   const raw = obj(option);
   const legacy = isLegacyEvidence(raw.evidence) ? obj(raw.evidence) : {};
   const nested = obj(raw.evidence);
-  const usage = publisherUsage(raw.usage ?? raw.telemetry ?? raw);
+  const rawUsage = raw.usage ?? raw.telemetry ?? raw;
+  const usage = publisherUsage(rawUsage);
   const legacyUsage = legacy.usage && typeof legacy.usage === 'object'
     ? normalizeUsage(legacy.usage, legacy.usageFormat || 'normalized') : null;
   const observed = ['input','output','cached','cacheWrite','reasoning','tool','total'].some(key => usage[key] !== null);
@@ -161,8 +162,8 @@ export function publisherEvidence(option = {}, hint = {}) {
     elapsedSource: elapsedMs == null ? null : usage.elapsedMs != null ? 'publisher-manifest' : 'legacy-evidence',
     attempts,
     toolCalls,
-    ttftMs: finite(legacy.ttftMs) ? legacy.ttftMs : null,
-    cost: costOf(legacy.cost),
+    ttftMs: usage.ttftMs ?? (finite(legacy.ttftMs) ? legacy.ttftMs : null),
+    cost: costOf(rawUsage.cost) ?? costOf(raw.cost) ?? costOf(legacy.cost),
     apiId: typeof legacy.apiId === 'string' ? legacy.apiId : '',
     harness: typeof legacy.harness === 'string' ? legacy.harness : '',
     effort: typeof legacy.effort === 'string' ? legacy.effort : (typeof raw.effort === 'string' ? raw.effort : ''),
@@ -197,7 +198,7 @@ export function publisherEvidence(option = {}, hint = {}) {
       resolvedModel: typeof raw.resolvedModel === 'string' ? raw.resolvedModel : '',
       effort: typeof raw.effort === 'string' ? raw.effort : '',
       sourceRevision: typeof raw.sourceRevision === 'string' ? raw.sourceRevision : '',
-      rawUsage: raw.usage ?? raw.telemetry ?? null,
+      rawUsage: raw.usage ?? raw.telemetry ?? (raw.cost ? { cost: raw.cost } : null),
       rawEvidence: raw.evidence ?? null
     }
   };
@@ -206,7 +207,11 @@ export function publisherEvidence(option = {}, hint = {}) {
 // Compatibility path for catalogs saved before publisher normalization.
 export function runEvidence(entry) {
   const stored = obj(entry?.evidence);
-  if (stored.__normalized) return stored;
+  if (stored.__normalized) {
+    const rawUsage = obj(entry.publisher?.rawUsage);
+    return { ...stored, cost: costOf(rawUsage.cost) ?? stored.cost,
+      ttftMs: publisherUsage(rawUsage).ttftMs ?? stored.ttftMs };
+  }
   const e = stored;
   const usage = e.usage && normalizeUsage(e.usage, e.usageFormat || 'normalized');
   return { ...e, usage, checks: Array.isArray(e.checks) ? e.checks : [], status: allowedStatus.includes(e.status) ? e.status : 'ungraded' };
