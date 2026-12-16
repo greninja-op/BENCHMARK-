@@ -209,7 +209,7 @@ export function runEvidence(entry) {
   if (stored.__normalized) return stored;
   const e = stored;
   const usage = e.usage && normalizeUsage(e.usage, e.usageFormat || 'normalized');
-  return { ...e, usage, status: allowedStatus.includes(e.status) ? e.status : 'ungraded' };
+  return { ...e, usage, checks: Array.isArray(e.checks) ? e.checks : [], status: allowedStatus.includes(e.status) ? e.status : 'ungraded' };
 }
 
 const validScore = n => finite(n) && n <= 100;
