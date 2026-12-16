@@ -209,7 +209,7 @@ export async function refreshPublishedCatalog(current) {
   const ref = await request('https://api.github.com/repos/' + repo + '/git/ref/heads/' + pathEncode(branch), '', 'no-cache');
   const head = ref.object?.sha;
   if (!/^[a-f0-9]{40}$/.test(head || '')) throw Error('GitHub did not return a branch revision.');
-  if (head === revision) return current;
+  if (head === revision && current.entries.every(entry => entry.evidence?.__normalized)) return current;
   const [owner, name] = segments(repo);
   return readCatalog({full_name:repo, owner:{login:owner}, name, private:false}, branch, head);
 }
