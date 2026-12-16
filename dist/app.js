@@ -313,6 +313,36 @@ function preview(entry,id,small=false){
   const inline=safe(entry.inline), direct=safe(entry.live||entry.full);
   return '<div class="preview-shell"><iframe class="frame '+(phone?'phone':'')+'" title="'+esc(entry.model+' website preview')+'" sandbox="allow-scripts" referrerpolicy="no-referrer" '+(entry.live||!inline?'src="'+esc(direct)+'"':'data-inline="'+esc(inline)+'" data-poster="'+esc(asset(entry))+'"')+'></iframe></div><div class="row">'+btn('Stop preview','stop-preview','',id)+(!small?btn('Reload preview','reload','',id):'')+external('Open fullscreen',safe(entry.full||entry.live))+'</div>';
 }
+function estimatedRunDetails(estimates) {
+  if (!estimates) return '';
+
+  const rows = [];
+  for (const [label, range] of [
+    ['Archived prompt tokens', estimates.tokens?.prompt],
+    ['Final authored file tokens', estimates.tokens?.finalAuthoredFiles]
+  ]) {
+    if (Number.isSafeInteger(range?.min) && Number.isSafeInteger(range?.max) &&
+        range.min >= 0 && range.min <= range.max) {
+      rows.push([label, range.min === range.max ? numerical(range.min) : numerical(range.min)+'–'+numerical(range.max)]);
+    }
+  }
+  const tokenRowCount = rows.length;
+  for (const [label, ms] of [
+    ['Reference extraction to first desktop capture', estimates.timeline?.observedToInitialCaptureMs],
+    ['Reference extraction to production browser check', estimates.timeline?.observedToProductionCheckMs]
+  ]) {
+    if (Number.isSafeInteger(ms) && ms >= 0) rows.push([label, duration(ms)]);
+  }
+  const hasObservedTiming = rows.length > tokenRowCount;
+  if (!rows.length) return '';
+
+  const tokenNote = tokenRowCount > 0 && typeof estimates.tokens?.method === 'string'
+    ? '<p>'+esc(estimates.tokens.method)+'</p>' : '';
+  const timingNote = hasObservedTiming && typeof estimates.timeline?.method === 'string'
+    ? '<p>'+esc(estimates.timeline.method)+'</p>' : '';
+  return group('Estimated run details', tiles(rows)+tokenNote+timingNote);
+}
+
 function run(routeId){
   const entry=entryBy(routeId);if(!entry)return missing('Run');
   const id=runKey(entry);
@@ -330,6 +360,7 @@ function run(routeId){
   const checkRows=Array.isArray(e.checks)&&e.checks.length?table(['Check','Result','Evidence','Notes'],e.checks.map(check=>[esc(check.label||check.id||'Check'),esc(check.result||check.status||'Recorded'),esc(check.evidence||check.artifact||'—'),esc(check.notes||'')])):'';
   return intro(entry.model,info.title+' · '+provider(entry),'Run evidence')+'<div class="row run-actions">'+statePill(e)+previewPill(entry)+link('Back to benchmark',href('gallery',entry.prompt))+link('Model profile',href('models',modelKey(entry)))+external('Source at revision',safe(entry.source))+btn('Copy run link','copy-url')+btn('Download evidence JSON','run-json','',id)+btn(selected.includes(id)?'Remove from comparison':'Compare','select','',id)+'</div>'+
     head('Submitted website')+'<div class="panel" id="active-preview">'+preview(entry,id)+'</div>'+
+    estimatedRunDetails(entry.publisher?.rawEvidence?.estimates ?? e.estimates)+
     head('Generation metrics')+tiles([['Elapsed',duration(e.elapsedMs)],['Elapsed source',e.elapsedSource?sourceLabel[e.elapsedSource]||e.elapsedSource:'Not recorded'],['Time to first token',duration(e.ttftMs)],['Attempts',numerical(e.attempts)],['Tool calls',numerical(e.toolCalls)],['Actual run cost',cost],['Public score',numerical(publicScore(entry))]])+
     '<div class="grid two">'+
     group('Token consumption',(e.usage?table(['Counter','Value','Source'],tokenRows):notice('No token counters are published for this run.'))+(e.usageCaveat?'<div class="notice"><p>'+esc(e.usageCaveat)+'</p></div>':'')+'<p>Only published provider or harness measurements are shown. Counter categories can overlap; a withheld total is not an estimate.</p>'+external('Usage evidence',safe(e.source||entry.report)))+
