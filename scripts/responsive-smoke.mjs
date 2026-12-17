@@ -18,12 +18,12 @@ const chrome = candidates.find(path => existsSync(path));
 if (!chrome) throw Error('No Chromium browser found. Set CHROME_PATH.');
 const routes = [
   ['dashboard', '#/dashboard'], ['gallery', '#/gallery'], ['runs', '#/runs?coverage=usage'],
-  ['evaluation', '#/evaluation'], ['cohorts', '#/cohorts'], ['fit', '#/fit?task=rolex%20submariner'],
-  ['research', '#/research'], ['sponsors', '#/sponsors'], ['leaderboard', '#/leaderboard'],
-  ['models', '#/models'], ['method', '#/method'], ['export', '#/export?mode=data'],
+  ['evaluation', '#/evaluation'], ['cohorts', '#/cohorts'],
+  ['leaderboard', '#/leaderboard'],
+  ['models', '#/models'], ['method', '#/method'],
   ['run', '#/run/' + encodeURIComponent('rolex submariner/Gemini 4 Hydrogen Extra High')],
   ['compare', '#/compare?runs=' + encodeURIComponent('airpods max/Chatgpt 6 luna') + '&runs=' + encodeURIComponent('airpods max/Chatgpt 6.1 sol')],
-  ['settings', '#/settings'], ['prompts', '#/prompts'], ['journal', '#/journal']
+  ['prompt', '#/gallery?tab=prompt'], ['privacy', '#/privacy']
 ];
 const widths = [320, 360, 390, 480, 768, 900, 1024, 1280, 1440];
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));

@@ -93,7 +93,6 @@ function snapshotCard(ctx) {
     '<div class="snapshot-head"><h2>Snapshot</h2>' + ctx.pill(labels[state] || state, kind) + '</div>' +
     '<dl class="snapshot-list">' + rows.map(([label, value]) => '<div><dt>' + esc(label) + '</dt><dd>' + esc(value) + '</dd></div>').join('') + '</dl>' +
     (stale ? '<p class="snapshot-alert">' + esc(sync.message || 'Live source unavailable. Showing the last verified snapshot.') + '</p>' : '') +
-    '<button class="btn ghost small" type="button" data-action="sync-now"' + (state === 'loading' ? ' disabled' : '') + '>' + (state === 'loading' ? 'Checking…' : 'Refresh') + '</button>' +
     '</aside>';
 }
 
@@ -125,7 +124,7 @@ export function dashboardView(ctx) {
     !counts.qualified ? 'No qualified or scored runs yet; reviewer evidence is not published.' : ''
   ].filter(Boolean);
   return '<div class="coverage-header"><div><h1>Coverage</h1><p class="coverage-meta">' + counts.total + ' runs · ' + groups.length + ' benchmarks · ' + configurations + ' configurations</p></div>' +
-    '<div class="coverage-actions">' + ctx.link('Showcase', ctx.href('gallery')) + ctx.link('Export', ctx.href('export', '', { mode: 'data' })) + '</div></div>' +
+    '<div class="coverage-actions">' + ctx.link('Showcase', ctx.href('gallery')) + '</div></div>' +
     '<div class="coverage-stats">' +
     statTile(ctx, 'Runs', counts.total, groups.length + ' benchmarks', 'discovered') +
     statTile(ctx, 'Previewable', counts.runnable + ' / ' + counts.total, counts.review ? counts.review + ' in review' : 'ready', 'runnable') +
@@ -161,8 +160,7 @@ export function runsView(ctx, q) {
     '<label>Provider <select name="provider" id="run-provider"><option value="">All providers</option>' + map([...new Map(ctx.entries.map(entry => [entry.provider, ctx.provider(entry)]))].sort((a, b) => a[1].localeCompare(b[1])), ([id, label]) => ctx.opt(id, label, filters.provider)) + '</select></label>' +
     '<label>Search <input name="q" id="run-search" type="search" value="' + esc(filters.search) + '" placeholder="Model or run path"></label>' +
     '<div class="filter-actions"><button class="btn primary" type="submit">Apply</button><a class="btn" href="' + esc(ctx.href('runs')) + '">Reset</a></div></form>' +
-    '<div class="section-heading runs-heading"><div><h2>' + esc(runFilterList.find(([key]) => key === filters.coverage)?.[1] || 'Runs') + '</h2><p>' + rows.length + ' of ' + ctx.entries.length + ' discovered runs match. Counts include runs without a score.</p></div>' +
-    '<div class="row">' + ctx.link('CSV', ctx.href('export', '', { mode: 'data', format: 'csv', ...filters })) + ctx.link('JSON', ctx.href('export', '', { mode: 'data', format: 'json', ...filters })) + '</div></div>' +
+    '<div class="section-heading runs-heading"><div><h2>' + esc(runFilterList.find(([key]) => key === filters.coverage)?.[1] || 'Runs') + '</h2><p>' + rows.length + ' of ' + ctx.entries.length + ' discovered runs match. Counts include runs without a score.</p></div></div>' +
     ctx.table(['Run', 'Task', 'Provider', 'Preview', 'Capture', 'Telemetry', 'Review', 'Score'], rows.map(entry => {
       const evidence = runEvidence(entry);
       const capture = captureState(entry);
@@ -192,7 +190,7 @@ export function evaluationView(ctx) {
   }).join('');
   const eligible = ctx.entries.filter(entry => eligibility(entry).publishable);
   return ctx.intro('Evaluation and qualification', 'A versioned rubric, deterministic checks and an honest account of what the current evidence can support.') +
-    '<div class="row">' + ctx.link('Reviewer checklist', '#evaluation-checklist') + ctx.link('Cohorts', ctx.href('cohorts')) + ctx.link('Model fit', ctx.href('fit')) + ctx.link('Methodology', ctx.href('method')) + '</div>' +
+    '<div class="row">' + ctx.link('Reviewer checklist', '#evaluation-checklist') + ctx.link('Cohorts', ctx.href('cohorts')) + ctx.link('Methodology', ctx.href('method')) + '</div>' +
     '<div class="tiles">' +
     [['Current rubric', rubric.label + ' · ' + rubric.id], ['Rubric v1 record', rubricVersions.v1.label + ' retained'],
       ['Qualified', counts.qualified + ' / ' + counts.total], ['Scored', counts.scored + ' / ' + counts.total],
@@ -203,8 +201,6 @@ export function evaluationView(ctx) {
     '<section class="panel" id="evaluation-checklist"><h2>Reviewer checklist</h2><ol>' + map(reviewerChecklist, item => '<li>' + esc(item) + '</li>') + '</ol></section>' +
     '<div class="grid two">' + ctx.group('Browser protocol', ctx.table(['Profile', 'Viewport', 'DPR', 'Input', 'Notes'], browserProfiles.map(profile => [esc(profile.name), esc(profile.viewport), String(profile.dpr), esc(profile.input), esc(profile.notes)])) + '<p>Measurements are lab evidence unless explicitly labelled as field observations. Lighthouse TBT is not field INP.</p>') +
     ctx.group('Sample policy', '<p>' + esc(samplePolicy.note) + '</p><ul><li>Descriptive result: ' + samplePolicy.descriptive + ' run.</li><li>Descriptive comparison: ' + samplePolicy.comparison + ' comparable runs, sample size shown.</li><li>Repeated measurement protocol: ' + samplePolicy.repeatedMeasurement + ' runs, median and range.</li><li>Confidence intervals: ' + samplePolicy.interval + '.</li></ul>') + '</div>' +
-    '<div class="grid two">' + ctx.group('Community voting — gated', '<p>Blind same-cohort pairwise voting is designed but not enabled. It needs durable persistence, server-side deduplication, moderation, published ranking rules and abuse handling. No votes are seeded and no vote is blended into a rubric score.</p>') +
-    ctx.group('Forecasts — gated', '<p>No public forecasts are open. A future pilot must preregister a binary question, outcome source, threshold, lock time and resolution rule. Probabilities lock before reveal; only resolved outcomes, sample size and a descriptive Brier baseline are reported. Predictions stay separate from grades and sponsors.</p>') + '</div>' +
     '<section class="panel"><h2>Benchmark checks</h2><p>These are the published pass/fail examples. They are checks, not results.</p>' + checks + '</section>';
 }
 
@@ -213,7 +209,7 @@ export function cohortsView(ctx) {
   const rows = groups.map(group => {
     const groupCoverage = coverage(group.entries);
     return [
-      '<a class="text-link" href="' + esc(ctx.href('fit', '', { task: group.task, cohort: group.key })) + '">' + esc(group.label) + '</a>',
+      esc(group.label),
       String(group.entries.length), String(groupCoverage.runnable), String(groupCoverage.usage), String(groupCoverage.scored), String(groupCoverage.qualified)
     ];
   });

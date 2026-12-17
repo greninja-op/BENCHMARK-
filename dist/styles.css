@@ -517,3 +517,10 @@ input[aria-invalid=true],textarea[aria-invalid=true],.control-trigger[aria-inval
   .coverage-table th:nth-child(4)::after{content:'Cap';font-size:.68rem}
   .coverage-table th:nth-child(6)::after{content:'Qual';font-size:.68rem}
 }
+
+.topbar-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}
+.theme-toggle{display:grid;place-items:center;width:36px;min-height:34px;padding:0}
+.theme-toggle svg{width:17px;height:17px}
+#fullscreen-dialog{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0}
+.fullscreen-viewer{width:100%;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--paper);color:var(--ink)}
+.fullscreen-viewer .frame,.fullscreen-viewer .run-thumbnail{width:100%;height:100%;max-height:none;border:0;border-radius:0}

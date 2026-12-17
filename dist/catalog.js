@@ -234,7 +234,7 @@ export function preservePublishedEntries(catalog, published) {
         resolvedModel:entry.resolvedModel || old.resolvedModel,
         effort:entry.effort || old.effort,
         sourceRevision:entry.sourceRevision || old.sourceRevision,
-        screenshotAlternates:[...new Set([...(entry.screenshotAlternates || []), ...(old.screenshotAlternates || []), old.screenshot].filter(Boolean))]};
+        screenshotAlternates:entry.screenshotAlternates || []};
     }
     return {
       ...old, ...entry, key, legacyKey,

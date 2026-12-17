@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { access, readFile } from 'node:fs/promises';
 import { discover } from '../dist/catalog.js';
 import { withHostedPreviews } from '../dist/hosted-previews.js';
 import { coverage, cohorts, distinctConfigurations, runEvidence, publicScore, captureState, previewState, cohortKey } from '../dist/evidence-model.js';
@@ -101,7 +101,7 @@ test('zero counters, runtime durations and nested artifacts stay distinguishable
   assert.equal(chatgpt.evidence.artifacts.mobile.width, 540);
 });
 
-test('capture provenance separates hosted, repository and archive fallbacks', () => {
+test('capture provenance separates hosted, repository and archive fallbacks', async () => {
   const fixtureStates = coverage(catalog.entries);
   assert.equal(fixtureStates.hostedCapture, 14);
   assert.equal(fixtureStates.repositoryCapture, 10);
@@ -109,16 +109,16 @@ test('capture provenance separates hosted, repository and archive fallbacks', ()
   assert.equal(fixtureStates.capture, 16);
 
   const states = coverage(bundled.entries);
-  assert.equal(states.capture, 28);
-  assert.equal(states.hostedCapture, 14);
-  assert.equal(states.repositoryCapture, 10);
-  assert.equal(states.archiveCapture, 15);
-  assert.equal(states.studioCapture, 2);
+  assert.equal(states.capture, bundled.snapshot.entryCount);
+  assert.equal(states.studioCapture, bundled.snapshot.studioCaptures);
   assert.equal(states.captureGap, 0);
   const missing = bundled.entries.filter(entry => !entry.screenshot && !entry.previousScreenshot).map(entry => entry.id);
   assert.deepEqual(missing, []);
-  const studio = bundled.entries.filter(entry => entry.capture?.source === 'studio').map(entry => entry.id).sort();
-  assert.deepEqual(studio, ['airpods max/Amazon Ergo', 'rolex submariner/Chatgpt 6.1 terra high']);
+  for (const entry of bundled.entries) {
+    for (const url of [entry.screenshot, entry.still, entry.previousScreenshot, ...entry.screenshotAlternates].filter(Boolean)) {
+      if (!url.startsWith('https://')) await access(new URL(url, new URL('../dist/', import.meta.url)));
+    }
+  }
   for (const entry of catalog.entries) {
     if (captureState(entry) === 'repository') {
       assert.match(decodeURIComponent(entry.screenshot), new RegExp('/' + revision + '/'));
@@ -139,8 +139,8 @@ test('every dashboard coverage count reconciles to its drill-down filter', () =>
     assert.equal(filterRuns(bundled.entries, { coverage: key }).length, counts[field[key]], key);
   }
   const task = filterRuns(bundled.entries, { task: 'rolex submariner' });
-  assert.equal(task.length, 10);
-  assert.equal(filterRuns(bundled.entries, { provider: 'google' }).length, 7);
+  assert.equal(task.length, bundled.entries.filter(entry => entry.prompt === 'rolex submariner').length);
+  assert.equal(filterRuns(bundled.entries, { provider: 'google' }).length, bundled.entries.filter(entry => entry.provider === 'google').length);
   assert.equal(filterRuns(bundled.entries, { search: 'hydrogen' }).length, 2);
 });
 

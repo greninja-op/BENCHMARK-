@@ -1,6 +1,6 @@
 // Refresh the static fallback catalog and the pinned regression fixture.
 // Run: node scripts/sync-catalog.mjs
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { access, readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { discover, preservePublishedEntries } from '../dist/catalog.js';
@@ -37,26 +37,43 @@ const discovered = preservePublishedEntries({
 }, previous);
 const hosted = await request('https://benchmark-fieldnotes-runs.vercel.app/preview-index.json');
 const catalog = withHostedPreviews(discovered, hosted);
-const capturedAt = new Date().toISOString();
-const studioCaptures = {
-  'airpods max/Amazon Ergo': 'studio-assets/captures/amazon-ergo-airpods.png',
-  'rolex submariner/Chatgpt 6.1 terra high': 'studio-assets/captures/chatgpt-6-1-terra-high-rolex.png'
-};
-for (const entry of catalog.entries) {
-  const file = studioCaptures[entry.id];
-  if (!file) continue;
-  entry.screenshot = './' + file;
-  entry.capture = {
-    source: 'studio',
-    method: 'Headless Chrome, 1440 x 900, frozen hosted artifact',
-    revision,
-    capturedAt,
-    viewport: '1440x900',
-    artifact: hosted.entries.find(build => build.id === entry.id)?.path || ''
-  };
-  entry.screenshotAlternates = [...new Set([...(entry.screenshotAlternates || []), entry.screenshot].filter(Boolean))];
+const studioCaptures = JSON.parse(await readFile(join(root, 'scripts/studio-captures.json'), 'utf8'));
+async function publishedImage(url) {
+  if (!url || /^https:\/\//.test(url)) return url || '';
+  try {
+    await access(join(root, 'dist', url));
+    return url;
+  } catch {
+    return '';
+  }
 }
-catalog.snapshot = { revision, branch, observedAt, source: 'https://github.com/' + repo, entryCount: entries.length, previewRevision: hosted.revision, studioCaptures: Object.keys(studioCaptures).length };
+let attachedStudioCaptures = 0;
+for (const entry of catalog.entries) {
+  const capture = studioCaptures[entry.id];
+  if (capture?.treeSha === entry.treeSha && await publishedImage(capture.file)) {
+    entry.screenshot = './' + capture.file;
+    entry.capture = {
+      source: 'studio',
+      method: 'Headless Chrome, 1440 x 900, frozen hosted artifact',
+      revision: capture.revision,
+      capturedAt: capture.capturedAt,
+      viewport: '1440x900',
+      artifact: capture.artifact
+    };
+    attachedStudioCaptures++;
+  }
+  const [screenshot, still, previousScreenshot, ...alternates] = await Promise.all(
+    [entry.screenshot, entry.still, entry.previousScreenshot, ...(entry.screenshotAlternates || [])].map(publishedImage)
+  );
+  entry.screenshot = screenshot || entry.hosted?.screenshot || still || alternates.find(Boolean) || '';
+  if (entry.still && !still) delete entry.still;
+  if (entry.previousScreenshot && !previousScreenshot) {
+    delete entry.previousScreenshot;
+    delete entry.previousScreenshotRevision;
+  }
+  entry.screenshotAlternates = [...new Set([entry.screenshot, ...alternates].filter(Boolean))];
+}
+catalog.snapshot = { revision, branch, observedAt, source: 'https://github.com/' + repo, entryCount: entries.length, previewRevision: hosted.revision, studioCaptures: attachedStudioCaptures };
 await writeFile(join(root, 'dist/benchmarks.json'), JSON.stringify(catalog, null, 2) + '\n');
 
 const fixture = join(root, 'tests/fixtures/source-' + revision.slice(0, 8));

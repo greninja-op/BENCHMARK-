@@ -71,7 +71,7 @@ export async function loadFrame(element) {
   } catch {
     if (element.isConnected) element.replaceWith(Object.assign(document.createElement('p'),{
       className:'empty',
-      textContent:'The static preview could not load. Open the source to inspect this submission.'
+      textContent:'This preview could not load.'
     }));
   }
 }

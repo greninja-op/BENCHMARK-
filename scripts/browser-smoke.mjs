@@ -22,18 +22,13 @@ const routes = [
   ['dashboard', '#/dashboard'],
   ['gallery', '#/gallery'],
   ['gallery-results', '#/gallery?tab=results'],
+  ['retired-settings', '#/settings', 'Website benchmarks'],
   ['runs', '#/runs'],
   ['runs-filtered', '#/runs?coverage=usage'],
   ['evaluation', '#/evaluation'],
   ['cohorts', '#/cohorts'],
-  ['fit', '#/fit?task=rolex%20submariner'],
-  ['research', '#/research'],
-  ['sponsors', '#/sponsors'],
-  ['changelog', '#/changelog'],
   ['leaderboard', '#/leaderboard'],
   ['method', '#/method'],
-  ['export-data', '#/export?mode=data&task=rolex%20submariner'],
-  ['export-fit', '#/export?mode=fit&task=rolex%20submariner'],
   ['run', '#/run/' + encodeURIComponent('rolex submariner/Gemini 4 Hydrogen Extra High')]
 ];
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -70,7 +65,7 @@ await send('Page.enable');
 await send('Runtime.enable');
 await send('Log.enable');
 const results = [];
-for (const [name, hash] of routes) {
+for (const [name, hash, expectedHeading] of routes) {
   exceptions = [];
   consoleErrors.length = 0;
   await send('Page.navigate', { url: base + '/' + hash });
@@ -81,9 +76,10 @@ for (const [name, hash] of routes) {
     if (text.length > 30 && !text.includes('Loading benchmark catalog')) break;
   }
   const metrics = await evaluate(`JSON.stringify({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,tables:document.querySelectorAll('table').length,iframes:document.querySelectorAll('iframe').length})`);
+  const heading = (await evaluate(`document.querySelector('#content h1')?.textContent || ''`)) || '';
   results.push({
-    name, hash, ok: text.length > 30 && !text.includes('Loading benchmark catalog') && exceptions.length === 0,
-    heading: (await evaluate(`document.querySelector('#content h1')?.textContent || ''`)) || '',
+    name, hash, ok: (!expectedHeading || heading === expectedHeading) && text.length > 30 && !text.includes('Loading benchmark catalog') && exceptions.length === 0,
+    heading,
     textLength: text.length, exceptions: [...exceptions], consoleErrors: [...consoleErrors], metrics: JSON.parse(metrics || '{}')
   });
 }

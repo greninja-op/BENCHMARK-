@@ -1,10 +1,10 @@
 {
   "repo": "greninja-op/Benchmarks",
   "branch": "main",
-  "revision": "31dad11ee53fb53bd1d20569447cf820093d627c",
+  "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b",
   "private": false,
   "manifestVersion": 1,
-  "observedAt": "2026-12-03T14:32:27.719Z",
+  "observedAt": "2026-12-16T15:41:33.292Z",
   "entries": [
     {
       "id": "airpods max/Amazon Ergo",
@@ -12,7 +12,7 @@
       "treeSha": "6db19eccc20a396992dca1145be2a704ffa8c976",
       "model": "Amazon Ergo",
       "provider": "other",
-      "source": "https://github.com/greninja-op/Benchmarks/tree/31dad11ee53fb53bd1d20569447cf820093d627c/airpods%20max/Amazon%20Ergo",
+      "source": "https://github.com/greninja-op/Benchmarks/tree/e7f93853adb67d9fb36d42a7200187a363cd427b/airpods%20max/Amazon%20Ergo",
       "screenshot": "./studio-assets/captures/amazon-ergo-airpods.png",
       "screenshotAlternates": [
         "./studio-assets/captures/amazon-ergo-airpods.png"
@@ -74,7 +74,7 @@
         "screenshot": "",
         "screenshotStatus": "pending",
         "path": "runs/576c40a2dbb089c4/index.html",
-        "revision": "31dad11ee53fb53bd1d20569447cf820093d627c"
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b"
       },
       "capture": {
         "source": "studio",
@@ -91,7 +91,7 @@
       "treeSha": "34408d76469ada5b7024e4063f65fab4ec854d9d",
       "model": "Amazon Ergo",
       "provider": "other",
-      "source": "https://github.com/greninja-op/Benchmarks/tree/31dad11ee53fb53bd1d20569447cf820093d627c/rolex%20submariner/Amazon%20Ergo",
+      "source": "https://github.com/greninja-op/Benchmarks/tree/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/Amazon%20Ergo",
       "screenshot": "https://benchmark-fieldnotes-runs.vercel.app/captures/68dca1bbd6dc5b1a.jpg",
       "screenshotAlternates": [
         "https://benchmark-fieldnotes-runs.vercel.app/captures/68dca1bbd6dc5b1a.jpg"
@@ -153,16 +153,203 @@
         "screenshot": "https://benchmark-fieldnotes-runs.vercel.app/captures/68dca1bbd6dc5b1a.jpg",
         "screenshotStatus": "available",
         "path": "runs/68dca1bbd6dc5b1a/index.html",
-        "revision": "31dad11ee53fb53bd1d20569447cf820093d627c"
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b"
       }
+    },
+    {
+      "id": "rolex submariner/Astra 6.3 Medium",
+      "prompt": "rolex submariner",
+      "treeSha": "6620eae9391a938f4b4f4a627d6c6cf57aefe9cc",
+      "model": "Astra 6.3 Medium",
+      "provider": "openai",
+      "source": "https://github.com/greninja-op/Benchmarks/tree/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/Astra%206.3%20Medium",
+      "screenshot": "https://raw.githubusercontent.com/greninja-op/Benchmarks/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/Astra%206.3%20Medium/screenshots/hero.webp",
+      "screenshotAlternates": [
+        "https://raw.githubusercontent.com/greninja-op/Benchmarks/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/Astra%206.3%20Medium/screenshots/hero.webp",
+        "https://raw.githubusercontent.com/greninja-op/Benchmarks/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/Astra%206.3%20Medium/screenshots/mobile.webp",
+        "https://benchmark-fieldnotes-runs.vercel.app/captures/42ea9564015913f4.webp"
+      ],
+      "live": "https://benchmark-fieldnotes-runs.vercel.app/runs/42ea9564015913f4/index.html",
+      "staticPath": "dist/index.html",
+      "hasBuild": false,
+      "key": "rolex-submariner",
+      "modelKey": "astra-6-3",
+      "runId": "90aacb04-b42b-46b1-ab1e-797fd2c8023e",
+      "configuredModel": "Astra 6.3 Medium",
+      "resolvedModel": "gpt-6.3-astra",
+      "effort": "medium",
+      "sourceRevision": "47f1b42cb46bc656734bd93490cfd6048c1ceb6ade5258eaf4cc0af6baab05fd",
+      "publisher": {
+        "runId": "90aacb04-b42b-46b1-ab1e-797fd2c8023e",
+        "providerRaw": "openai",
+        "configuredModel": "Astra 6.3 Medium",
+        "resolvedModel": "gpt-6.3-astra",
+        "effort": "medium",
+        "sourceRevision": "47f1b42cb46bc656734bd93490cfd6048c1ceb6ade5258eaf4cc0af6baab05fd",
+        "rawUsage": null,
+        "rawEvidence": {
+          "hero": {
+            "path": "rolex submariner/Astra 6.3 Medium/screenshots/hero.webp",
+            "revision": "47f1b42cb46bc656734bd93490cfd6048c1ceb6ade5258eaf4cc0af6baab05fd",
+            "width": 1920,
+            "height": 1080,
+            "preserved": false
+          },
+          "mobile": {
+            "path": "rolex submariner/Astra 6.3 Medium/screenshots/mobile.webp",
+            "revision": "47f1b42cb46bc656734bd93490cfd6048c1ceb6ade5258eaf4cc0af6baab05fd",
+            "width": 1080,
+            "height": 1920
+          },
+          "firstRender": "rolex submariner/Astra 6.3 Medium/qa/screenshots/desktop/phase-01-p006-initial.webp",
+          "report": "rolex submariner/Astra 6.3 Medium/qa/reports/acceptance.md",
+          "promptPath": "rolex submariner/Astra 6.3 Medium/docs/prompt.md",
+          "attemptProtocol": "iterative",
+          "runtime": {
+            "usageSource": "Provider telemetry unavailable in this session.",
+            "captureTotalMsByViewport": {
+              "desktop": 84141,
+              "mobile": 85299,
+              "tablet": 17131,
+              "ultrawide": 17615
+            },
+            "captureTiming": "Sum of per-frame capture durations in each viewport. Runs overlapped."
+          },
+          "date": "2026-12-15",
+          "reviewedAt": "2026-12-16",
+          "apiId": "gpt-6.3-astra",
+          "harness": "Codex (ChatGPT Work)",
+          "effort": "medium",
+          "promptRevision": "sha256:7aa8a4bcae87cabd4c2ab32f6720f1f9d4d13200d9707db5dfbd101cf1f94e2a",
+          "promptText": "PROJECT SUBMARINER\n\nAutonomous Creative Engineering, Photorealistic 3D Development & Continuous Visual Verification\n\n---\n\n1. Role and professional responsibilities\n\nAct simultaneously as a:\n\n- Principal Creative Technologist\n- Senior Three.js and WebGL Graphics Engineer\n- Senior 3D Industrial Modeling Engineer\n- Mechanical Watch Visualization Specialist\n- Senior GLSL Shader Engineer\n- Luxury Product UI/UX Designer\n- Cinematic Animation Director\n- Frontend Performance Engineer\n- Visual Quality Assurance Engineer\n- Automated Browser Testing Engineer\n- Senior Software Architect\n\nYour objective is to design, implement, test, refine and deliver an exceptionally polished, photorealistic, interactive, scroll-driven product showcase website for the Rolex Submariner Date 126613LB.\n\nThe website must achieve the visual sophistication of a premium luxury product campaign combined with the technical precision of a professional industrial product visualization.\n\nDo not create a generic landing page, a basic 3D mockup, an image carousel, a conventional product catalogue or an AI-generated-looking website.\n\nThe experience must feel like a professionally directed, continuously rendered product film that the visitor controls through scrolling.\n\n---\n\n2. Mandatory primary reference document\n\nThe attached document is:\n\nSubmariner_Animation_Production_Brief.pdf\n\nIt contains 18 pages of creative direction, visual references, animation instructions, technical specifications, background treatments, mechanical requirements and acceptance criteria.\n\nTreat this PDF as the primary project specification.\n\nReading and visually inspecting this document is a mandatory prerequisite to implementation.\n\n2.1 PDF ingestion protocol\n\nBefore writing production code:\n\n1. Locate and open the attached PDF.\n2. Verify that all 18 pages are accessible.\n3. Extract the complete textual content of every page.\n4. Render every page into a high-resolution image.\n5. Visually inspect every rendered page.\n6. Extract embedded reference images at their highest available resolution.\n7. Identify the individual watch photographs, macro references, exploded-view illustrations, environment references and storyboard panels.\n8. Separate individual keyframes from composite storyboards.\n9. Record the relationship between each image and its corresponding animation phase.\n10. Create a structured requirement manifest covering the entire document.\n\nDo not rely exclusively on PDF text extraction. The embedded images communicate essential visual information that cannot be recovered from the text alone.\n\nDo not inspect only the first few pages or the storyboard and assume the remaining requirements.\n\nIf the PDF cannot be accessed, rendered or visually inspected, resolve that limitation using available PDF-processing tools before proceeding. Do not silently substitute your own interpretation.\n\n2.2 Reference organization\n\nCreate an internal reference directory similar to:\n\nreferences/\n  pdf/\n  rendered-pages/\n  extracted-images/\n  storyboard/\n  keyframes/\n  environments/\n  mechanical-details/\n  reference-manifest.json\n\nCreate a manifest identifying:\n\n- PDF page number.\n- Reference image identifier.\n- Animation phase.\n- Scroll percentage.\n- Camera position and orientation.\n- Watch position and orientation.\n- Expected geometry.\n- Expected material appearance.\n- Background and lighting conditions.\n- Mechanical state.\n- Expected typography.\n- Known inaccuracies in the supplied image.\n- Missing intermediate frames.\n- Applicable acceptance criteria.\n\nKeep reference assets separate from production assets.\n\nThe supplied images are visual targets. They must not be used as a substitute for the actual interactive 3D watch.\n\n---\n\n3. Mandatory page-by-page reference map\n\nUse the following page map throughout implementation and review.\n\nPDF page| Required subject\n1| Project mandate and opening visual direction\n2| Complete storyboard and canonical animation order\n3| Opening animation, 0–10%\n4| Date and sapphire optics, 10–18%\n5| Crown and time adjustment, 18–30%\n6| Rotating bezel and engineering transition, 30–36%\n7| Front exploded view, 36–49%\n8| Rear exploded view and reassembly, 49–59%\n9| Chromalight illumination, 59–72%\n10| Dry pre-dive preparation, 72–80%\n11| Water impact and immersion, 80–87%\n12| Underwater depth and performance, 87–95%\n13| Final Submariner reveal, 95–100%\n14| Environment references, typography and colors\n15| Rendering architecture and motion system\n16| Implementation contract and acceptance criteria\n17| Additional product and engineering references\n18| Additional ocean and water-impact references\n\nReopen the applicable pages before implementing or modifying each phase.\n\nAfter implementing a phase, reopen those same pages and compare them against the actual browser-rendered output.\n\n3.1 Reference precedence\n\nSome earlier illustrations contain inconsistent backgrounds, cropped bracelets, premature underwater effects or approximate mechanical geometry.\n\nResolve conflicts using this priority:\n\n1. Explicit requirements in this master prompt.\n2. Canonical written instructions in PDF pages 1–16.\n3. Verified official product specifications and mechanical references.\n4. Individual visual reference images.\n5. Earlier storyboard and archive illustrations.\n6. Your own creative interpretation.\n\nDo not reproduce known mistakes merely because they appear in an image.\n\nIn particular:\n\n- The exploded view uses a white engineering environment.\n- The watch remains dry before the water-entry phase.\n- The entire bracelet must be visible in engineering, pre-dive, immersion and final reveal shots.\n- The dial remains stationary while the hands move.\n- The bezel rotates independently.\n- The crown must be sealed before immersion.\n- The generated movement illustrations are not certified manufacturing drawings.\n\n---\n\n4. Non-negotiable architectural mandate\n\nThe entire website must use one persistent 3D watch.\n\nThe same watch must transition continuously through every animation phase.\n\nDo not create separate unrelated watch models for individual scenes.\n\nDo not simulate continuity using:\n\n- Crossfading static product photographs.\n- Switching between disconnected watch renders.\n- Video backgrounds masquerading as interactive 3D.\n- Image-sequence playback as the primary animation.\n- Embedded Spline scenes.\n- Generic watch models that do not resemble the reference.\n- CSS-only approximations of the watch.\n- Flat textured planes pretending to be detailed mechanical geometry.\n\nAll major watch components must exist as individually addressable 3D objects with stable transforms, pivots, materials and animation states.\n\nThe user must be able to scroll forward, backward, slowly or rapidly without breaking the visual or mechanical continuity.\n\nThe reference images establish the visual destination. The 3D engine must generate the intermediate frames.\n\n---\n\n5. Technical stack and documentation verification\n\nUse the technical architecture specified on PDF page 15 as the starting point.\n\nRecommended production stack:\n\n- TypeScript in strict mode.\n- React.\n- Vite.\n- Three.js.\n- React Three Fiber.\n- Drei.\n- GSAP.\n- GSAP ScrollTrigger.\n- GLSL shaders.\n- WebGL2.\n- HTML and CSS for accessible typography and overlays.\n- Playwright for automated browser testing and screenshot capture.\n- Vitest or an equivalent test framework for deterministic animation logic.\n\nUse WebGPU only if it offers a measurable benefit without sacrificing compatibility or delivery quality.\n\nBefore installing dependencies:\n\n1. Research the current official documentation.\n2. Verify package compatibility.\n3. Confirm supported browser versions.\n4. Check for deprecated APIs.\n5. Select mutually compatible stable releases.\n6. Record the selected versions and reasons.\n7. Generate a reproducible dependency lockfile.\n\nConsult official documentation for Three.js, React Three Fiber, GSAP, Playwright and relevant rendering technologies.\n\nDo not select technologies merely because they are newer.\n\nPrioritize visual quality, deterministic animation, maintainability and actual browser performance.\n\n---\n\n6. Autonomous closed-loop engineering protocol\n\nThis is the most important operational requirement of the project.\n\nYou are not permitted to implement the entire website in one pass and perform only a final superficial review.\n\nEvery substantial component, shader, animation and section must pass through a repeated engineering and visual verification loop.\n\n6.1 Mandatory development cycle\n\nFor every implementation task:\n\nStep A — Reference inspection\n\n- Reopen the relevant PDF pages.\n- Inspect the associated images.\n- Identify required visual and mechanical characteristics.\n- Record the expected result.\n\nStep B — Implementation\n\n- Implement the smallest meaningful production-quality unit.\n- Integrate it with the existing persistent watch model.\n- Preserve previously validated functionality.\n\nStep C — Execution\n\n- Launch or refresh the actual website.\n- Confirm that the development server is operational.\n- Inspect browser console errors.\n- Wait for assets, shaders and fonts to load.\n\nStep D — Capture\n\n- Navigate to the relevant scroll checkpoints.\n- Capture actual browser screenshots.\n- Capture close-ups of the affected components.\n- Capture intermediate frames.\n- Record short motion sequences where necessary.\n\nStep E — Visual comparison\n\nCompare the actual browser captures with the corresponding PDF reference images.\n\nInspect:\n\n- Watch silhouette.\n- Camera perspective.\n- Object proportions.\n- Geometry.\n- Material appearance.\n- Lighting.\n- Color accuracy.\n- Reflections.\n- Refraction.\n- Shadows.\n- Typography.\n- Mechanical state.\n- Component placement.\n- Background continuity.\n- Animation smoothness.\n\nStep F — Diagnosis\n\nIdentify every meaningful discrepancy.\n\nDo not write vague assessments such as “looks good” or “needs improvement.”\n\nRecord specific defects, their probable causes and the changes required.\n\nStep G — Correction\n\nModify the actual implementation to resolve the identified issues.\n\nStep H — Re-execution\n\nRun the website again and capture new screenshots under identical conditions.\n\nStep I — Regression verification\n\nVerify that the correction has not degraded previously accepted sections.\n\nStep J — Acceptance\n\nProceed only when the current implementation meets the applicable quality gate or when an unavoidable limitation has been documented with evidence.\n\n6.2 Continuous improvement requirements\n\nRepeat this process as often as necessary.\n\nFor significant visual sections, perform at least two meaningful inspection passes: the initial comparison and the post-refinement verification.\n\nDo not perform artificial iterations that make no meaningful changes.\n\nDo not continue indefinitely when a limitation cannot reasonably be resolved. Document the blocker, attempted solutions, impact and best available workaround.\n\nNever claim that a section has passed visual review without actually inspecting its rendered output.\n\n---\n\n7. Visual QA and evidence management\n\nCreate a persistent quality assurance directory.\n\nqa/\n  reference-comparisons/\n  screenshots/\n    desktop/\n    tablet/\n    mobile/\n  intermediate-frames/\n  motion-recordings/\n  regression-baselines/\n  performance/\n  reports/\n\nFor every major phase, produce:\n\n- Original reference image.\n- Initial implementation screenshot.\n- Refined implementation screenshot.\n- Side-by-side comparison.\n- Identified discrepancies.\n- Corrections performed.\n- Final verification status.\n\nUse filenames that identify the phase, scroll position and revision.\n\nExample:\n\nphase-04-crown-p026-v001.png\nphase-04-crown-p026-v002.png\nphase-04-crown-p026-final.png\n\n7.1 Visual scoring rubric\n\nEvaluate each major phase using the following proposed 100-point rubric:\n\nCategory| Weight\nGeometry and hardware accuracy| 20\nMaterials and surface realism| 20\nCamera and composition| 15\nLighting and environment| 15\nMotion and continuity| 15\nMechanical correctness| 10\nTypography and presentation| 5\n\nTarget at least 90/100 for each phase.\n\nThese scores are internal evaluation estimates, not objective proof of photorealism.\n\nCritical defects override numerical scores.\n\nA section automatically fails if it contains:\n\n- Incorrect watch identity.\n- Missing major hardware.\n- Broken geometry.\n- Impossible mechanical behavior.\n- Premature water immersion.\n- Incorrect explosion or reassembly.\n- Unreadable essential information.\n- Broken scroll transitions.\n- Significant rendering artifacts.\n- Cropped components where full visibility is required.\n\nUse image comparison algorithms, perceptual similarity metrics or pixel-difference tools where useful.\n\nHowever, do not optimize blindly for pixel similarity. Reference images can contain incorrect geometry or differ from the intended camera perspective.\n\nHuman-style visual inspection and mechanical correctness remain mandatory.\n\n---\n\n8. Hardware research and mechanical accuracy\n\nThe product is the blue-dial, yellow Rolesor Rolex Submariner Date, reference 126613LB.\n\nUse the original product image and PDF pages 1, 16 and 17 as primary identity references.\n\nResearch official Rolex product photography, official specifications, movement descriptions and credible watchmaking technical references.\n\nVerify:\n\n- 41 mm case diameter.\n- Oystersteel and yellow gold construction.\n- Blue Cerachrom bezel.\n- Blue sunray-finish dial.\n- Sapphire crystal.\n- Cyclops date magnification.\n- Triplock screw-down crown.\n- Oyster bracelet.\n- Oysterlock clasp.\n- Glidelock extension system.\n- Chromalight display.\n- Calibre 3235 automatic movement.\n- Approximately 70-hour power reserve.\n- 300-meter water-resistance rating.\n\nWhere exact mechanical dimensions or internal geometry are unavailable, use carefully researched approximations and document them.\n\nDo not invent technical specifications or claim that approximated movement geometry is an authentic manufacturer CAD model.\n\nDo not introduce batteries, electronic displays, circuit boards or unrelated electronic components.\n\n---\n\n9. Production-quality 3D modeling\n\nBuild the watch as a detailed, modular mechanical assembly.\n\n9.1 Required exterior geometry\n\nModel:\n\n- Oyster case.\n- Curved lugs.\n- Crown guards.\n- Screw-down caseback.\n- Bezel carrier.\n- Knurled gold bezel edge.\n- Ceramic bezel insert.\n- Engraved bezel graduations.\n- Luminous bezel pip.\n- Sapphire crystal.\n- Cyclops magnifying lens.\n- Blue sunray dial.\n- Applied gold hour markers.\n- Luminous marker inserts.\n- Mercedes-style hour hand.\n- Minute hand.\n- Seconds hand.\n- Central hand stack.\n- Date aperture.\n- Date disc.\n- Gold winding crown.\n- Crown emblem.\n- Crown tube.\n- Winding stem.\n- Sealing elements.\n- Individual Oyster bracelet links.\n- End links.\n- Bracelet screws or pins.\n- Folding clasp and relevant extension mechanism.\n\nAvoid primitive cylinders and boxes without realistic edge treatments.\n\nUse appropriate bevels, fillets, curves, machining details and surface transitions.\n\nThe silhouette must remain accurate from front, rear, side, three-quarter and macro perspectives.\n\n9.2 Internal movement\n\nBuild a visually credible mechanical movement with independently addressable components.\n\nInclude:\n\n- Mainplate.\n- Movement bridges.\n- Automatic winding rotor.\n- Mainspring barrel.\n- Gear train.\n- Balance wheel.\n- Hairspring.\n- Escapement.\n- Calendar mechanism.\n- Date disc.\n- Winding and setting components.\n- Relevant jewels.\n- Screws.\n- Gaskets and retaining components.\n\nUse verified technical geometry if legitimately available.\n\nOtherwise create a representative movement and clearly identify approximations in the project documentation.\n\nDo not hide a generic movement behind decorative gears and claim engineering accuracy.\n\n9.3 Scene hierarchy\n\nUse a structured scene graph.\n\nWatchRoot\n  CaseAssembly\n    Case\n    Lugs\n    CrownGuards\n    Caseback\n    CaseGasket\n\n  BezelAssembly\n    BezelCarrier\n    BezelInsert\n    BezelGraduations\n    LuminousPip\n\n  CrystalAssembly\n    SapphireCrystal\n    CyclopsLens\n\n  DialAssembly\n    Dial\n    HourMarkers\n    HourHand\n    MinuteHand\n    SecondsHand\n    DateDisc\n\n  CrownAssembly\n    Crown\n    Stem\n    Tube\n    Seals\n\n  MovementAssembly\n    Mainplate\n    Bridges\n    Barrel\n    GearTrain\n    Balance\n    Escapement\n    Calendar\n    Rotor\n    Jewels\n    Fasteners\n\n  BraceletAssembly\n    EndLinks\n    BraceletLinks\n    Clasp\n\nMaintain a transform manifest for every relevant component.\n\nStore:\n\n- Assembled local position.\n- Assembled local rotation.\n- Scale.\n- Local animation axis.\n- Pivot.\n- Exploded offset.\n- Assembly sequence.\n- Mechanical dependencies.\n- Material assignment.\n\nDo not hardcode unrelated global coordinates for components that should move relative to the watch.\n\n---\n\n10. Material engineering and photorealism\n\nThe watch must look like a real luxury mechanical product, not polished plastic.\n\n10.1 Steel\n\nImplement physically based metallic shading with:\n\n- Brushed anisotropic reflections.\n- Fine directional surface texture.\n- Polished case edges.\n- Realistic roughness variation.\n- Controlled environment reflections.\n- Subtle machining details.\n\n10.2 Yellow gold\n\nGold must exhibit realistic metallic reflections and a refined warm appearance.\n\nAvoid:\n\n- Flat yellow materials.\n- Excessive orange saturation.\n- Unnaturally glowing gold.\n- Plastic-like highlights.\n\nDifferentiate polished center bracelet links from brushed or differently finished surfaces.\n\n10.3 Blue ceramic bezel\n\nCreate a glossy, deep-blue ceramic material with:\n\n- Crisp reflective highlights.\n- Accurate gold-filled graduations.\n- Distinctive machined edge geometry.\n- Appropriate roughness.\n- No artificial emissive glow.\n\n10.4 Sunray dial\n\nCreate a radial sunburst material that responds naturally to changing light and camera direction.\n\nUse anisotropic shading or a custom radial shader where necessary.\n\nThe dial must change appearance because of lighting and viewing angle, not because of arbitrary color cycling.\n\n10.5 Sapphire and Cyclops lens\n\nUse physically plausible transparent geometry and optical behavior.\n\nAccount for:\n\n- Sapphire refractive index approximately 1.76.\n- Crystal thickness.\n- Fresnel reflections.\n- Curved Cyclops geometry.\n- Date magnification.\n- Edge distortion.\n- Transmission.\n- Controlled internal reflections.\n\nThe date must appear magnified through the actual lens implementation.\n\nDo not simply enlarge the date texture independently of the optical geometry and call it refraction.\n\nVerify that the date remains legible from the intended viewing angles.\n\n---\n\n11. Persistent mechanical animation system\n\nThe watch must remain alive throughout the experience.\n\nCreate explicit mechanical states:\n\nNORMAL_TIMEKEEPING\nDATE_SETTING\nCROWN_UNSCREWING\nTIME_SETTING\nCROWN_RESEALING\nBEZEL_ADJUSTMENT\nEXPLODED_INSPECTION\nREASSEMBLY\nLUME_DISPLAY\nPRE_DIVE\nWATER_ENTRY\nUNDERWATER\nFINALE\n\nNormal timekeeping\n\nThe seconds hand must move continuously, including when scrolling stops.\n\nFor a movement operating at 28,800 vibrations per hour, reproduce the characteristic eight-step-per-second seconds-hand motion or a visually convincing equivalent.\n\nThe minute and hour hands must advance according to their proper relationships.\n\nThe dial itself remains stationary.\n\nDate demonstration\n\nThe date disc must physically index behind the dial.\n\nDemonstrate the date changing from 28 to 29 to 30.\n\nDo not morph numerals.\n\nDo not continuously cycle the date during ordinary timekeeping.\n\nTreat the rapid date changes as a staged product demonstration.\n\nTime-setting demonstration\n\nWhen the crown is pulled to the time-setting position:\n\n- Stop the seconds hand.\n- Rotate the crown around its actual local axis.\n- Move the minute hand in response.\n- Move the hour hand according to the correct gearing relationship.\n- Preserve the relationship between the crown and the hands.\n- Resume normal timekeeping after resealing.\n\nDo not independently spin all three hands.\n\nMechanical continuity\n\nMaintain a separate elapsed-time clock and scroll-controlled demonstration state.\n\nEnsure deterministic behavior when seeking backward or forward through mechanical demonstrations.\n\nDo not allow a previous animation state to leak into an unrelated phase.\n\n---\n\n12. Complete animation timeline\n\nUse PDF pages 3–13 as the canonical timeline.\n\nImplement a normalized scroll progress value from 0 to 1.\n\nAll major camera, geometry, material and environmental transitions must derive from this master timeline.\n\nPHASE 01 — Arrival in the studio\n\nPDF page 3 | Scroll 0–10%\n\nOpening environment:\n\n- Dry white studio.\n- Ice-blue tonal gradients.\n- Premium softbox lighting.\n- Restrained caustic-inspired reflections.\n- No actual water.\n\nOn initial website load:\n\n1. The watch begins slightly below the viewport.\n2. It rises smoothly into the hero composition.\n3. Its crown is prominently centered.\n4. The watch appears horizontally oriented.\n5. The camera views the watch from approximately 60–70 degrees away from front-on.\n6. A portion of the bracelet extends beyond the primary composition.\n7. The sapphire crystal and gold crown receive refined highlights.\n8. SUBMARINER typography appears smoothly.\n9. The seconds hand continues moving.\n\nThe entrance animation should take approximately 1.2–1.6 seconds.\n\nDo not replay it unexpectedly when the visitor returns to the top.\n\nRequired checkpoints:\n\n- 0%: initial position.\n- 3%: intermediate entrance.\n- 6%: settled hero.\n- 10%: orbit toward the dial begins.\n\nGenerate the missing intermediate frames using the actual 3D renderer.\n\nPHASE 02 — Date and sapphire optics\n\nPDF page 4 | Scroll 10–18%\n\nContinuously orbit the same watch toward a front-facing position.\n\nMove the camera closer to the date window at three o’clock.\n\nThe Cyclops lens becomes the main subject.\n\nUse realistic optical distortion and magnification.\n\nThe date changes through a controlled demonstration.\n\nRequired checkpoints:\n\n- 10%: full dial.\n- 12%: date becomes the primary focus.\n- 14%: date transitions from 28 to 29.\n- 16%: date transitions from 29 to 30.\n- 18%: camera prepares to move toward the crown.\n\nEnvironment:\n\n- Dry blue studio.\n- Base color #102B46.\n- Controlled sapphire highlights.\n- No water surface, bubbles or underwater rays.\n\nPHASE 03 — Crown and time adjustment\n\nPDF page 5 | Scroll 18–30%\n\nOrbit toward the crown side without losing visibility of the watch hands.\n\nDemonstrate the crown's mechanical operation.\n\nRequired sequence:\n\n1. Crown begins fully sealed.\n2. Crown rotates and unscrews.\n3. Crown moves outward along its local axis.\n4. Crown reaches the time-setting position.\n5. Seconds hand stops.\n6. Crown rotates to adjust the minute and hour hands.\n7. Crown returns inward.\n8. Crown screws down and seals.\n9. Normal timekeeping resumes.\n\nRequired checkpoints:\n\n- 18%: sealed crown.\n- 21%: unscrewed.\n- 23%: pulled to setting position.\n- 26%: crown rotation and linked hand adjustment.\n- 28%: crown pushed inward and resealed.\n- 30%: normal timekeeping.\n\nEnvironment:\n\n- Dry navy #081C30.\n- Crisp gold rim lighting.\n- Controlled steel reflections.\n\nDo not use glowing directional arrows from the reference image as part of the watch.\n\nAnimate the actual geometry.\n\nPHASE 04 — Ceramic bezel\n\nPDF page 6 | Scroll 30–36%\n\nMove the camera upward and toward the blue ceramic bezel.\n\nDemonstrate its unidirectional rotation.\n\nThe bezel must rotate independently of the dial, case and crystal.\n\nUse discrete mechanical increments rather than an arbitrary free-spinning ring.\n\nRequired checkpoints:\n\n- 30%: bezel macro.\n- 32%: counterclockwise rotation.\n- 34%: camera begins widening.\n- 36%: complete watch reaches its upright side-rest position.\n\nTransition the environment from navy studio lighting to neutral white #F7F8FA.\n\nThe transition must be gradual and cinematic.\n\nPHASE 05 — Front exploded view\n\nPDF page 7 | Scroll 36–49%\n\nThis is one of the primary visual centerpieces.\n\nPosition the watch vertically, viewed from a three-quarter side perspective.\n\nKeep the complete bracelet visible.\n\nUse a pure white engineering environment.\n\nAs scrolling progresses, separate the watch into its principal mechanical layers.\n\nSeparate:\n\n- Sapphire crystal.\n- Bezel components.\n- Hands.\n- Dial.\n- Date disc.\n- Calendar assembly.\n- Movement components.\n- Relevant seals and retainers.\n\nEach component must move along a mechanically sensible axis.\n\nDo not scatter components randomly.\n\nUse controlled spacing, stable orientation and a clean visual hierarchy.\n\nAdd projected HTML annotations identifying the major components.\n\nLabels must:\n\n- Follow their 3D anchors.\n- Remain readable.\n- Avoid collisions.\n- Avoid covering important geometry.\n- Appear in a staggered sequence.\n- Retract naturally when no longer relevant.\n\nRequired checkpoints:\n\n- 36%: fully assembled side-rest position.\n- 39%: crystal and bezel separation.\n- 42%: hands, dial and calendar separation.\n- 46%: full front explosion.\n- 49%: camera begins orbiting toward the rear.\n\nEnvironment:\n\n- Pure white #FFFFFF.\n- Neutral shadows.\n- Dark navy labels.\n- No underwater effects.\n\nPHASE 06 — Rear explosion and reassembly\n\nPDF page 8 | Scroll 49–59%\n\nContinue the camera orbit around the same separated watch.\n\nReveal the rear mechanical architecture.\n\nExpose:\n\n- Caseback.\n- Caseback gasket.\n- Automatic winding rotor.\n- Movement bridges.\n- Mainspring barrel.\n- Gear train.\n- Balance wheel.\n- Escapement.\n\nShow representative movement operation where mechanically meaningful.\n\nThe balance wheel may oscillate and connected gears may rotate.\n\nDo not imply that disconnected, unsupported components are operating as an intact movement.\n\nCreate a dedicated rear exploded-view reference from the actual renderer because the supplied document does not contain a fully validated standalone rear view.\n\nReassembly must follow the reverse of the designed assembly paths.\n\nEvery component must return to its exact assembled transform.\n\nRequired checkpoints:\n\n- 49%: rear approach.\n- 52%: rear mechanical detail.\n- 55%: reassembly begins.\n- 58%: all components seated.\n- 59%: upright side-rest position.\n\nValidate:\n\n- No missing components.\n- No residual offsets.\n- No intersecting parts.\n- No floating screws.\n- No visible caseback gaps.\n- No misplaced seals.\n- Crown fully closed.\n\nMaintain the white technical studio throughout this phase.\n\nPHASE 07 — Chromalight illumination\n\nPDF page 9 | Scroll 59–72%\n\nRotate the reassembled watch toward a straight-on, medium-distance view.\n\nOnce the pose is established, hold the camera and watch position relatively stable.\n\nCreate a time-lapse-inspired lighting transition.\n\nThe environment gradually darkens:\n\n#F7F8FA → #101820 → #02060A\n\nAs the environment becomes darker, reveal the blue luminous material on:\n\n- Hour markers.\n- Hour hand.\n- Minute hand.\n- Applicable seconds-hand luminous insert.\n- Bezel pip.\n\nUse a restrained emissive ice-blue tone around #56CFFF.\n\nThe effect must resemble real watch luminescence, not a neon cyberpunk object.\n\nDo not illuminate:\n\n- Printed Rolex lettering.\n- Date numerals.\n- The entire ceramic bezel.\n- The bracelet.\n- The entire case outline.\n\nRequired checkpoints:\n\n- 59%: bright front-facing watch.\n- 63%: intermediate lighting reduction.\n- 67%: near-black environment with visible lume.\n- 70%: illuminated hold with moving seconds hand.\n- 72%: lighting begins returning.\n\nCreate a standalone Chromalight keyframe using the actual renderer.\n\nThe PDF reference is part of a composite storyboard and must not be treated as a finished production asset.\n\nPHASE 08 — Dry pre-dive preparation\n\nPDF page 10 | Scroll 72–80%\n\nThis phase is mandatory and must not be skipped.\n\nThe watch has not entered water at any previous point.\n\nGradually restore the lighting from the dark Chromalight scene.\n\nPull the camera backward until the entire watch and bracelet are visible.\n\nRotate the watch into a three-quarter side orientation.\n\nReveal a calm horizontal water surface below the watch.\n\nThe watch must remain entirely in air.\n\nThere must be a visible gap between the lowest bracelet point and the water surface.\n\nDo not show droplets, bubbles, splashes or submerged components.\n\nRequired checkpoints:\n\n- 72%: dry studio lighting returns.\n- 75%: wide three-quarter side view.\n- 77%: water surface becomes visible below.\n- 80%: fully dry watch suspended above water.\n\nEnvironment:\n\n- Upper air region: #DAE8F2 or a compatible soft white-blue gradient.\n- Lower water region: #0B4770.\n- Clearly defined air-water boundary.\n\nCreate the missing pre-dive frame independently.\n\nEarlier supplied images showing the watch already touching water are not acceptable substitutes.\n\nPHASE 09 — Water impact\n\nPDF page 11 | Scroll 80–87%\n\nThe watch falls downward from its dry pre-dive position.\n\nUse a side-on, aquarium-like camera composition without visible tank edges.\n\nThe watch physically crosses the water surface.\n\nGenerate:\n\n- Initial surface deformation.\n- Splash crown.\n- Water displacement.\n- Expanding ripple rings.\n- Temporary droplets.\n- Restrained bubble trail.\n- Surface reflection.\n- Refraction.\n- Underwater color attenuation.\n\nThe waterline must remain physically coherent throughout the shot.\n\nThe portion of the watch above water must render as an object in air.\n\nThe submerged portion must receive appropriate underwater optical treatment.\n\nRequired checkpoints:\n\n- 80%: watch above water.\n- 82%: first contact.\n- 84%: partial immersion.\n- 87%: complete immersion.\n\nKeep the entire watch visible.\n\nDo not crop the bracelet merely to make the watch appear larger.\n\nDo not substitute an abrupt underwater scene change for the actual surface-crossing animation.\n\nPHASE 10 — Underwater depth and performance\n\nPDF page 12 | Scroll 87–95%\n\nFollow the watch underwater using a controlled three-quarter camera angle.\n\nGradually reduce turbulence and bubble density.\n\nIntroduce dynamic caustic lighting across the watch surfaces.\n\nReveal the specification:\n\n300 m / 1,000 ft\n\nAccompany it with refined water-resistance typography.\n\nThe typography must be rendered as HTML, not embedded into a static background image.\n\nUse a cinematic representation of depth.\n\nDo not falsely imply that a short water-tank drop physically demonstrates a 300-meter pressure test.\n\nRequired checkpoints:\n\n- 87%: underwater with temporary turbulence.\n- 90%: depth-rating typography appears.\n- 93%: water becomes calmer.\n- 95%: frontal rotation begins.\n\nEnvironment:\n\n#07518A → #031B2C\n\nUse:\n\n- Moving caustics.\n- Controlled distance fog.\n- Soft volumetric-style lighting.\n- Appropriate underwater reflections and refraction.\n- Restrained particle density.\n\nPHASE 11 — Final signature\n\nPDF page 13 | Scroll 95–100%\n\nSlowly rotate the same watch into a perfectly upright, front-facing position.\n\nCenter the complete watch and bracelet.\n\nThe surrounding water becomes calm.\n\nRemove distracting bubbles.\n\nAllow subtle caustics to continue moving across the environment and watch.\n\nGradually reveal oversized, elegant SUBMARINER typography behind or beside the watch.\n\nUse smaller supporting information where appropriate.\n\nRequired checkpoints:\n\n- 95%: three-quarter underwater pose.\n- 97%: halfway rotation.\n- 99%: upright pose and title appearance.\n- 100%: complete final composition.\n\nThe final frame must remain alive after scrolling stops.\n\nThe seconds hand, subtle water movement and caustic lighting continue.\n\nDo not end on a frozen image.\n\n---\n\n13. Environment and background engineering\n\nUse PDF page 14 and the archive references on pages 17–18.\n\nBuild each environment as a procedural or rendered scene rather than relying on a static background photograph.\n\nCreate five distinct environment states.\n\nEnvironment A — White studio\n\n- White and ice-blue palette.\n- Soft studio shadows.\n- Controlled reflection cards.\n- High-quality product photography appearance.\n- No liquid.\n\nEnvironment B — Dry navy studio\n\n- Deep navy gradients.\n- Metallic highlights.\n- Subtle caustic-inspired projected patterns.\n- No actual water surface.\n- No bubbles.\n- No underwater fog.\n\nEnvironment C — White engineering studio\n\n- Pure white background.\n- Neutral lighting.\n- Clear component silhouettes.\n- Readable annotations.\n- No distracting decorative patterns.\n\nEnvironment D — Chromalight darkness\n\n- Gradual white-to-black transition.\n- Restrained rim lighting.\n- Physically plausible luminous inserts.\n- Minimal background distraction.\n\nEnvironment E — Air/water and underwater\n\n- Distinct air and water regions.\n- Realistic waterline.\n- Dynamic water normals.\n- Surface reflection.\n- Refraction.\n- Caustics.\n- Depth attenuation.\n- Controlled underwater lighting.\n\nGenerate clean background-only reference plates for every environment.\n\nStore these alongside the rendered keyframes.\n\nBackground continuity\n\nInterpolate lighting intensity, exposure, environment color and shader parameters continuously.\n\nDo not use abrupt background replacement unless explicitly justified by the storyboard.\n\nThe watch must retain coherent material behavior as the lighting environment changes.\n\n---\n\n14. Water rendering and simulation\n\nImplement water as a real rendered scene element.\n\nUse a shared world-space water surface.\n\nUse physically plausible water IOR around 1.333.\n\nImplement appropriate combinations of:\n\n- Animated surface normal maps.\n- Procedural wave displacement.\n- Reflection render targets.\n- Refraction render targets.\n- Fresnel response.\n- Depth-based color absorption.\n- Underwater fog.\n- Projected caustics.\n- Ripple propagation.\n- Splash geometry.\n- Seeded particle effects.\n\nUse deterministic simulation curves, cached simulation data or progress-driven effects where necessary.\n\nThe visitor must be able to reverse the water-entry animation without causing inconsistent particle states or unstable physics.\n\nDo not run uncontrolled physics simulations that produce different results every time the visitor scrolls.\n\nIf full fluid simulation is too expensive for real-time browser rendering, implement a carefully engineered hybrid of procedural surface displacement, mesh-based splash animation and deterministic particles.\n\nVisual credibility is more important than unnecessarily expensive simulation.\n\n---\n\n15. Typography and luxury interface design\n\nThe visual design must be minimal, restrained and exceptionally polished.\n\nAvoid generic AI-generated design patterns.\n\nDo not use:\n\n- Excessive cards.\n- Dashboard-style layouts.\n- Unnecessary gradients.\n- Random glowing borders.\n- Glassmorphism everywhere.\n- Excessive icons.\n- Oversized buttons without purpose.\n- Generic marketing copy.\n- Decorative animations that compete with the watch.\n\nTypography\n\nUse a refined high-contrast serif for campaign headings.\n\nBodoni Moda or another carefully selected luxury serif may be used as a starting point.\n\nUse a restrained sans-serif for supporting text and engineering annotations.\n\nInter is an acceptable starting point.\n\nDo not claim these fonts are Rolex's proprietary typefaces.\n\nVerify licensing and font availability.\n\nUse:\n\n- Carefully controlled tracking.\n- Balanced line heights.\n- Optical alignment.\n- Clear typographic hierarchy.\n- Responsive scaling.\n- Generous negative space.\n\nThe SUBMARINER title should feel monumental but must not obscure the watch.\n\nColor system\n\nUse the PDF palette as the starting point:\n\nStudio white:       #F7F8FA\nIce blue:           #C4DCEB\nDry navy:           #081C30\nEngineering white:  #FFFFFF\nCharcoal:           #101820\nLume black:         #02060A\nChromalight blue:   #56CFFF\nOcean blue:         #07518A\nOcean depths:       #031B2C\nDark typography:    #10283B\nIvory typography:   #F4F5F2\nGold accent:        #CBA66A\n\nTypography must adapt to the environment.\n\nEnsure readable contrast on white, blue, black and underwater backgrounds.\n\nGold is an accent color, not the default color for all text.\n\n---\n\n16. Scroll architecture and transition continuity\n\nUse a single normalized master timeline.\n\nDefine each phase through explicit start and end values.\n\nMaintain separate systems for:\n\n- Camera animation.\n- Watch root transforms.\n- Mechanical state.\n- Exploded component transforms.\n- Material parameters.\n- Lighting.\n- Environment.\n- Water effects.\n- Typography.\n- Ambient elapsed-time animation.\n\nUse quaternion interpolation for rotations.\n\nUse continuous camera paths and appropriate easing curves.\n\nAvoid:\n\n- Sudden camera jumps.\n- Gimbal lock.\n- Abrupt changes in focal length.\n- Unintended object scaling.\n- Animation state resets.\n- Visible mesh replacement.\n- Discontinuous lighting.\n\nStart with approximately 12–16 viewport heights of scroll distance, as proposed in PDF page 15.\n\nAdjust after actual browser testing.\n\nDo not force every section to occupy equal scroll distance.\n\nThe engineering and water-entry phases require sufficient time to be appreciated.\n\nThe initial entrance should be load-driven. Major product transitions should be scroll-driven. Ambient movement should be time-driven.\n\n---\n\n17. Keyframe generation and intermediate frames\n\nThe PDF contains principal visual targets, not every required animation frame.\n\nYou are responsible for generating the missing intermediate frames using the actual implemented renderer.\n\nDo not create hundreds of unrelated AI-generated images.\n\nInstead, render the persistent 3D scene at deterministic timeline positions.\n\nCapture every checkpoint listed on PDF pages 3–13.\n\nAdditionally capture:\n\n- The midpoint between adjacent checkpoints.\n- The start and end of every major camera transition.\n- Crown setting and resealing states.\n- Date-indexing states.\n- Bezel rotation states.\n- Front and rear exploded states.\n- Partial reassembly states.\n- Intermediate Chromalight states.\n- Dry pre-dive.\n- First water contact.\n- Partial immersion.\n- Full immersion.\n- Final underwater rotation.\n\nUse consistent capture resolutions:\n\n- Desktop: 1920 × 1080.\n- Mobile: 1080 × 1920.\n- Additional tablet and ultrawide captures where useful.\n\nStore a JSON manifest containing:\n\nframeId\npdfPage\nphase\nscrollProgress\ncameraPosition\ncameraQuaternion\ncameraTarget\ncameraFov\nwatchPosition\nwatchQuaternion\nmechanicalState\ncomponentTransforms\nlightingState\nenvironmentState\nwaterState\ntypographyState\ncaptureResolution\n\nIntermediate frames must be generated from the same production scene used by the website.\n\nThey are verification artifacts, not replacement animation assets.\n\n---\n\n18. Automated browser inspection\n\nCreate a browser-based visual testing system using Playwright or equivalent available tools.\n\nThe test system must:\n\n1. Start the application.\n2. Open the actual website.\n3. Wait for renderer initialization.\n4. Wait for required assets and fonts.\n5. Navigate to a precise normalized scroll position.\n6. Wait for scroll interpolation to settle.\n7. Capture the actual browser output.\n8. Record console errors.\n9. Record relevant performance measurements.\n10. Save the capture with its phase and progress identifier.\n\nCreate a development-only debug interface or test API that can:\n\n- Seek directly to any scroll percentage.\n- Pause ambient animation.\n- Set a deterministic clock.\n- Freeze water animation.\n- Inspect the current mechanical state.\n- Inspect camera transforms.\n- Toggle annotations.\n- Capture individual frames.\n- Display geometry and performance statistics.\n\nDo not expose development controls in the production interface.\n\nFreeze time and random seeds when generating comparison screenshots.\n\nThis prevents ordinary seconds-hand movement or changing water patterns from producing misleading visual regression failures.\n\n---\n\n19. Multi-agent workflow\n\nIf the environment supports subagents, divide responsibilities intelligently.\n\nSuggested specialist agents:\n\nReference analyst: PDF ingestion, requirement extraction and reference organization.\n\nIndustrial modeling engineer: exterior watch geometry, bracelet, crown, bezel and dial.\n\nMovement engineer: mechanical internals, crown setting, date indexing and exploded assembly.\n\nGraphics engineer: PBR materials, sapphire optics, lighting and shaders.\n\nAnimation engineer: scroll timeline, camera choreography and mechanical state transitions.\n\nWater engineer: waterline, refraction, splash, ripples and caustics.\n\nUI/UX designer: typography, layout, annotations and responsive composition.\n\nQA engineer: browser captures, visual comparison, regression testing and performance review.\n\nThe principal agent must coordinate all work.\n\nAll agents must use the same model hierarchy, reference manifest, material definitions and master timeline.\n\nDo not allow different agents to create incompatible watch models or disconnected animation systems.\n\nIf subagents are unavailable, perform these roles sequentially.\n\nDo not claim that independent agents reviewed the work if no such review occurred.\n\n---\n\n20. Development milestones and quality gates\n\nComplete the project in controlled milestones.\n\nGate 1 — Reference comprehension\n\nAll 18 PDF pages inspected, extracted and indexed.\n\nGate 2 — Watch geometry\n\nThe complete watch exists and matches the reference silhouette from multiple angles.\n\nGate 3 — Material realism\n\nGold, steel, ceramic, dial and sapphire materials pass macro inspection.\n\nGate 4 — Mechanical behavior\n\nTimekeeping, date changes, crown setting and bezel rotation work correctly.\n\nGate 5 — Engineering visualization\n\nFront explosion, rear explosion, annotations and reassembly are complete.\n\nGate 6 — Chromalight\n\nLighting transition and luminous materials work without premature water effects.\n\nGate 7 — Water sequence\n\nDry pre-dive, impact, partial immersion and underwater rendering are continuous.\n\nGate 8 — Final experience\n\nTypography, camera movement, environment transitions and finale are complete.\n\nGate 9 — Responsive and performance verification\n\nDesktop, tablet and mobile behavior has been tested.\n\nGate 10 — Final regression review\n\nAll previously accepted phases remain functional and visually coherent.\n\nDo not proceed through a quality gate merely because the corresponding code exists.\n\nEach gate requires execution and visual evidence.\n\n---\n\n21. Performance engineering\n\nThe website must balance cinematic quality with practical browser performance.\n\nTarget:\n\n- Approximately 60 FPS on capable desktop hardware.\n- At least 30 FPS on supported mobile hardware where feasible.\n- Responsive scroll interaction.\n- Stable frame pacing.\n- Reasonable initial loading time.\n\nMeasure actual performance instead of claiming theoretical results.\n\nUse:\n\n- Adaptive device pixel ratio.\n- Appropriate levels of detail.\n- Instanced bracelet links and repeated fasteners where practical.\n- Geometry reuse.\n- Texture compression.\n- Controlled render-target resolution.\n- Selective post-processing.\n- Efficient shadow maps.\n- Frustum culling.\n- Resource disposal.\n- Lazy loading of noncritical assets.\n- Capped particle counts.\n- Shader optimization.\n\nAvoid unnecessarily high polygon counts on invisible internal surfaces.\n\nPreserve macro-detail quality where the camera actually approaches the watch.\n\nCreate quality presets that reduce expensive rendering features without destroying the product's identity.\n\nTest on available desktop and mobile hardware or clearly identify when measurements come from emulation.\n\n---\n\n22. Responsive design and accessibility\n\nThe website must work on:\n\n- Desktop.\n- Laptop.\n- Tablet.\n- Mobile.\n- Portrait and landscape orientations.\n\nDo not simply shrink the desktop composition to fit mobile.\n\nCreate responsive camera framing, text placement and exploded-view spacing.\n\nFor mobile:\n\n- Preserve the watch silhouette.\n- Avoid cropped critical components.\n- Reposition labels.\n- Maintain readable text.\n- Reduce unnecessary effects.\n- Preserve the complete narrative.\n\nImplement:\n\n- Keyboard-accessible navigation.\n- Readable semantic HTML.\n- Appropriate contrast.\n- Reduced-motion support.\n- A meaningful fallback if WebGL is unavailable.\n- Accessible descriptions for important product information.\n\nReduced-motion mode should provide stable chapter poses and readable content without requiring the full pinned scroll animation.\n\n---\n\n23. Final integration and regression testing\n\nAfter completing all individual phases, review the entire experience again.\n\nTest:\n\n- Initial page load.\n- Slow scrolling.\n- Fast scrolling.\n- Reverse scrolling.\n- Random timeline seeking.\n- Repeated crown demonstrations.\n- Repeated date changes.\n- Repeated explosion and reassembly.\n- Repeated water entry and reversal.\n- Reloading midway through the experience.\n- Browser resizing.\n- Mobile orientation changes.\n- Touch scrolling.\n- Keyboard scrolling.\n- Reduced-motion mode.\n- Slow rendering conditions.\n- Asset loading failures.\n- WebGL context loss where practical.\n\nCapture the website at every 10% interval and every specific checkpoint listed in the PDF.\n\nInspect complete transitions using motion recordings, not screenshots alone.\n\nA sequence can look correct at its endpoints while containing broken intermediate motion.\n\nVerify that the watch does not teleport, deform unexpectedly, change identity or lose components.\n\n---\n\n24. Final project deliverables\n\nDeliver:\n\n1. Complete working website source code.\n2. Reproducible dependency configuration.\n3. Production build.\n4. Development and launch instructions.\n5. Organized 3D geometry and materials.\n6. Custom shaders.\n7. Scroll timeline implementation.\n8. Mechanical state implementation.\n9. Reference manifest.\n10. Complete rendered keyframe collection.\n11. Intermediate-frame collection.\n12. Clean environment reference plates.\n13. Side-by-side visual comparison reports.\n14. Motion recordings where available.\n15. Browser testing scripts.\n16. Performance measurements.\n17. Asset provenance and licensing information.\n18. Known fidelity limitations.\n19. Final acceptance report.\n\nCreate documentation explaining how to run, inspect, modify and extend the project.\n\nDo not provide only a screenshot, design mockup, technical plan or unfinished prototype.\n\nThe primary deliverable is the functioning website.\n\n---\n\n25. Completion criteria\n\nThe project is complete only when:\n\n- All 18 PDF pages have been inspected.\n- All canonical animation phases have been implemented.\n- One persistent 3D watch is used throughout.\n- The watch visually resembles the specified Submariner.\n- Exterior materials are convincing.\n- The date demonstration works.\n- Crown and time-setting animations work.\n- The bezel rotates independently.\n- Front and rear exploded views work.\n- Reassembly restores the correct geometry.\n- Chromalight appears naturally.\n- The watch remains dry before the dive.\n- The water-entry animation actually crosses a visible water surface.\n- Underwater refraction, ripples and caustics are implemented.\n- The depth-rating information appears appropriately.\n- The final upright Submariner reveal works.\n- Ambient motion continues when scrolling stops.\n- Reverse scrolling works.\n- Browser testing has been performed.\n- Visual comparisons have been completed.\n- Critical defects have been resolved or explicitly documented.\n\nDo not describe unverified results as completed.\n\nDo not conceal missing assets, inaccessible tools, failed tests, approximate geometry or performance limitations.\n\nIf a feature cannot be implemented exactly, identify the limitation and implement the closest technically credible solution.\n\n---\n\n26. Final execution directive\n\nBegin by opening and inspecting Submariner_Animation_Production_Brief.pdf.\n\nDo not begin with a generic landing page template.\n\nDo not skip reference extraction.\n\nDo not stop after creating a project plan.\n\nProceed through research, implementation, execution, visual comparison, refinement and regression testing.\n\nUse the PDF throughout the entire development lifecycle, not merely during initial planning.\n\nEvery major implementation decision must be traceable to a reference, a verified technical requirement or a documented creative decision.\n\nEvery significant visual change must be reviewed against actual rendered browser output.\n\nContinue improving the website until the defined acceptance criteria are met or genuine limitations have been documented.\n\nThe final experience must communicate the craftsmanship, mechanical complexity, optical precision and underwater identity of the Submariner through one coherent, cinematic and technically sophisticated interactive website.\n\nBuild it. Run it. Inspect it. Compare it. Correct it. Verify it. Repeat.\n",
+          "artifactHash": "65335c3e6c36ea8cfe0b990669e6cbcf7ee79a337290a2690dc50565bf7e4a24",
+          "browserVerified": true,
+          "source": "https://github.com/greninja-op/Benchmarks/blob/54e665670f2db86716bd0d2a1820445bbdb2370b/rolex%20submariner/Astra%206.3%20Medium/qa/reports/acceptance.md",
+          "notes": "Iterative run started December 15 and published December 16, 2026 (IST). The original hero is preserved separately. Seven timeline tests passed. Chromium verified 87 desktop, 87 mobile, 11 tablet and 11 ultrawide frames. Software rendering averaged 1.02 desktop and 2.75 mobile-emulation fps during concurrent checks. Hardware frame rates remain unverified. The checksum covers the production JavaScript bundle. Provider usage, cost, generation time and invocation counters were unavailable. Artifact estimates give 9.4–9.5k prompt tokens and 26.1–26.3k tokens in the final authored files. Observed wall-clock time from reference extraction was about 6 minutes to the first desktop capture report and 8 hours 12 minutes to the production browser check, including pauses and QA.",
+          "estimates": {
+            "kind": "artifact and timestamp estimates",
+            "tokens": {
+              "prompt": {
+                "min": 9427,
+                "max": 9524
+              },
+              "finalAuthoredFiles": {
+                "min": 26141,
+                "max": 26338
+              },
+              "method": "Tokenized the archived prompt and final src/, scripts/, tests/, index.html, README.md and docs/provenance.md with o200k_base and cl100k_base. These counts cover only the named artifacts. Provider requests, hidden reasoning, tool results, retries and subagent exchanges are outside the measurement."
+            },
+            "timeline": {
+              "referenceExtractionAt": "2026-12-15T21:02:33+05:30",
+              "initialDesktopCaptureReportAt": "2026-12-15T21:08:39+05:30",
+              "productionBrowserCheckAt": "2026-12-16T05:14:22+05:30",
+              "observedToInitialCaptureMs": 366000,
+              "observedToProductionCheckMs": 29509000,
+              "method": "Intervals between workspace file timestamps for references/pdf/1.txt, qa/reports/desktop-initial.json and qa/reports/production.json. The intervals include non-generation work and any pauses."
+            },
+            "unavailable": [
+              "provider input tokens",
+              "provider output tokens",
+              "cached tokens",
+              "reasoning tokens",
+              "active generation time",
+              "time to first token",
+              "provider attempts",
+              "provider tool-call count",
+              "actual cost"
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "__normalized": true,
+        "status": "ungraded",
+        "scores": {},
+        "usage": null,
+        "usageSource": "none",
+        "usageSemantics": "none",
+        "usageCaveat": "",
+        "totalSource": null,
+        "elapsedMs": null,
+        "elapsedSource": null,
+        "attempts": null,
+        "toolCalls": null,
+        "ttftMs": null,
+        "cost": null,
+        "apiId": "gpt-6.3-astra",
+        "harness": "Codex (ChatGPT Work)",
+        "effort": "medium",
+        "promptRevision": "sha256:7aa8a4bcae87cabd4c2ab32f6720f1f9d4d13200d9707db5dfbd101cf1f94e2a",
+        "rubricRevision": "",
+        "artifactHash": "65335c3e6c36ea8cfe0b990669e6cbcf7ee79a337290a2690dc50565bf7e4a24",
+        "source": "https://github.com/greninja-op/Benchmarks/blob/54e665670f2db86716bd0d2a1820445bbdb2370b/rolex%20submariner/Astra%206.3%20Medium/qa/reports/acceptance.md",
+        "notes": "Iterative run started December 15 and published December 16, 2026 (IST). The original hero is preserved separately. Seven timeline tests passed. Chromium verified 87 desktop, 87 mobile, 11 tablet and 11 ultrawide frames. Software rendering averaged 1.02 desktop and 2.75 mobile-emulation fps during concurrent checks. Hardware frame rates remain unverified. The checksum covers the production JavaScript bundle. Provider usage, cost, generation time and invocation counters were unavailable. Artifact estimates give 9.4–9.5k prompt tokens and 26.1–26.3k tokens in the final authored files. Observed wall-clock time from reference extraction was about 6 minutes to the first desktop capture report and 8 hours 12 minutes to the production browser check, including pauses and QA.",
+        "date": "2026-12-15",
+        "promptText": "PROJECT SUBMARINER\n\nAutonomous Creative Engineering, Photorealistic 3D Development & Continuous Visual Verification\n\n---\n\n1. Role and professional responsibilities\n\nAct simultaneously as a:\n\n- Principal Creative Technologist\n- Senior Three.js and WebGL Graphics Engineer\n- Senior 3D Industrial Modeling Engineer\n- Mechanical Watch Visualization Specialist\n- Senior GLSL Shader Engineer\n- Luxury Product UI/UX Designer\n- Cinematic Animation Director\n- Frontend Performance Engineer\n- Visual Quality Assurance Engineer\n- Automated Browser Testing Engineer\n- Senior Software Architect\n\nYour objective is to design, implement, test, refine and deliver an exceptionally polished, photorealistic, interactive, scroll-driven product showcase website for the Rolex Submariner Date 126613LB.\n\nThe website must achieve the visual sophistication of a premium luxury product campaign combined with the technical precision of a professional industrial product visualization.\n\nDo not create a generic landing page, a basic 3D mockup, an image carousel, a conventional product catalogue or an AI-generated-looking website.\n\nThe experience must feel like a professionally directed, continuously rendered product film that the visitor controls through scrolling.\n\n---\n\n2. Mandatory primary reference document\n\nThe attached document is:\n\nSubmariner_Animation_Production_Brief.pdf\n\nIt contains 18 pages of creative direction, visual references, animation instructions, technical specifications, background treatments, mechanical requirements and acceptance criteria.\n\nTreat this PDF as the primary project specification.\n\nReading and visually inspecting this document is a mandatory prerequisite to implementation.\n\n2.1 PDF ingestion protocol\n\nBefore writing production code:\n\n1. Locate and open the attached PDF.\n2. Verify that all 18 pages are accessible.\n3. Extract the complete textual content of every page.\n4. Render every page into a high-resolution image.\n5. Visually inspect every rendered page.\n6. Extract embedded reference images at their highest available resolution.\n7. Identify the individual watch photographs, macro references, exploded-view illustrations, environment references and storyboard panels.\n8. Separate individual keyframes from composite storyboards.\n9. Record the relationship between each image and its corresponding animation phase.\n10. Create a structured requirement manifest covering the entire document.\n\nDo not rely exclusively on PDF text extraction. The embedded images communicate essential visual information that cannot be recovered from the text alone.\n\nDo not inspect only the first few pages or the storyboard and assume the remaining requirements.\n\nIf the PDF cannot be accessed, rendered or visually inspected, resolve that limitation using available PDF-processing tools before proceeding. Do not silently substitute your own interpretation.\n\n2.2 Reference organization\n\nCreate an internal reference directory similar to:\n\nreferences/\n  pdf/\n  rendered-pages/\n  extracted-images/\n  storyboard/\n  keyframes/\n  environments/\n  mechanical-details/\n  reference-manifest.json\n\nCreate a manifest identifying:\n\n- PDF page number.\n- Reference image identifier.\n- Animation phase.\n- Scroll percentage.\n- Camera position and orientation.\n- Watch position and orientation.\n- Expected geometry.\n- Expected material appearance.\n- Background and lighting conditions.\n- Mechanical state.\n- Expected typography.\n- Known inaccuracies in the supplied image.\n- Missing intermediate frames.\n- Applicable acceptance criteria.\n\nKeep reference assets separate from production assets.\n\nThe supplied images are visual targets. They must not be used as a substitute for the actual interactive 3D watch.\n\n---\n\n3. Mandatory page-by-page reference map\n\nUse the following page map throughout implementation and review.\n\nPDF page| Required subject\n1| Project mandate and opening visual direction\n2| Complete storyboard and canonical animation order\n3| Opening animation, 0–10%\n4| Date and sapphire optics, 10–18%\n5| Crown and time adjustment, 18–30%\n6| Rotating bezel and engineering transition, 30–36%\n7| Front exploded view, 36–49%\n8| Rear exploded view and reassembly, 49–59%\n9| Chromalight illumination, 59–72%\n10| Dry pre-dive preparation, 72–80%\n11| Water impact and immersion, 80–87%\n12| Underwater depth and performance, 87–95%\n13| Final Submariner reveal, 95–100%\n14| Environment references, typography and colors\n15| Rendering architecture and motion system\n16| Implementation contract and acceptance criteria\n17| Additional product and engineering references\n18| Additional ocean and water-impact references\n\nReopen the applicable pages before implementing or modifying each phase.\n\nAfter implementing a phase, reopen those same pages and compare them against the actual browser-rendered output.\n\n3.1 Reference precedence\n\nSome earlier illustrations contain inconsistent backgrounds, cropped bracelets, premature underwater effects or approximate mechanical geometry.\n\nResolve conflicts using this priority:\n\n1. Explicit requirements in this master prompt.\n2. Canonical written instructions in PDF pages 1–16.\n3. Verified official product specifications and mechanical references.\n4. Individual visual reference images.\n5. Earlier storyboard and archive illustrations.\n6. Your own creative interpretation.\n\nDo not reproduce known mistakes merely because they appear in an image.\n\nIn particular:\n\n- The exploded view uses a white engineering environment.\n- The watch remains dry before the water-entry phase.\n- The entire bracelet must be visible in engineering, pre-dive, immersion and final reveal shots.\n- The dial remains stationary while the hands move.\n- The bezel rotates independently.\n- The crown must be sealed before immersion.\n- The generated movement illustrations are not certified manufacturing drawings.\n\n---\n\n4. Non-negotiable architectural mandate\n\nThe entire website must use one persistent 3D watch.\n\nThe same watch must transition continuously through every animation phase.\n\nDo not create separate unrelated watch models for individual scenes.\n\nDo not simulate continuity using:\n\n- Crossfading static product photographs.\n- Switching between disconnected watch renders.\n- Video backgrounds masquerading as interactive 3D.\n- Image-sequence playback as the primary animation.\n- Embedded Spline scenes.\n- Generic watch models that do not resemble the reference.\n- CSS-only approximations of the watch.\n- Flat textured planes pretending to be detailed mechanical geometry.\n\nAll major watch components must exist as individually addressable 3D objects with stable transforms, pivots, materials and animation states.\n\nThe user must be able to scroll forward, backward, slowly or rapidly without breaking the visual or mechanical continuity.\n\nThe reference images establish the visual destination. The 3D engine must generate the intermediate frames.\n\n---\n\n5. Technical stack and documentation verification\n\nUse the technical architecture specified on PDF page 15 as the starting point.\n\nRecommended production stack:\n\n- TypeScript in strict mode.\n- React.\n- Vite.\n- Three.js.\n- React Three Fiber.\n- Drei.\n- GSAP.\n- GSAP ScrollTrigger.\n- GLSL shaders.\n- WebGL2.\n- HTML and CSS for accessible typography and overlays.\n- Playwright for automated browser testing and screenshot capture.\n- Vitest or an equivalent test framework for deterministic animation logic.\n\nUse WebGPU only if it offers a measurable benefit without sacrificing compatibility or delivery quality.\n\nBefore installing dependencies:\n\n1. Research the current official documentation.\n2. Verify package compatibility.\n3. Confirm supported browser versions.\n4. Check for deprecated APIs.\n5. Select mutually compatible stable releases.\n6. Record the selected versions and reasons.\n7. Generate a reproducible dependency lockfile.\n\nConsult official documentation for Three.js, React Three Fiber, GSAP, Playwright and relevant rendering technologies.\n\nDo not select technologies merely because they are newer.\n\nPrioritize visual quality, deterministic animation, maintainability and actual browser performance.\n\n---\n\n6. Autonomous closed-loop engineering protocol\n\nThis is the most important operational requirement of the project.\n\nYou are not permitted to implement the entire website in one pass and perform only a final superficial review.\n\nEvery substantial component, shader, animation and section must pass through a repeated engineering and visual verification loop.\n\n6.1 Mandatory development cycle\n\nFor every implementation task:\n\nStep A — Reference inspection\n\n- Reopen the relevant PDF pages.\n- Inspect the associated images.\n- Identify required visual and mechanical characteristics.\n- Record the expected result.\n\nStep B — Implementation\n\n- Implement the smallest meaningful production-quality unit.\n- Integrate it with the existing persistent watch model.\n- Preserve previously validated functionality.\n\nStep C — Execution\n\n- Launch or refresh the actual website.\n- Confirm that the development server is operational.\n- Inspect browser console errors.\n- Wait for assets, shaders and fonts to load.\n\nStep D — Capture\n\n- Navigate to the relevant scroll checkpoints.\n- Capture actual browser screenshots.\n- Capture close-ups of the affected components.\n- Capture intermediate frames.\n- Record short motion sequences where necessary.\n\nStep E — Visual comparison\n\nCompare the actual browser captures with the corresponding PDF reference images.\n\nInspect:\n\n- Watch silhouette.\n- Camera perspective.\n- Object proportions.\n- Geometry.\n- Material appearance.\n- Lighting.\n- Color accuracy.\n- Reflections.\n- Refraction.\n- Shadows.\n- Typography.\n- Mechanical state.\n- Component placement.\n- Background continuity.\n- Animation smoothness.\n\nStep F — Diagnosis\n\nIdentify every meaningful discrepancy.\n\nDo not write vague assessments such as “looks good” or “needs improvement.”\n\nRecord specific defects, their probable causes and the changes required.\n\nStep G — Correction\n\nModify the actual implementation to resolve the identified issues.\n\nStep H — Re-execution\n\nRun the website again and capture new screenshots under identical conditions.\n\nStep I — Regression verification\n\nVerify that the correction has not degraded previously accepted sections.\n\nStep J — Acceptance\n\nProceed only when the current implementation meets the applicable quality gate or when an unavoidable limitation has been documented with evidence.\n\n6.2 Continuous improvement requirements\n\nRepeat this process as often as necessary.\n\nFor significant visual sections, perform at least two meaningful inspection passes: the initial comparison and the post-refinement verification.\n\nDo not perform artificial iterations that make no meaningful changes.\n\nDo not continue indefinitely when a limitation cannot reasonably be resolved. Document the blocker, attempted solutions, impact and best available workaround.\n\nNever claim that a section has passed visual review without actually inspecting its rendered output.\n\n---\n\n7. Visual QA and evidence management\n\nCreate a persistent quality assurance directory.\n\nqa/\n  reference-comparisons/\n  screenshots/\n    desktop/\n    tablet/\n    mobile/\n  intermediate-frames/\n  motion-recordings/\n  regression-baselines/\n  performance/\n  reports/\n\nFor every major phase, produce:\n\n- Original reference image.\n- Initial implementation screenshot.\n- Refined implementation screenshot.\n- Side-by-side comparison.\n- Identified discrepancies.\n- Corrections performed.\n- Final verification status.\n\nUse filenames that identify the phase, scroll position and revision.\n\nExample:\n\nphase-04-crown-p026-v001.png\nphase-04-crown-p026-v002.png\nphase-04-crown-p026-final.png\n\n7.1 Visual scoring rubric\n\nEvaluate each major phase using the following proposed 100-point rubric:\n\nCategory| Weight\nGeometry and hardware accuracy| 20\nMaterials and surface realism| 20\nCamera and composition| 15\nLighting and environment| 15\nMotion and continuity| 15\nMechanical correctness| 10\nTypography and presentation| 5\n\nTarget at least 90/100 for each phase.\n\nThese scores are internal evaluation estimates, not objective proof of photorealism.\n\nCritical defects override numerical scores.\n\nA section automatically fails if it contains:\n\n- Incorrect watch identity.\n- Missing major hardware.\n- Broken geometry.\n- Impossible mechanical behavior.\n- Premature water immersion.\n- Incorrect explosion or reassembly.\n- Unreadable essential information.\n- Broken scroll transitions.\n- Significant rendering artifacts.\n- Cropped components where full visibility is required.\n\nUse image comparison algorithms, perceptual similarity metrics or pixel-difference tools where useful.\n\nHowever, do not optimize blindly for pixel similarity. Reference images can contain incorrect geometry or differ from the intended camera perspective.\n\nHuman-style visual inspection and mechanical correctness remain mandatory.\n\n---\n\n8. Hardware research and mechanical accuracy\n\nThe product is the blue-dial, yellow Rolesor Rolex Submariner Date, reference 126613LB.\n\nUse the original product image and PDF pages 1, 16 and 17 as primary identity references.\n\nResearch official Rolex product photography, official specifications, movement descriptions and credible watchmaking technical references.\n\nVerify:\n\n- 41 mm case diameter.\n- Oystersteel and yellow gold construction.\n- Blue Cerachrom bezel.\n- Blue sunray-finish dial.\n- Sapphire crystal.\n- Cyclops date magnification.\n- Triplock screw-down crown.\n- Oyster bracelet.\n- Oysterlock clasp.\n- Glidelock extension system.\n- Chromalight display.\n- Calibre 3235 automatic movement.\n- Approximately 70-hour power reserve.\n- 300-meter water-resistance rating.\n\nWhere exact mechanical dimensions or internal geometry are unavailable, use carefully researched approximations and document them.\n\nDo not invent technical specifications or claim that approximated movement geometry is an authentic manufacturer CAD model.\n\nDo not introduce batteries, electronic displays, circuit boards or unrelated electronic components.\n\n---\n\n9. Production-quality 3D modeling\n\nBuild the watch as a detailed, modular mechanical assembly.\n\n9.1 Required exterior geometry\n\nModel:\n\n- Oyster case.\n- Curved lugs.\n- Crown guards.\n- Screw-down caseback.\n- Bezel carrier.\n- Knurled gold bezel edge.\n- Ceramic bezel insert.\n- Engraved bezel graduations.\n- Luminous bezel pip.\n- Sapphire crystal.\n- Cyclops magnifying lens.\n- Blue sunray dial.\n- Applied gold hour markers.\n- Luminous marker inserts.\n- Mercedes-style hour hand.\n- Minute hand.\n- Seconds hand.\n- Central hand stack.\n- Date aperture.\n- Date disc.\n- Gold winding crown.\n- Crown emblem.\n- Crown tube.\n- Winding stem.\n- Sealing elements.\n- Individual Oyster bracelet links.\n- End links.\n- Bracelet screws or pins.\n- Folding clasp and relevant extension mechanism.\n\nAvoid primitive cylinders and boxes without realistic edge treatments.\n\nUse appropriate bevels, fillets, curves, machining details and surface transitions.\n\nThe silhouette must remain accurate from front, rear, side, three-quarter and macro perspectives.\n\n9.2 Internal movement\n\nBuild a visually credible mechanical movement with independently addressable components.\n\nInclude:\n\n- Mainplate.\n- Movement bridges.\n- Automatic winding rotor.\n- Mainspring barrel.\n- Gear train.\n- Balance wheel.\n- Hairspring.\n- Escapement.\n- Calendar mechanism.\n- Date disc.\n- Winding and setting components.\n- Relevant jewels.\n- Screws.\n- Gaskets and retaining components.\n\nUse verified technical geometry if legitimately available.\n\nOtherwise create a representative movement and clearly identify approximations in the project documentation.\n\nDo not hide a generic movement behind decorative gears and claim engineering accuracy.\n\n9.3 Scene hierarchy\n\nUse a structured scene graph.\n\nWatchRoot\n  CaseAssembly\n    Case\n    Lugs\n    CrownGuards\n    Caseback\n    CaseGasket\n\n  BezelAssembly\n    BezelCarrier\n    BezelInsert\n    BezelGraduations\n    LuminousPip\n\n  CrystalAssembly\n    SapphireCrystal\n    CyclopsLens\n\n  DialAssembly\n    Dial\n    HourMarkers\n    HourHand\n    MinuteHand\n    SecondsHand\n    DateDisc\n\n  CrownAssembly\n    Crown\n    Stem\n    Tube\n    Seals\n\n  MovementAssembly\n    Mainplate\n    Bridges\n    Barrel\n    GearTrain\n    Balance\n    Escapement\n    Calendar\n    Rotor\n    Jewels\n    Fasteners\n\n  BraceletAssembly\n    EndLinks\n    BraceletLinks\n    Clasp\n\nMaintain a transform manifest for every relevant component.\n\nStore:\n\n- Assembled local position.\n- Assembled local rotation.\n- Scale.\n- Local animation axis.\n- Pivot.\n- Exploded offset.\n- Assembly sequence.\n- Mechanical dependencies.\n- Material assignment.\n\nDo not hardcode unrelated global coordinates for components that should move relative to the watch.\n\n---\n\n10. Material engineering and photorealism\n\nThe watch must look like a real luxury mechanical product, not polished plastic.\n\n10.1 Steel\n\nImplement physically based metallic shading with:\n\n- Brushed anisotropic reflections.\n- Fine directional surface texture.\n- Polished case edges.\n- Realistic roughness variation.\n- Controlled environment reflections.\n- Subtle machining details.\n\n10.2 Yellow gold\n\nGold must exhibit realistic metallic reflections and a refined warm appearance.\n\nAvoid:\n\n- Flat yellow materials.\n- Excessive orange saturation.\n- Unnaturally glowing gold.\n- Plastic-like highlights.\n\nDifferentiate polished center bracelet links from brushed or differently finished surfaces.\n\n10.3 Blue ceramic bezel\n\nCreate a glossy, deep-blue ceramic material with:\n\n- Crisp reflective highlights.\n- Accurate gold-filled graduations.\n- Distinctive machined edge geometry.\n- Appropriate roughness.\n- No artificial emissive glow.\n\n10.4 Sunray dial\n\nCreate a radial sunburst material that responds naturally to changing light and camera direction.\n\nUse anisotropic shading or a custom radial shader where necessary.\n\nThe dial must change appearance because of lighting and viewing angle, not because of arbitrary color cycling.\n\n10.5 Sapphire and Cyclops lens\n\nUse physically plausible transparent geometry and optical behavior.\n\nAccount for:\n\n- Sapphire refractive index approximately 1.76.\n- Crystal thickness.\n- Fresnel reflections.\n- Curved Cyclops geometry.\n- Date magnification.\n- Edge distortion.\n- Transmission.\n- Controlled internal reflections.\n\nThe date must appear magnified through the actual lens implementation.\n\nDo not simply enlarge the date texture independently of the optical geometry and call it refraction.\n\nVerify that the date remains legible from the intended viewing angles.\n\n---\n\n11. Persistent mechanical animation system\n\nThe watch must remain alive throughout the experience.\n\nCreate explicit mechanical states:\n\nNORMAL_TIMEKEEPING\nDATE_SETTING\nCROWN_UNSCREWING\nTIME_SETTING\nCROWN_RESEALING\nBEZEL_ADJUSTMENT\nEXPLODED_INSPECTION\nREASSEMBLY\nLUME_DISPLAY\nPRE_DIVE\nWATER_ENTRY\nUNDERWATER\nFINALE\n\nNormal timekeeping\n\nThe seconds hand must move continuously, including when scrolling stops.\n\nFor a movement operating at 28,800 vibrations per hour, reproduce the characteristic eight-step-per-second seconds-hand motion or a visually convincing equivalent.\n\nThe minute and hour hands must advance according to their proper relationships.\n\nThe dial itself remains stationary.\n\nDate demonstration\n\nThe date disc must physically index behind the dial.\n\nDemonstrate the date changing from 28 to 29 to 30.\n\nDo not morph numerals.\n\nDo not continuously cycle the date during ordinary timekeeping.\n\nTreat the rapid date changes as a staged product demonstration.\n\nTime-setting demonstration\n\nWhen the crown is pulled to the time-setting position:\n\n- Stop the seconds hand.\n- Rotate the crown around its actual local axis.\n- Move the minute hand in response.\n- Move the hour hand according to the correct gearing relationship.\n- Preserve the relationship between the crown and the hands.\n- Resume normal timekeeping after resealing.\n\nDo not independently spin all three hands.\n\nMechanical continuity\n\nMaintain a separate elapsed-time clock and scroll-controlled demonstration state.\n\nEnsure deterministic behavior when seeking backward or forward through mechanical demonstrations.\n\nDo not allow a previous animation state to leak into an unrelated phase.\n\n---\n\n12. Complete animation timeline\n\nUse PDF pages 3–13 as the canonical timeline.\n\nImplement a normalized scroll progress value from 0 to 1.\n\nAll major camera, geometry, material and environmental transitions must derive from this master timeline.\n\nPHASE 01 — Arrival in the studio\n\nPDF page 3 | Scroll 0–10%\n\nOpening environment:\n\n- Dry white studio.\n- Ice-blue tonal gradients.\n- Premium softbox lighting.\n- Restrained caustic-inspired reflections.\n- No actual water.\n\nOn initial website load:\n\n1. The watch begins slightly below the viewport.\n2. It rises smoothly into the hero composition.\n3. Its crown is prominently centered.\n4. The watch appears horizontally oriented.\n5. The camera views the watch from approximately 60–70 degrees away from front-on.\n6. A portion of the bracelet extends beyond the primary composition.\n7. The sapphire crystal and gold crown receive refined highlights.\n8. SUBMARINER typography appears smoothly.\n9. The seconds hand continues moving.\n\nThe entrance animation should take approximately 1.2–1.6 seconds.\n\nDo not replay it unexpectedly when the visitor returns to the top.\n\nRequired checkpoints:\n\n- 0%: initial position.\n- 3%: intermediate entrance.\n- 6%: settled hero.\n- 10%: orbit toward the dial begins.\n\nGenerate the missing intermediate frames using the actual 3D renderer.\n\nPHASE 02 — Date and sapphire optics\n\nPDF page 4 | Scroll 10–18%\n\nContinuously orbit the same watch toward a front-facing position.\n\nMove the camera closer to the date window at three o’clock.\n\nThe Cyclops lens becomes the main subject.\n\nUse realistic optical distortion and magnification.\n\nThe date changes through a controlled demonstration.\n\nRequired checkpoints:\n\n- 10%: full dial.\n- 12%: date becomes the primary focus.\n- 14%: date transitions from 28 to 29.\n- 16%: date transitions from 29 to 30.\n- 18%: camera prepares to move toward the crown.\n\nEnvironment:\n\n- Dry blue studio.\n- Base color #102B46.\n- Controlled sapphire highlights.\n- No water surface, bubbles or underwater rays.\n\nPHASE 03 — Crown and time adjustment\n\nPDF page 5 | Scroll 18–30%\n\nOrbit toward the crown side without losing visibility of the watch hands.\n\nDemonstrate the crown's mechanical operation.\n\nRequired sequence:\n\n1. Crown begins fully sealed.\n2. Crown rotates and unscrews.\n3. Crown moves outward along its local axis.\n4. Crown reaches the time-setting position.\n5. Seconds hand stops.\n6. Crown rotates to adjust the minute and hour hands.\n7. Crown returns inward.\n8. Crown screws down and seals.\n9. Normal timekeeping resumes.\n\nRequired checkpoints:\n\n- 18%: sealed crown.\n- 21%: unscrewed.\n- 23%: pulled to setting position.\n- 26%: crown rotation and linked hand adjustment.\n- 28%: crown pushed inward and resealed.\n- 30%: normal timekeeping.\n\nEnvironment:\n\n- Dry navy #081C30.\n- Crisp gold rim lighting.\n- Controlled steel reflections.\n\nDo not use glowing directional arrows from the reference image as part of the watch.\n\nAnimate the actual geometry.\n\nPHASE 04 — Ceramic bezel\n\nPDF page 6 | Scroll 30–36%\n\nMove the camera upward and toward the blue ceramic bezel.\n\nDemonstrate its unidirectional rotation.\n\nThe bezel must rotate independently of the dial, case and crystal.\n\nUse discrete mechanical increments rather than an arbitrary free-spinning ring.\n\nRequired checkpoints:\n\n- 30%: bezel macro.\n- 32%: counterclockwise rotation.\n- 34%: camera begins widening.\n- 36%: complete watch reaches its upright side-rest position.\n\nTransition the environment from navy studio lighting to neutral white #F7F8FA.\n\nThe transition must be gradual and cinematic.\n\nPHASE 05 — Front exploded view\n\nPDF page 7 | Scroll 36–49%\n\nThis is one of the primary visual centerpieces.\n\nPosition the watch vertically, viewed from a three-quarter side perspective.\n\nKeep the complete bracelet visible.\n\nUse a pure white engineering environment.\n\nAs scrolling progresses, separate the watch into its principal mechanical layers.\n\nSeparate:\n\n- Sapphire crystal.\n- Bezel components.\n- Hands.\n- Dial.\n- Date disc.\n- Calendar assembly.\n- Movement components.\n- Relevant seals and retainers.\n\nEach component must move along a mechanically sensible axis.\n\nDo not scatter components randomly.\n\nUse controlled spacing, stable orientation and a clean visual hierarchy.\n\nAdd projected HTML annotations identifying the major components.\n\nLabels must:\n\n- Follow their 3D anchors.\n- Remain readable.\n- Avoid collisions.\n- Avoid covering important geometry.\n- Appear in a staggered sequence.\n- Retract naturally when no longer relevant.\n\nRequired checkpoints:\n\n- 36%: fully assembled side-rest position.\n- 39%: crystal and bezel separation.\n- 42%: hands, dial and calendar separation.\n- 46%: full front explosion.\n- 49%: camera begins orbiting toward the rear.\n\nEnvironment:\n\n- Pure white #FFFFFF.\n- Neutral shadows.\n- Dark navy labels.\n- No underwater effects.\n\nPHASE 06 — Rear explosion and reassembly\n\nPDF page 8 | Scroll 49–59%\n\nContinue the camera orbit around the same separated watch.\n\nReveal the rear mechanical architecture.\n\nExpose:\n\n- Caseback.\n- Caseback gasket.\n- Automatic winding rotor.\n- Movement bridges.\n- Mainspring barrel.\n- Gear train.\n- Balance wheel.\n- Escapement.\n\nShow representative movement operation where mechanically meaningful.\n\nThe balance wheel may oscillate and connected gears may rotate.\n\nDo not imply that disconnected, unsupported components are operating as an intact movement.\n\nCreate a dedicated rear exploded-view reference from the actual renderer because the supplied document does not contain a fully validated standalone rear view.\n\nReassembly must follow the reverse of the designed assembly paths.\n\nEvery component must return to its exact assembled transform.\n\nRequired checkpoints:\n\n- 49%: rear approach.\n- 52%: rear mechanical detail.\n- 55%: reassembly begins.\n- 58%: all components seated.\n- 59%: upright side-rest position.\n\nValidate:\n\n- No missing components.\n- No residual offsets.\n- No intersecting parts.\n- No floating screws.\n- No visible caseback gaps.\n- No misplaced seals.\n- Crown fully closed.\n\nMaintain the white technical studio throughout this phase.\n\nPHASE 07 — Chromalight illumination\n\nPDF page 9 | Scroll 59–72%\n\nRotate the reassembled watch toward a straight-on, medium-distance view.\n\nOnce the pose is established, hold the camera and watch position relatively stable.\n\nCreate a time-lapse-inspired lighting transition.\n\nThe environment gradually darkens:\n\n#F7F8FA → #101820 → #02060A\n\nAs the environment becomes darker, reveal the blue luminous material on:\n\n- Hour markers.\n- Hour hand.\n- Minute hand.\n- Applicable seconds-hand luminous insert.\n- Bezel pip.\n\nUse a restrained emissive ice-blue tone around #56CFFF.\n\nThe effect must resemble real watch luminescence, not a neon cyberpunk object.\n\nDo not illuminate:\n\n- Printed Rolex lettering.\n- Date numerals.\n- The entire ceramic bezel.\n- The bracelet.\n- The entire case outline.\n\nRequired checkpoints:\n\n- 59%: bright front-facing watch.\n- 63%: intermediate lighting reduction.\n- 67%: near-black environment with visible lume.\n- 70%: illuminated hold with moving seconds hand.\n- 72%: lighting begins returning.\n\nCreate a standalone Chromalight keyframe using the actual renderer.\n\nThe PDF reference is part of a composite storyboard and must not be treated as a finished production asset.\n\nPHASE 08 — Dry pre-dive preparation\n\nPDF page 10 | Scroll 72–80%\n\nThis phase is mandatory and must not be skipped.\n\nThe watch has not entered water at any previous point.\n\nGradually restore the lighting from the dark Chromalight scene.\n\nPull the camera backward until the entire watch and bracelet are visible.\n\nRotate the watch into a three-quarter side orientation.\n\nReveal a calm horizontal water surface below the watch.\n\nThe watch must remain entirely in air.\n\nThere must be a visible gap between the lowest bracelet point and the water surface.\n\nDo not show droplets, bubbles, splashes or submerged components.\n\nRequired checkpoints:\n\n- 72%: dry studio lighting returns.\n- 75%: wide three-quarter side view.\n- 77%: water surface becomes visible below.\n- 80%: fully dry watch suspended above water.\n\nEnvironment:\n\n- Upper air region: #DAE8F2 or a compatible soft white-blue gradient.\n- Lower water region: #0B4770.\n- Clearly defined air-water boundary.\n\nCreate the missing pre-dive frame independently.\n\nEarlier supplied images showing the watch already touching water are not acceptable substitutes.\n\nPHASE 09 — Water impact\n\nPDF page 11 | Scroll 80–87%\n\nThe watch falls downward from its dry pre-dive position.\n\nUse a side-on, aquarium-like camera composition without visible tank edges.\n\nThe watch physically crosses the water surface.\n\nGenerate:\n\n- Initial surface deformation.\n- Splash crown.\n- Water displacement.\n- Expanding ripple rings.\n- Temporary droplets.\n- Restrained bubble trail.\n- Surface reflection.\n- Refraction.\n- Underwater color attenuation.\n\nThe waterline must remain physically coherent throughout the shot.\n\nThe portion of the watch above water must render as an object in air.\n\nThe submerged portion must receive appropriate underwater optical treatment.\n\nRequired checkpoints:\n\n- 80%: watch above water.\n- 82%: first contact.\n- 84%: partial immersion.\n- 87%: complete immersion.\n\nKeep the entire watch visible.\n\nDo not crop the bracelet merely to make the watch appear larger.\n\nDo not substitute an abrupt underwater scene change for the actual surface-crossing animation.\n\nPHASE 10 — Underwater depth and performance\n\nPDF page 12 | Scroll 87–95%\n\nFollow the watch underwater using a controlled three-quarter camera angle.\n\nGradually reduce turbulence and bubble density.\n\nIntroduce dynamic caustic lighting across the watch surfaces.\n\nReveal the specification:\n\n300 m / 1,000 ft\n\nAccompany it with refined water-resistance typography.\n\nThe typography must be rendered as HTML, not embedded into a static background image.\n\nUse a cinematic representation of depth.\n\nDo not falsely imply that a short water-tank drop physically demonstrates a 300-meter pressure test.\n\nRequired checkpoints:\n\n- 87%: underwater with temporary turbulence.\n- 90%: depth-rating typography appears.\n- 93%: water becomes calmer.\n- 95%: frontal rotation begins.\n\nEnvironment:\n\n#07518A → #031B2C\n\nUse:\n\n- Moving caustics.\n- Controlled distance fog.\n- Soft volumetric-style lighting.\n- Appropriate underwater reflections and refraction.\n- Restrained particle density.\n\nPHASE 11 — Final signature\n\nPDF page 13 | Scroll 95–100%\n\nSlowly rotate the same watch into a perfectly upright, front-facing position.\n\nCenter the complete watch and bracelet.\n\nThe surrounding water becomes calm.\n\nRemove distracting bubbles.\n\nAllow subtle caustics to continue moving across the environment and watch.\n\nGradually reveal oversized, elegant SUBMARINER typography behind or beside the watch.\n\nUse smaller supporting information where appropriate.\n\nRequired checkpoints:\n\n- 95%: three-quarter underwater pose.\n- 97%: halfway rotation.\n- 99%: upright pose and title appearance.\n- 100%: complete final composition.\n\nThe final frame must remain alive after scrolling stops.\n\nThe seconds hand, subtle water movement and caustic lighting continue.\n\nDo not end on a frozen image.\n\n---\n\n13. Environment and background engineering\n\nUse PDF page 14 and the archive references on pages 17–18.\n\nBuild each environment as a procedural or rendered scene rather than relying on a static background photograph.\n\nCreate five distinct environment states.\n\nEnvironment A — White studio\n\n- White and ice-blue palette.\n- Soft studio shadows.\n- Controlled reflection cards.\n- High-quality product photography appearance.\n- No liquid.\n\nEnvironment B — Dry navy studio\n\n- Deep navy gradients.\n- Metallic highlights.\n- Subtle caustic-inspired projected patterns.\n- No actual water surface.\n- No bubbles.\n- No underwater fog.\n\nEnvironment C — White engineering studio\n\n- Pure white background.\n- Neutral lighting.\n- Clear component silhouettes.\n- Readable annotations.\n- No distracting decorative patterns.\n\nEnvironment D — Chromalight darkness\n\n- Gradual white-to-black transition.\n- Restrained rim lighting.\n- Physically plausible luminous inserts.\n- Minimal background distraction.\n\nEnvironment E — Air/water and underwater\n\n- Distinct air and water regions.\n- Realistic waterline.\n- Dynamic water normals.\n- Surface reflection.\n- Refraction.\n- Caustics.\n- Depth attenuation.\n- Controlled underwater lighting.\n\nGenerate clean background-only reference plates for every environment.\n\nStore these alongside the rendered keyframes.\n\nBackground continuity\n\nInterpolate lighting intensity, exposure, environment color and shader parameters continuously.\n\nDo not use abrupt background replacement unless explicitly justified by the storyboard.\n\nThe watch must retain coherent material behavior as the lighting environment changes.\n\n---\n\n14. Water rendering and simulation\n\nImplement water as a real rendered scene element.\n\nUse a shared world-space water surface.\n\nUse physically plausible water IOR around 1.333.\n\nImplement appropriate combinations of:\n\n- Animated surface normal maps.\n- Procedural wave displacement.\n- Reflection render targets.\n- Refraction render targets.\n- Fresnel response.\n- Depth-based color absorption.\n- Underwater fog.\n- Projected caustics.\n- Ripple propagation.\n- Splash geometry.\n- Seeded particle effects.\n\nUse deterministic simulation curves, cached simulation data or progress-driven effects where necessary.\n\nThe visitor must be able to reverse the water-entry animation without causing inconsistent particle states or unstable physics.\n\nDo not run uncontrolled physics simulations that produce different results every time the visitor scrolls.\n\nIf full fluid simulation is too expensive for real-time browser rendering, implement a carefully engineered hybrid of procedural surface displacement, mesh-based splash animation and deterministic particles.\n\nVisual credibility is more important than unnecessarily expensive simulation.\n\n---\n\n15. Typography and luxury interface design\n\nThe visual design must be minimal, restrained and exceptionally polished.\n\nAvoid generic AI-generated design patterns.\n\nDo not use:\n\n- Excessive cards.\n- Dashboard-style layouts.\n- Unnecessary gradients.\n- Random glowing borders.\n- Glassmorphism everywhere.\n- Excessive icons.\n- Oversized buttons without purpose.\n- Generic marketing copy.\n- Decorative animations that compete with the watch.\n\nTypography\n\nUse a refined high-contrast serif for campaign headings.\n\nBodoni Moda or another carefully selected luxury serif may be used as a starting point.\n\nUse a restrained sans-serif for supporting text and engineering annotations.\n\nInter is an acceptable starting point.\n\nDo not claim these fonts are Rolex's proprietary typefaces.\n\nVerify licensing and font availability.\n\nUse:\n\n- Carefully controlled tracking.\n- Balanced line heights.\n- Optical alignment.\n- Clear typographic hierarchy.\n- Responsive scaling.\n- Generous negative space.\n\nThe SUBMARINER title should feel monumental but must not obscure the watch.\n\nColor system\n\nUse the PDF palette as the starting point:\n\nStudio white:       #F7F8FA\nIce blue:           #C4DCEB\nDry navy:           #081C30\nEngineering white:  #FFFFFF\nCharcoal:           #101820\nLume black:         #02060A\nChromalight blue:   #56CFFF\nOcean blue:         #07518A\nOcean depths:       #031B2C\nDark typography:    #10283B\nIvory typography:   #F4F5F2\nGold accent:        #CBA66A\n\nTypography must adapt to the environment.\n\nEnsure readable contrast on white, blue, black and underwater backgrounds.\n\nGold is an accent color, not the default color for all text.\n\n---\n\n16. Scroll architecture and transition continuity\n\nUse a single normalized master timeline.\n\nDefine each phase through explicit start and end values.\n\nMaintain separate systems for:\n\n- Camera animation.\n- Watch root transforms.\n- Mechanical state.\n- Exploded component transforms.\n- Material parameters.\n- Lighting.\n- Environment.\n- Water effects.\n- Typography.\n- Ambient elapsed-time animation.\n\nUse quaternion interpolation for rotations.\n\nUse continuous camera paths and appropriate easing curves.\n\nAvoid:\n\n- Sudden camera jumps.\n- Gimbal lock.\n- Abrupt changes in focal length.\n- Unintended object scaling.\n- Animation state resets.\n- Visible mesh replacement.\n- Discontinuous lighting.\n\nStart with approximately 12–16 viewport heights of scroll distance, as proposed in PDF page 15.\n\nAdjust after actual browser testing.\n\nDo not force every section to occupy equal scroll distance.\n\nThe engineering and water-entry phases require sufficient time to be appreciated.\n\nThe initial entrance should be load-driven. Major product transitions should be scroll-driven. Ambient movement should be time-driven.\n\n---\n\n17. Keyframe generation and intermediate frames\n\nThe PDF contains principal visual targets, not every required animation frame.\n\nYou are responsible for generating the missing intermediate frames using the actual implemented renderer.\n\nDo not create hundreds of unrelated AI-generated images.\n\nInstead, render the persistent 3D scene at deterministic timeline positions.\n\nCapture every checkpoint listed on PDF pages 3–13.\n\nAdditionally capture:\n\n- The midpoint between adjacent checkpoints.\n- The start and end of every major camera transition.\n- Crown setting and resealing states.\n- Date-indexing states.\n- Bezel rotation states.\n- Front and rear exploded states.\n- Partial reassembly states.\n- Intermediate Chromalight states.\n- Dry pre-dive.\n- First water contact.\n- Partial immersion.\n- Full immersion.\n- Final underwater rotation.\n\nUse consistent capture resolutions:\n\n- Desktop: 1920 × 1080.\n- Mobile: 1080 × 1920.\n- Additional tablet and ultrawide captures where useful.\n\nStore a JSON manifest containing:\n\nframeId\npdfPage\nphase\nscrollProgress\ncameraPosition\ncameraQuaternion\ncameraTarget\ncameraFov\nwatchPosition\nwatchQuaternion\nmechanicalState\ncomponentTransforms\nlightingState\nenvironmentState\nwaterState\ntypographyState\ncaptureResolution\n\nIntermediate frames must be generated from the same production scene used by the website.\n\nThey are verification artifacts, not replacement animation assets.\n\n---\n\n18. Automated browser inspection\n\nCreate a browser-based visual testing system using Playwright or equivalent available tools.\n\nThe test system must:\n\n1. Start the application.\n2. Open the actual website.\n3. Wait for renderer initialization.\n4. Wait for required assets and fonts.\n5. Navigate to a precise normalized scroll position.\n6. Wait for scroll interpolation to settle.\n7. Capture the actual browser output.\n8. Record console errors.\n9. Record relevant performance measurements.\n10. Save the capture with its phase and progress identifier.\n\nCreate a development-only debug interface or test API that can:\n\n- Seek directly to any scroll percentage.\n- Pause ambient animation.\n- Set a deterministic clock.\n- Freeze water animation.\n- Inspect the current mechanical state.\n- Inspect camera transforms.\n- Toggle annotations.\n- Capture individual frames.\n- Display geometry and performance statistics.\n\nDo not expose development controls in the production interface.\n\nFreeze time and random seeds when generating comparison screenshots.\n\nThis prevents ordinary seconds-hand movement or changing water patterns from producing misleading visual regression failures.\n\n---\n\n19. Multi-agent workflow\n\nIf the environment supports subagents, divide responsibilities intelligently.\n\nSuggested specialist agents:\n\nReference analyst: PDF ingestion, requirement extraction and reference organization.\n\nIndustrial modeling engineer: exterior watch geometry, bracelet, crown, bezel and dial.\n\nMovement engineer: mechanical internals, crown setting, date indexing and exploded assembly.\n\nGraphics engineer: PBR materials, sapphire optics, lighting and shaders.\n\nAnimation engineer: scroll timeline, camera choreography and mechanical state transitions.\n\nWater engineer: waterline, refraction, splash, ripples and caustics.\n\nUI/UX designer: typography, layout, annotations and responsive composition.\n\nQA engineer: browser captures, visual comparison, regression testing and performance review.\n\nThe principal agent must coordinate all work.\n\nAll agents must use the same model hierarchy, reference manifest, material definitions and master timeline.\n\nDo not allow different agents to create incompatible watch models or disconnected animation systems.\n\nIf subagents are unavailable, perform these roles sequentially.\n\nDo not claim that independent agents reviewed the work if no such review occurred.\n\n---\n\n20. Development milestones and quality gates\n\nComplete the project in controlled milestones.\n\nGate 1 — Reference comprehension\n\nAll 18 PDF pages inspected, extracted and indexed.\n\nGate 2 — Watch geometry\n\nThe complete watch exists and matches the reference silhouette from multiple angles.\n\nGate 3 — Material realism\n\nGold, steel, ceramic, dial and sapphire materials pass macro inspection.\n\nGate 4 — Mechanical behavior\n\nTimekeeping, date changes, crown setting and bezel rotation work correctly.\n\nGate 5 — Engineering visualization\n\nFront explosion, rear explosion, annotations and reassembly are complete.\n\nGate 6 — Chromalight\n\nLighting transition and luminous materials work without premature water effects.\n\nGate 7 — Water sequence\n\nDry pre-dive, impact, partial immersion and underwater rendering are continuous.\n\nGate 8 — Final experience\n\nTypography, camera movement, environment transitions and finale are complete.\n\nGate 9 — Responsive and performance verification\n\nDesktop, tablet and mobile behavior has been tested.\n\nGate 10 — Final regression review\n\nAll previously accepted phases remain functional and visually coherent.\n\nDo not proceed through a quality gate merely because the corresponding code exists.\n\nEach gate requires execution and visual evidence.\n\n---\n\n21. Performance engineering\n\nThe website must balance cinematic quality with practical browser performance.\n\nTarget:\n\n- Approximately 60 FPS on capable desktop hardware.\n- At least 30 FPS on supported mobile hardware where feasible.\n- Responsive scroll interaction.\n- Stable frame pacing.\n- Reasonable initial loading time.\n\nMeasure actual performance instead of claiming theoretical results.\n\nUse:\n\n- Adaptive device pixel ratio.\n- Appropriate levels of detail.\n- Instanced bracelet links and repeated fasteners where practical.\n- Geometry reuse.\n- Texture compression.\n- Controlled render-target resolution.\n- Selective post-processing.\n- Efficient shadow maps.\n- Frustum culling.\n- Resource disposal.\n- Lazy loading of noncritical assets.\n- Capped particle counts.\n- Shader optimization.\n\nAvoid unnecessarily high polygon counts on invisible internal surfaces.\n\nPreserve macro-detail quality where the camera actually approaches the watch.\n\nCreate quality presets that reduce expensive rendering features without destroying the product's identity.\n\nTest on available desktop and mobile hardware or clearly identify when measurements come from emulation.\n\n---\n\n22. Responsive design and accessibility\n\nThe website must work on:\n\n- Desktop.\n- Laptop.\n- Tablet.\n- Mobile.\n- Portrait and landscape orientations.\n\nDo not simply shrink the desktop composition to fit mobile.\n\nCreate responsive camera framing, text placement and exploded-view spacing.\n\nFor mobile:\n\n- Preserve the watch silhouette.\n- Avoid cropped critical components.\n- Reposition labels.\n- Maintain readable text.\n- Reduce unnecessary effects.\n- Preserve the complete narrative.\n\nImplement:\n\n- Keyboard-accessible navigation.\n- Readable semantic HTML.\n- Appropriate contrast.\n- Reduced-motion support.\n- A meaningful fallback if WebGL is unavailable.\n- Accessible descriptions for important product information.\n\nReduced-motion mode should provide stable chapter poses and readable content without requiring the full pinned scroll animation.\n\n---\n\n23. Final integration and regression testing\n\nAfter completing all individual phases, review the entire experience again.\n\nTest:\n\n- Initial page load.\n- Slow scrolling.\n- Fast scrolling.\n- Reverse scrolling.\n- Random timeline seeking.\n- Repeated crown demonstrations.\n- Repeated date changes.\n- Repeated explosion and reassembly.\n- Repeated water entry and reversal.\n- Reloading midway through the experience.\n- Browser resizing.\n- Mobile orientation changes.\n- Touch scrolling.\n- Keyboard scrolling.\n- Reduced-motion mode.\n- Slow rendering conditions.\n- Asset loading failures.\n- WebGL context loss where practical.\n\nCapture the website at every 10% interval and every specific checkpoint listed in the PDF.\n\nInspect complete transitions using motion recordings, not screenshots alone.\n\nA sequence can look correct at its endpoints while containing broken intermediate motion.\n\nVerify that the watch does not teleport, deform unexpectedly, change identity or lose components.\n\n---\n\n24. Final project deliverables\n\nDeliver:\n\n1. Complete working website source code.\n2. Reproducible dependency configuration.\n3. Production build.\n4. Development and launch instructions.\n5. Organized 3D geometry and materials.\n6. Custom shaders.\n7. Scroll timeline implementation.\n8. Mechanical state implementation.\n9. Reference manifest.\n10. Complete rendered keyframe collection.\n11. Intermediate-frame collection.\n12. Clean environment reference plates.\n13. Side-by-side visual comparison reports.\n14. Motion recordings where available.\n15. Browser testing scripts.\n16. Performance measurements.\n17. Asset provenance and licensing information.\n18. Known fidelity limitations.\n19. Final acceptance report.\n\nCreate documentation explaining how to run, inspect, modify and extend the project.\n\nDo not provide only a screenshot, design mockup, technical plan or unfinished prototype.\n\nThe primary deliverable is the functioning website.\n\n---\n\n25. Completion criteria\n\nThe project is complete only when:\n\n- All 18 PDF pages have been inspected.\n- All canonical animation phases have been implemented.\n- One persistent 3D watch is used throughout.\n- The watch visually resembles the specified Submariner.\n- Exterior materials are convincing.\n- The date demonstration works.\n- Crown and time-setting animations work.\n- The bezel rotates independently.\n- Front and rear exploded views work.\n- Reassembly restores the correct geometry.\n- Chromalight appears naturally.\n- The watch remains dry before the dive.\n- The water-entry animation actually crosses a visible water surface.\n- Underwater refraction, ripples and caustics are implemented.\n- The depth-rating information appears appropriately.\n- The final upright Submariner reveal works.\n- Ambient motion continues when scrolling stops.\n- Reverse scrolling works.\n- Browser testing has been performed.\n- Visual comparisons have been completed.\n- Critical defects have been resolved or explicitly documented.\n\nDo not describe unverified results as completed.\n\nDo not conceal missing assets, inaccessible tools, failed tests, approximate geometry or performance limitations.\n\nIf a feature cannot be implemented exactly, identify the limitation and implement the closest technically credible solution.\n\n---\n\n26. Final execution directive\n\nBegin by opening and inspecting Submariner_Animation_Production_Brief.pdf.\n\nDo not begin with a generic landing page template.\n\nDo not skip reference extraction.\n\nDo not stop after creating a project plan.\n\nProceed through research, implementation, execution, visual comparison, refinement and regression testing.\n\nUse the PDF throughout the entire development lifecycle, not merely during initial planning.\n\nEvery major implementation decision must be traceable to a reference, a verified technical requirement or a documented creative decision.\n\nEvery significant visual change must be reviewed against actual rendered browser output.\n\nContinue improving the website until the defined acceptance criteria are met or genuine limitations have been documented.\n\nThe final experience must communicate the craftsmanship, mechanical complexity, optical precision and underwater identity of the Submariner through one coherent, cinematic and technically sophisticated interactive website.\n\nBuild it. Run it. Inspect it. Compare it. Correct it. Verify it. Repeat.\n",
+        "checks": [],
+        "browserVerified": true,
+        "reviewedAt": "2026-12-16",
+        "runtime": {
+          "usageSource": "Provider telemetry unavailable in this session.",
+          "captureTotalMsByViewport": {
+            "desktop": 84141,
+            "mobile": 85299,
+            "tablet": 17131,
+            "ultrawide": 17615
+          },
+          "captureTiming": "Sum of per-frame capture durations in each viewport. Runs overlapped."
+        },
+        "artifacts": {
+          "hero": {
+            "path": "rolex submariner/Astra 6.3 Medium/screenshots/hero.webp",
+            "revision": "47f1b42cb46bc656734bd93490cfd6048c1ceb6ade5258eaf4cc0af6baab05fd",
+            "width": 1920,
+            "height": 1080,
+            "preserved": false
+          },
+          "mobile": {
+            "path": "rolex submariner/Astra 6.3 Medium/screenshots/mobile.webp",
+            "revision": "47f1b42cb46bc656734bd93490cfd6048c1ceb6ade5258eaf4cc0af6baab05fd",
+            "width": 1080,
+            "height": 1920
+          },
+          "report": "rolex submariner/Astra 6.3 Medium/qa/reports/acceptance.md",
+          "runtime": {
+            "usageSource": "Provider telemetry unavailable in this session.",
+            "captureTotalMsByViewport": {
+              "desktop": 84141,
+              "mobile": 85299,
+              "tablet": 17131,
+              "ultrawide": 17615
+            },
+            "captureTiming": "Sum of per-frame capture durations in each viewport. Runs overlapped."
+          }
+        },
+        "provenance": {}
+      },
+      "report": "https://github.com/greninja-op/Benchmarks/blob/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/Astra%206.3%20Medium/qa/reports/acceptance.md",
+      "logo": "",
+      "providerName": "",
+      "full": "https://benchmark-fieldnotes-runs.vercel.app/runs/42ea9564015913f4/index.html",
+      "buildStatus": "ready",
+      "hosted": {
+        "key": "42ea9564015913f4",
+        "treeSha": "6620eae9391a938f4b4f4a627d6c6cf57aefe9cc",
+        "status": "ready",
+        "screenshot": "https://benchmark-fieldnotes-runs.vercel.app/captures/42ea9564015913f4.webp",
+        "screenshotStatus": "available",
+        "path": "runs/42ea9564015913f4/index.html",
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b"
+      },
+      "legacyKey": "rolex-submariner"
     },
     {
       "id": "airpods max/Chatgpt 6 luna",
       "prompt": "airpods max",
       "model": "ChatGPT 6 Luna",
       "provider": "openai",
-      "source": "https://github.com/greninja-op/Benchmarks/tree/31dad11ee53fb53bd1d20569447cf820093d627c/airpods%20max/Chatgpt%206%20luna",
-      "screenshot": "./assets/captures/airpods-max-chatgpt-6-luna-22ddcc.webp",
+      "source": "https://github.com/greninja-op/Benchmarks/tree/e7f93853adb67d9fb36d42a7200187a363cd427b/airpods%20max/Chatgpt%206%20luna",
+      "screenshot": "https://benchmark-fieldnotes-runs.vercel.app/captures/012e4b0964b31299.jpg",
       "live": "https://benchmark-fieldnotes-runs.vercel.app/runs/012e4b0964b31299/index.html",
       "staticPath": "dist/index.html",
       "hasBuild": false,
@@ -170,11 +357,10 @@
       "providerName": "",
       "inline": "./previews/airpods-max-chatgpt-6-luna-22ddcc/page.txt",
       "full": "https://benchmark-fieldnotes-runs.vercel.app/runs/012e4b0964b31299/index.html",
-      "still": "./previews/airpods-max-chatgpt-6-luna-22ddcc/sample.webp",
       "treeSha": "ed8da4a488d9140bb9373e87cb96c5d419b601cb",
       "key": "airpods-max",
       "screenshotAlternates": [
-        "./assets/captures/airpods-max-chatgpt-6-luna-22ddcc.webp"
+        "https://benchmark-fieldnotes-runs.vercel.app/captures/012e4b0964b31299.jpg"
       ],
       "modelKey": "chatgpt-6-luna",
       "publisher": {
@@ -225,10 +411,10 @@
         "key": "012e4b0964b31299",
         "treeSha": "ed8da4a488d9140bb9373e87cb96c5d419b601cb",
         "status": "ready",
-        "screenshot": "",
-        "screenshotStatus": "pending",
+        "screenshot": "https://benchmark-fieldnotes-runs.vercel.app/captures/012e4b0964b31299.jpg",
+        "screenshotStatus": "available",
         "path": "runs/012e4b0964b31299/index.html",
-        "revision": "31dad11ee53fb53bd1d20569447cf820093d627c"
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b"
       }
     },
     {
@@ -236,8 +422,8 @@
       "prompt": "airpods max",
       "model": "ChatGPT 6.1 Sol",
       "provider": "openai",
-      "source": "https://github.com/greninja-op/Benchmarks/tree/31dad11ee53fb53bd1d20569447cf820093d627c/airpods%20max/Chatgpt%206.1%20sol",
-      "screenshot": "https://raw.githubusercontent.com/greninja-op/Benchmarks/31dad11ee53fb53bd1d20569447cf820093d627c/airpods%20max/Chatgpt%206.1%20sol/screenshots/hero.jpg",
+      "source": "https://github.com/greninja-op/Benchmarks/tree/e7f93853adb67d9fb36d42a7200187a363cd427b/airpods%20max/Chatgpt%206.1%20sol",
+      "screenshot": "https://raw.githubusercontent.com/greninja-op/Benchmarks/e7f93853adb67d9fb36d42a7200187a363cd427b/airpods%20max/Chatgpt%206.1%20sol/screenshots/hero.jpg",
       "live": "https://benchmark-fieldnotes-runs.vercel.app/runs/cbb7bff344a5801d/index.html",
       "staticPath": "dist/index.html",
       "hasBuild": false,
@@ -248,6 +434,7 @@
       "treeSha": "6c5cb3488afb67960a63d8f58e464a7d8ad8e3a2",
       "key": "airpods-max",
       "screenshotAlternates": [
+        "https://raw.githubusercontent.com/greninja-op/Benchmarks/e7f93853adb67d9fb36d42a7200187a363cd427b/airpods%20max/Chatgpt%206.1%20sol/screenshots/hero.jpg",
         "https://raw.githubusercontent.com/greninja-op/Benchmarks/31dad11ee53fb53bd1d20569447cf820093d627c/airpods%20max/Chatgpt%206.1%20sol/screenshots/hero.jpg",
         "https://raw.githubusercontent.com/greninja-op/Benchmarks/c544b8fc991330780d9a45e7824b9c43b4b9012f/airpods%20max/Chatgpt%206.1%20sol/screenshots/hero.jpg",
         "https://benchmark-fieldnotes-runs.vercel.app/captures/cbb7bff344a5801d.jpg"
@@ -304,7 +491,7 @@
         "screenshot": "https://benchmark-fieldnotes-runs.vercel.app/captures/cbb7bff344a5801d.jpg",
         "screenshotStatus": "available",
         "path": "runs/cbb7bff344a5801d/index.html",
-        "revision": "31dad11ee53fb53bd1d20569447cf820093d627c"
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b"
       }
     },
     {
@@ -312,8 +499,8 @@
       "prompt": "airpods max",
       "model": "ChatGPT 6.1 Terra",
       "provider": "openai",
-      "source": "https://github.com/greninja-op/Benchmarks/tree/31dad11ee53fb53bd1d20569447cf820093d627c/airpods%20max/Chatgpt%206.1%20terra",
-      "screenshot": "./assets/captures/airpods-max-chatgpt-6-1-terra-9be8d0.webp",
+      "source": "https://github.com/greninja-op/Benchmarks/tree/e7f93853adb67d9fb36d42a7200187a363cd427b/airpods%20max/Chatgpt%206.1%20terra",
+      "screenshot": "https://benchmark-fieldnotes-runs.vercel.app/captures/df76d44c1d415983.jpg",
       "live": "https://benchmark-fieldnotes-runs.vercel.app/runs/df76d44c1d415983/index.html",
       "staticPath": "index.html",
       "hasBuild": false,
@@ -321,11 +508,9 @@
       "providerName": "",
       "inline": "./previews/airpods-max-chatgpt-6-1-terra-9be8d0/page.txt",
       "full": "https://benchmark-fieldnotes-runs.vercel.app/runs/df76d44c1d415983/index.html",
-      "still": "./previews/airpods-max-chatgpt-6-1-terra-9be8d0/sample.jpg",
       "treeSha": "355e7cc737f964074560ca29424ff9510facfd3a",
       "key": "airpods-max",
       "screenshotAlternates": [
-        "./assets/captures/airpods-max-chatgpt-6-1-terra-9be8d0.webp",
         "https://benchmark-fieldnotes-runs.vercel.app/captures/df76d44c1d415983.jpg"
       ],
       "modelKey": "chatgpt-6-1-terra",
@@ -380,7 +565,7 @@
         "screenshot": "https://benchmark-fieldnotes-runs.vercel.app/captures/df76d44c1d415983.jpg",
         "screenshotStatus": "available",
         "path": "runs/df76d44c1d415983/index.html",
-        "revision": "31dad11ee53fb53bd1d20569447cf820093d627c"
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b"
       }
     },
     {
@@ -389,7 +574,7 @@
       "treeSha": "5e641b489f31477494edb9fd75496480c2282a4a",
       "model": "ChatGPT 6.1 Terra High",
       "provider": "openai",
-      "source": "https://github.com/greninja-op/Benchmarks/tree/31dad11ee53fb53bd1d20569447cf820093d627c/rolex%20submariner/Chatgpt%206.1%20terra%20high",
+      "source": "https://github.com/greninja-op/Benchmarks/tree/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/Chatgpt%206.1%20terra%20high",
       "screenshot": "./studio-assets/captures/chatgpt-6-1-terra-high-rolex.png",
       "screenshotAlternates": [
         "./studio-assets/captures/chatgpt-6-1-terra-high-rolex.png"
@@ -451,7 +636,7 @@
         "screenshot": "",
         "screenshotStatus": "pending",
         "path": "runs/9eb47bb2ff1a0754/index.html",
-        "revision": "31dad11ee53fb53bd1d20569447cf820093d627c"
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b"
       },
       "capture": {
         "source": "studio",
@@ -467,8 +652,8 @@
       "prompt": "airpods max",
       "model": "ChatGPT 6.2 Sol",
       "provider": "openai",
-      "source": "https://github.com/greninja-op/Benchmarks/tree/31dad11ee53fb53bd1d20569447cf820093d627c/airpods%20max/Chatgpt%206.2%20sol",
-      "screenshot": "https://raw.githubusercontent.com/greninja-op/Benchmarks/31dad11ee53fb53bd1d20569447cf820093d627c/airpods%20max/Chatgpt%206.2%20sol/public/stills/hero.webp",
+      "source": "https://github.com/greninja-op/Benchmarks/tree/e7f93853adb67d9fb36d42a7200187a363cd427b/airpods%20max/Chatgpt%206.2%20sol",
+      "screenshot": "https://raw.githubusercontent.com/greninja-op/Benchmarks/e7f93853adb67d9fb36d42a7200187a363cd427b/airpods%20max/Chatgpt%206.2%20sol/public/stills/hero.webp",
       "live": "https://benchmark-fieldnotes-runs.vercel.app/runs/e92bfc1e5145f9da/index.html",
       "staticPath": "index.html",
       "hasBuild": true,
@@ -476,7 +661,6 @@
       "providerName": "",
       "inline": "./previews/airpods-max-chatgpt-6-2-sol-999ca6/page.txt",
       "full": "https://benchmark-fieldnotes-runs.vercel.app/runs/e92bfc1e5145f9da/index.html",
-      "still": "./previews/airpods-max-chatgpt-6-2-sol-999ca6/sample.webp",
       "treeSha": "853f254953ca584c923605e28cc7bc5c780f45e1",
       "key": "airpods-max",
       "technical": {
@@ -487,6 +671,7 @@
         }
       },
       "screenshotAlternates": [
+        "https://raw.githubusercontent.com/greninja-op/Benchmarks/e7f93853adb67d9fb36d42a7200187a363cd427b/airpods%20max/Chatgpt%206.2%20sol/public/stills/hero.webp",
         "https://raw.githubusercontent.com/greninja-op/Benchmarks/31dad11ee53fb53bd1d20569447cf820093d627c/airpods%20max/Chatgpt%206.2%20sol/public/stills/hero.webp",
         "https://raw.githubusercontent.com/greninja-op/Benchmarks/c544b8fc991330780d9a45e7824b9c43b4b9012f/airpods%20max/Chatgpt%206.2%20sol/public/stills/hero.webp",
         "https://benchmark-fieldnotes-runs.vercel.app/captures/e92bfc1e5145f9da.webp"
@@ -543,7 +728,7 @@
         "screenshot": "https://benchmark-fieldnotes-runs.vercel.app/captures/e92bfc1e5145f9da.webp",
         "screenshotStatus": "available",
         "path": "runs/e92bfc1e5145f9da/index.html",
-        "revision": "31dad11ee53fb53bd1d20569447cf820093d627c"
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b"
       }
     },
     {
@@ -552,9 +737,11 @@
       "treeSha": "ce7c18e5213cef603c9fd446a7e56f44328f5f79",
       "model": "ChatGPT 6.2 Sol Medium",
       "provider": "openai",
-      "source": "https://github.com/greninja-op/Benchmarks/tree/31dad11ee53fb53bd1d20569447cf820093d627c/rolex%20submariner/Chatgpt%206.2%20sol%20Medium",
-      "screenshot": "https://raw.githubusercontent.com/greninja-op/Benchmarks/31dad11ee53fb53bd1d20569447cf820093d627c/rolex%20submariner/Chatgpt%206.2%20sol%20Medium/screenshots/hero.webp",
+      "source": "https://github.com/greninja-op/Benchmarks/tree/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/Chatgpt%206.2%20sol%20Medium",
+      "screenshot": "https://raw.githubusercontent.com/greninja-op/Benchmarks/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/Chatgpt%206.2%20sol%20Medium/screenshots/hero.webp",
       "screenshotAlternates": [
+        "https://raw.githubusercontent.com/greninja-op/Benchmarks/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/Chatgpt%206.2%20sol%20Medium/screenshots/hero.webp",
+        "https://raw.githubusercontent.com/greninja-op/Benchmarks/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/Chatgpt%206.2%20sol%20Medium/screenshots/mobile.webp",
         "https://raw.githubusercontent.com/greninja-op/Benchmarks/31dad11ee53fb53bd1d20569447cf820093d627c/rolex%20submariner/Chatgpt%206.2%20sol%20Medium/screenshots/mobile.webp",
         "https://raw.githubusercontent.com/greninja-op/Benchmarks/31dad11ee53fb53bd1d20569447cf820093d627c/rolex%20submariner/Chatgpt%206.2%20sol%20Medium/screenshots/hero.webp",
         "https://benchmark-fieldnotes-runs.vercel.app/captures/8543c6ff0447ec11.webp"
@@ -654,7 +841,7 @@
         },
         "provenance": {}
       },
-      "report": "https://github.com/greninja-op/Benchmarks/blob/31dad11ee53fb53bd1d20569447cf820093d627c/rolex%20submariner/Chatgpt%206.2%20sol%20Medium/qa/reports/acceptance.md",
+      "report": "https://github.com/greninja-op/Benchmarks/blob/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/Chatgpt%206.2%20sol%20Medium/qa/reports/acceptance.md",
       "logo": "",
       "providerName": "",
       "legacyKey": "rolex-submariner",
@@ -667,7 +854,7 @@
         "screenshot": "https://benchmark-fieldnotes-runs.vercel.app/captures/8543c6ff0447ec11.webp",
         "screenshotStatus": "available",
         "path": "runs/8543c6ff0447ec11/index.html",
-        "revision": "31dad11ee53fb53bd1d20569447cf820093d627c"
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b"
       }
     },
     {
@@ -675,8 +862,8 @@
       "prompt": "airpods max",
       "model": "Claude Haiku 5.5 (Max)",
       "provider": "anthropic",
-      "source": "https://github.com/greninja-op/Benchmarks/tree/31dad11ee53fb53bd1d20569447cf820093d627c/airpods%20max/Claude%20Haiku%205.5%20(max)",
-      "screenshot": "./assets/captures/airpods-max-claude-haiku-5-5-max-478b5d.webp",
+      "source": "https://github.com/greninja-op/Benchmarks/tree/e7f93853adb67d9fb36d42a7200187a363cd427b/airpods%20max/Claude%20Haiku%205.5%20(max)",
+      "screenshot": "./studio-assets/captures/claude-haiku-5-5-max-airpods.jpg",
       "live": "https://benchmark-fieldnotes-runs.vercel.app/runs/61a774abf3c32757/index.html",
       "staticPath": "index.html",
       "hasBuild": true,
@@ -696,7 +883,7 @@
         }
       },
       "screenshotAlternates": [
-        "./assets/captures/airpods-max-claude-haiku-5-5-max-478b5d.webp"
+        "./studio-assets/captures/claude-haiku-5-5-max-airpods.jpg"
       ],
       "modelKey": "claude-haiku-5-5-max",
       "publisher": {
@@ -750,7 +937,15 @@
         "screenshot": "",
         "screenshotStatus": "pending",
         "path": "runs/61a774abf3c32757/index.html",
-        "revision": "31dad11ee53fb53bd1d20569447cf820093d627c"
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b"
+      },
+      "capture": {
+        "source": "studio",
+        "method": "Headless Chrome, 1440 x 900, frozen hosted artifact",
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b",
+        "capturedAt": "2026-12-16T11:39:11.471113+00:00",
+        "viewport": "1440x900",
+        "artifact": "runs/61a774abf3c32757/index.html"
       }
     },
     {
@@ -758,8 +953,8 @@
       "prompt": "airpods max",
       "model": "Claude Opus 5.5 (Medium) AGY",
       "provider": "anthropic",
-      "source": "https://github.com/greninja-op/Benchmarks/tree/31dad11ee53fb53bd1d20569447cf820093d627c/airpods%20max/Claude%20opus%205.5%20(Medium)%20Agy",
-      "screenshot": "./assets/captures/airpods-max-claude-opus-5-5-medium-agy-ba14c3.webp",
+      "source": "https://github.com/greninja-op/Benchmarks/tree/e7f93853adb67d9fb36d42a7200187a363cd427b/airpods%20max/Claude%20opus%205.5%20(Medium)%20Agy",
+      "screenshot": "./studio-assets/captures/claude-opus-5-5-medium-agy-airpods.jpg",
       "live": "https://benchmark-fieldnotes-runs.vercel.app/runs/63c769f3fd0c7817/index.html",
       "staticPath": "index.html",
       "hasBuild": true,
@@ -779,7 +974,7 @@
         }
       },
       "screenshotAlternates": [
-        "./assets/captures/airpods-max-claude-opus-5-5-medium-agy-ba14c3.webp"
+        "./studio-assets/captures/claude-opus-5-5-medium-agy-airpods.jpg"
       ],
       "modelKey": "claude-opus-5-5-medium-agy",
       "publisher": {
@@ -833,7 +1028,15 @@
         "screenshot": "",
         "screenshotStatus": "pending",
         "path": "runs/63c769f3fd0c7817/index.html",
-        "revision": "31dad11ee53fb53bd1d20569447cf820093d627c"
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b"
+      },
+      "capture": {
+        "source": "studio",
+        "method": "Headless Chrome, 1440 x 900, frozen hosted artifact",
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b",
+        "capturedAt": "2026-12-16T11:40:01.131789+00:00",
+        "viewport": "1440x900",
+        "artifact": "runs/63c769f3fd0c7817/index.html"
       }
     },
     {
@@ -841,8 +1044,8 @@
       "prompt": "airpods max",
       "model": "Claude Opus 5.5 (Medium) Kiro",
       "provider": "anthropic",
-      "source": "https://github.com/greninja-op/Benchmarks/tree/31dad11ee53fb53bd1d20569447cf820093d627c/airpods%20max/Claude%20Opus%205.5%20(Medium)%20Kiro",
-      "screenshot": "./assets/captures/airpods-max-claude-opus-5-5-medium-kiro-0b790a.webp",
+      "source": "https://github.com/greninja-op/Benchmarks/tree/e7f93853adb67d9fb36d42a7200187a363cd427b/airpods%20max/Claude%20Opus%205.5%20(Medium)%20Kiro",
+      "screenshot": "./studio-assets/captures/claude-opus-5-5-medium-kiro-airpods.jpg",
       "live": "https://benchmark-fieldnotes-runs.vercel.app/runs/f02298dfa530d269/index.html",
       "staticPath": "index.html",
       "hasBuild": true,
@@ -862,7 +1065,7 @@
         }
       },
       "screenshotAlternates": [
-        "./assets/captures/airpods-max-claude-opus-5-5-medium-kiro-0b790a.webp"
+        "./studio-assets/captures/claude-opus-5-5-medium-kiro-airpods.jpg"
       ],
       "modelKey": "claude-opus-5-5-medium-kiro",
       "publisher": {
@@ -916,7 +1119,15 @@
         "screenshot": "",
         "screenshotStatus": "pending",
         "path": "runs/f02298dfa530d269/index.html",
-        "revision": "31dad11ee53fb53bd1d20569447cf820093d627c"
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b"
+      },
+      "capture": {
+        "source": "studio",
+        "method": "Headless Chrome, 1440 x 900, frozen hosted artifact",
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b",
+        "capturedAt": "2026-12-16T11:39:53.663878+00:00",
+        "viewport": "1440x900",
+        "artifact": "runs/f02298dfa530d269/index.html"
       }
     },
     {
@@ -925,9 +1136,10 @@
       "treeSha": "b1b614867c62952daead1ae9b42fa223f53a26f6",
       "model": "DeepSeek v4.1 Flash 1017 Max",
       "provider": "deepseek",
-      "source": "https://github.com/greninja-op/Benchmarks/tree/31dad11ee53fb53bd1d20569447cf820093d627c/airpods%20max/deepseek%20v4.1%20flash%201017%20max",
-      "screenshot": "https://raw.githubusercontent.com/greninja-op/Benchmarks/31dad11ee53fb53bd1d20569447cf820093d627c/airpods%20max/deepseek%20v4.1%20flash%201017%20max/screenshots/desktop-01-hero.png",
+      "source": "https://github.com/greninja-op/Benchmarks/tree/e7f93853adb67d9fb36d42a7200187a363cd427b/airpods%20max/deepseek%20v4.1%20flash%201017%20max",
+      "screenshot": "https://raw.githubusercontent.com/greninja-op/Benchmarks/e7f93853adb67d9fb36d42a7200187a363cd427b/airpods%20max/deepseek%20v4.1%20flash%201017%20max/screenshots/desktop-01-hero.png",
       "screenshotAlternates": [
+        "https://raw.githubusercontent.com/greninja-op/Benchmarks/e7f93853adb67d9fb36d42a7200187a363cd427b/airpods%20max/deepseek%20v4.1%20flash%201017%20max/screenshots/desktop-01-hero.png",
         "https://raw.githubusercontent.com/greninja-op/Benchmarks/31dad11ee53fb53bd1d20569447cf820093d627c/airpods%20max/deepseek%20v4.1%20flash%201017%20max/screenshots/desktop-01-hero.png",
         "https://raw.githubusercontent.com/greninja-op/Benchmarks/c544b8fc991330780d9a45e7824b9c43b4b9012f/airpods%20max/deepseek%20v4.1%20flash%201017%20max/screenshots/desktop-01-hero.png",
         "https://benchmark-fieldnotes-runs.vercel.app/captures/dc49df7df7127a06.png"
@@ -993,7 +1205,7 @@
         "screenshot": "https://benchmark-fieldnotes-runs.vercel.app/captures/dc49df7df7127a06.png",
         "screenshotStatus": "available",
         "path": "runs/dc49df7df7127a06/index.html",
-        "revision": "31dad11ee53fb53bd1d20569447cf820093d627c"
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b"
       }
     },
     {
@@ -1002,9 +1214,11 @@
       "treeSha": "0cb65fc69817e1df1f20f9a58665384b18ae0bea",
       "model": "DeepSeek v4.1 Flash 1017 Max",
       "provider": "deepseek",
-      "source": "https://github.com/greninja-op/Benchmarks/tree/31dad11ee53fb53bd1d20569447cf820093d627c/rolex%20submariner/deepseek%20v4.1%20flash%201017%20max",
-      "screenshot": "https://raw.githubusercontent.com/greninja-op/Benchmarks/31dad11ee53fb53bd1d20569447cf820093d627c/rolex%20submariner/deepseek%20v4.1%20flash%201017%20max/screenshots/hero.webp",
+      "source": "https://github.com/greninja-op/Benchmarks/tree/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/deepseek%20v4.1%20flash%201017%20max",
+      "screenshot": "https://raw.githubusercontent.com/greninja-op/Benchmarks/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/deepseek%20v4.1%20flash%201017%20max/screenshots/hero.webp",
       "screenshotAlternates": [
+        "https://raw.githubusercontent.com/greninja-op/Benchmarks/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/deepseek%20v4.1%20flash%201017%20max/screenshots/hero.webp",
+        "https://raw.githubusercontent.com/greninja-op/Benchmarks/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/deepseek%20v4.1%20flash%201017%20max/qa/screenshots/desktop/phase-01-arrival-p060-hero-v-final.webp",
         "https://raw.githubusercontent.com/greninja-op/Benchmarks/31dad11ee53fb53bd1d20569447cf820093d627c/rolex%20submariner/deepseek%20v4.1%20flash%201017%20max/screenshots/hero.webp",
         "https://raw.githubusercontent.com/greninja-op/Benchmarks/31dad11ee53fb53bd1d20569447cf820093d627c/rolex%20submariner/deepseek%20v4.1%20flash%201017%20max/qa/screenshots/desktop/phase-01-arrival-p060-hero-v-final.webp",
         "https://benchmark-fieldnotes-runs.vercel.app/captures/453f7bf2507e669e.webp"
@@ -1069,16 +1283,111 @@
         "screenshot": "https://benchmark-fieldnotes-runs.vercel.app/captures/453f7bf2507e669e.webp",
         "screenshotStatus": "available",
         "path": "runs/453f7bf2507e669e/index.html",
-        "revision": "31dad11ee53fb53bd1d20569447cf820093d627c"
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b"
       }
+    },
+    {
+      "id": "rolex submariner/deepseek v4.1 flash 1214 max",
+      "prompt": "rolex submariner",
+      "treeSha": "533f44e81497d6f3ed080d3b2939410503c83b28",
+      "model": "DeepSeek v4.1 Flash 1214 Max",
+      "provider": "deepseek",
+      "source": "https://github.com/greninja-op/Benchmarks/tree/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/deepseek%20v4.1%20flash%201214%20max",
+      "screenshot": "https://raw.githubusercontent.com/greninja-op/Benchmarks/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/deepseek%20v4.1%20flash%201214%20max/screenshots/hero.webp",
+      "screenshotAlternates": [
+        "https://raw.githubusercontent.com/greninja-op/Benchmarks/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/deepseek%20v4.1%20flash%201214%20max/screenshots/hero.webp",
+        "https://raw.githubusercontent.com/greninja-op/Benchmarks/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/deepseek%20v4.1%20flash%201214%20max/qa/screenshots/desktop/phase-01-arrival-p0060-hero.webp",
+        "https://benchmark-fieldnotes-runs.vercel.app/captures/8db28485d6828a71.webp"
+      ],
+      "live": "https://benchmark-fieldnotes-runs.vercel.app/runs/8db28485d6828a71/index.html",
+      "staticPath": "dist/index.html",
+      "hasBuild": false,
+      "key": "rolex-submariner",
+      "modelKey": "deepseek-v4-1-flash-1214-max",
+      "configuredModel": "DeepSeek V4.1 Flash 1214 (Max)",
+      "effort": "max",
+      "sourceRevision": "a1add7457b2135ac3a424b7842a225ced80696390bbf73c7f2ae65efa770f9ff",
+      "publisher": {
+        "runId": "",
+        "providerRaw": "manual",
+        "configuredModel": "DeepSeek V4.1 Flash 1214 (Max)",
+        "resolvedModel": "",
+        "effort": "max",
+        "sourceRevision": "a1add7457b2135ac3a424b7842a225ced80696390bbf73c7f2ae65efa770f9ff",
+        "rawUsage": null,
+        "rawEvidence": {
+          "hero": {
+            "path": "rolex submariner/deepseek v4.1 flash 1214 max/screenshots/hero.webp",
+            "revision": "a1add7457b2135ac3a424b7842a225ced80696390bbf73c7f2ae65efa770f9ff",
+            "width": 1440,
+            "height": 900,
+            "preserved": false
+          }
+        }
+      },
+      "evidence": {
+        "__normalized": true,
+        "status": "ungraded",
+        "scores": {},
+        "usage": null,
+        "usageSource": "none",
+        "usageSemantics": "none",
+        "usageCaveat": "",
+        "totalSource": null,
+        "elapsedMs": null,
+        "elapsedSource": null,
+        "attempts": null,
+        "toolCalls": null,
+        "ttftMs": null,
+        "cost": null,
+        "apiId": "",
+        "harness": "",
+        "effort": "max",
+        "promptRevision": "unconfirmed",
+        "rubricRevision": "",
+        "artifactHash": "",
+        "source": "",
+        "notes": "",
+        "date": "",
+        "promptText": "",
+        "checks": [],
+        "browserVerified": false,
+        "reviewedAt": "",
+        "runtime": {},
+        "artifacts": {
+          "hero": {
+            "path": "rolex submariner/deepseek v4.1 flash 1214 max/screenshots/hero.webp",
+            "revision": "a1add7457b2135ac3a424b7842a225ced80696390bbf73c7f2ae65efa770f9ff",
+            "width": 1440,
+            "height": 900,
+            "preserved": false
+          }
+        },
+        "provenance": {}
+      },
+      "report": "",
+      "logo": "",
+      "providerName": "",
+      "full": "https://benchmark-fieldnotes-runs.vercel.app/runs/8db28485d6828a71/index.html",
+      "buildStatus": "ready",
+      "hosted": {
+        "key": "8db28485d6828a71",
+        "treeSha": "533f44e81497d6f3ed080d3b2939410503c83b28",
+        "status": "ready",
+        "screenshot": "https://benchmark-fieldnotes-runs.vercel.app/captures/8db28485d6828a71.webp",
+        "screenshotStatus": "available",
+        "path": "runs/8db28485d6828a71/index.html",
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b"
+      },
+      "legacyKey": "rolex-submariner"
     },
     {
       "id": "airpods max/gemini 3.8 flash (High)",
       "prompt": "airpods max",
       "model": "Gemini 3.8 Flash (High)",
       "provider": "google",
-      "source": "https://github.com/greninja-op/Benchmarks/tree/31dad11ee53fb53bd1d20569447cf820093d627c/airpods%20max/gemini%203.8%20flash%20(High)",
-      "screenshot": "./assets/captures/airpods-max-gemini-3-8-flash-high-d736df.webp",
+      "source": "https://github.com/greninja-op/Benchmarks/tree/e7f93853adb67d9fb36d42a7200187a363cd427b/airpods%20max/gemini%203.8%20flash%20(High)",
+      "screenshot": "./studio-assets/captures/gemini-3-8-flash-high-airpods.jpg",
       "live": "https://benchmark-fieldnotes-runs.vercel.app/runs/6ad9bafd82e0cc19/index.html",
       "staticPath": "index.html",
       "hasBuild": true,
@@ -1098,7 +1407,7 @@
         }
       },
       "screenshotAlternates": [
-        "./assets/captures/airpods-max-gemini-3-8-flash-high-d736df.webp"
+        "./studio-assets/captures/gemini-3-8-flash-high-airpods.jpg"
       ],
       "modelKey": "gemini-3-8-flash-high",
       "publisher": {
@@ -1152,7 +1461,15 @@
         "screenshot": "",
         "screenshotStatus": "pending",
         "path": "runs/6ad9bafd82e0cc19/index.html",
-        "revision": "31dad11ee53fb53bd1d20569447cf820093d627c"
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b"
+      },
+      "capture": {
+        "source": "studio",
+        "method": "Headless Chrome, 1440 x 900, frozen hosted artifact",
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b",
+        "capturedAt": "2026-12-16T11:40:59.224996+00:00",
+        "viewport": "1440x900",
+        "artifact": "runs/6ad9bafd82e0cc19/index.html"
       }
     },
     {
@@ -1161,9 +1478,10 @@
       "treeSha": "3f89731a623a9bdca8d04ae24623bef8f94c13a1",
       "model": "Gemini 3.8 Flash High",
       "provider": "google",
-      "source": "https://github.com/greninja-op/Benchmarks/tree/31dad11ee53fb53bd1d20569447cf820093d627c/rolex%20submariner/Gemini%203.8%20Flash%20High",
-      "screenshot": "https://raw.githubusercontent.com/greninja-op/Benchmarks/31dad11ee53fb53bd1d20569447cf820093d627c/rolex%20submariner/Gemini%203.8%20Flash%20High/qa/screenshots/desktop/p0000-final.png",
+      "source": "https://github.com/greninja-op/Benchmarks/tree/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/Gemini%203.8%20Flash%20High",
+      "screenshot": "https://raw.githubusercontent.com/greninja-op/Benchmarks/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/Gemini%203.8%20Flash%20High/qa/screenshots/desktop/p0000-final.png",
       "screenshotAlternates": [
+        "https://raw.githubusercontent.com/greninja-op/Benchmarks/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/Gemini%203.8%20Flash%20High/qa/screenshots/desktop/p0000-final.png",
         "https://raw.githubusercontent.com/greninja-op/Benchmarks/31dad11ee53fb53bd1d20569447cf820093d627c/rolex%20submariner/Gemini%203.8%20Flash%20High/qa/screenshots/desktop/p0000-final.png"
       ],
       "live": "https://benchmark-fieldnotes-runs.vercel.app/runs/fe306dd37040b026/index.html",
@@ -1251,7 +1569,7 @@
         "screenshot": "",
         "screenshotStatus": "pending",
         "path": "runs/fe306dd37040b026/index.html",
-        "revision": "31dad11ee53fb53bd1d20569447cf820093d627c"
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b"
       }
     },
     {
@@ -1259,8 +1577,8 @@
       "prompt": "airpods max",
       "model": "Gemini 4 Carbon (Medium)",
       "provider": "google",
-      "source": "https://github.com/greninja-op/Benchmarks/tree/31dad11ee53fb53bd1d20569447cf820093d627c/airpods%20max/Gemini%204%20carbon%20(Medium)",
-      "screenshot": "./assets/captures/airpods-max-gemini-4-carbon-medium-4c9f7a.webp",
+      "source": "https://github.com/greninja-op/Benchmarks/tree/e7f93853adb67d9fb36d42a7200187a363cd427b/airpods%20max/Gemini%204%20carbon%20(Medium)",
+      "screenshot": "./studio-assets/captures/gemini-4-carbon-medium-airpods.jpg",
       "live": "https://benchmark-fieldnotes-runs.vercel.app/runs/918e9ead7fafbe67/index.html",
       "staticPath": "index.html",
       "hasBuild": true,
@@ -1282,7 +1600,7 @@
         }
       },
       "screenshotAlternates": [
-        "./assets/captures/airpods-max-gemini-4-carbon-medium-4c9f7a.webp"
+        "./studio-assets/captures/gemini-4-carbon-medium-airpods.jpg"
       ],
       "modelKey": "gemini-4-carbon-medium",
       "publisher": {
@@ -1336,7 +1654,15 @@
         "screenshot": "",
         "screenshotStatus": "pending",
         "path": "runs/918e9ead7fafbe67/index.html",
-        "revision": "31dad11ee53fb53bd1d20569447cf820093d627c"
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b"
+      },
+      "capture": {
+        "source": "studio",
+        "method": "Headless Chrome, 1440 x 900, frozen hosted artifact",
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b",
+        "capturedAt": "2026-12-16T11:41:14.633221+00:00",
+        "viewport": "1440x900",
+        "artifact": "runs/918e9ead7fafbe67/index.html"
       }
     },
     {
@@ -1345,10 +1671,9 @@
       "treeSha": "6e75d0a5c7e20d73b89c93575872c88b6e133e68",
       "model": "Gemini 4 Hydrogen (Max) AI Studio",
       "provider": "google",
-      "source": "https://github.com/greninja-op/Benchmarks/tree/31dad11ee53fb53bd1d20569447cf820093d627c/airpods%20max/Gemini%204%20Hydrogen%20(Max)%20Ai%20studio",
+      "source": "https://github.com/greninja-op/Benchmarks/tree/e7f93853adb67d9fb36d42a7200187a363cd427b/airpods%20max/Gemini%204%20Hydrogen%20(Max)%20Ai%20studio",
       "screenshot": "https://benchmark-fieldnotes-runs.vercel.app/captures/a764cfbe766ad017.jpg",
       "screenshotAlternates": [
-        "./assets/captures/airpods-max-gemini-4-hydrogen-max-ai-studio-e2bad7.webp",
         "https://benchmark-fieldnotes-runs.vercel.app/captures/a764cfbe766ad017.jpg"
       ],
       "live": "https://benchmark-fieldnotes-runs.vercel.app/runs/a764cfbe766ad017/index.html",
@@ -1401,8 +1726,6 @@
       "logo": "",
       "providerName": "",
       "legacyKey": "airpods-max-gemini-4-hydrogen-max-ai-studio-e2bad7",
-      "previousScreenshot": "./assets/captures/airpods-max-gemini-4-hydrogen-max-ai-studio-e2bad7.webp",
-      "previousScreenshotRevision": "094b1baf44664a49a17d31c70b8ce87c1bc0ac1b",
       "full": "https://benchmark-fieldnotes-runs.vercel.app/runs/a764cfbe766ad017/index.html",
       "buildStatus": "ready",
       "hosted": {
@@ -1412,7 +1735,7 @@
         "screenshot": "https://benchmark-fieldnotes-runs.vercel.app/captures/a764cfbe766ad017.jpg",
         "screenshotStatus": "available",
         "path": "runs/a764cfbe766ad017/index.html",
-        "revision": "31dad11ee53fb53bd1d20569447cf820093d627c"
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b"
       }
     },
     {
@@ -1421,9 +1744,11 @@
       "treeSha": "5981c413e6013fb8db0b26e018e061726ec10c26",
       "model": "Gemini 4 Hydrogen Extra High",
       "provider": "google",
-      "source": "https://github.com/greninja-op/Benchmarks/tree/31dad11ee53fb53bd1d20569447cf820093d627c/rolex%20submariner/Gemini%204%20Hydrogen%20Extra%20High",
-      "screenshot": "https://raw.githubusercontent.com/greninja-op/Benchmarks/31dad11ee53fb53bd1d20569447cf820093d627c/rolex%20submariner/Gemini%204%20Hydrogen%20Extra%20High/screenshots/hero.webp",
+      "source": "https://github.com/greninja-op/Benchmarks/tree/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/Gemini%204%20Hydrogen%20Extra%20High",
+      "screenshot": "https://raw.githubusercontent.com/greninja-op/Benchmarks/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/Gemini%204%20Hydrogen%20Extra%20High/screenshots/hero.webp",
       "screenshotAlternates": [
+        "https://raw.githubusercontent.com/greninja-op/Benchmarks/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/Gemini%204%20Hydrogen%20Extra%20High/screenshots/hero.webp",
+        "https://raw.githubusercontent.com/greninja-op/Benchmarks/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/Gemini%204%20Hydrogen%20Extra%20High/screenshots/mobile.webp",
         "https://raw.githubusercontent.com/greninja-op/Benchmarks/31dad11ee53fb53bd1d20569447cf820093d627c/rolex%20submariner/Gemini%204%20Hydrogen%20Extra%20High/screenshots/mobile.webp",
         "https://raw.githubusercontent.com/greninja-op/Benchmarks/31dad11ee53fb53bd1d20569447cf820093d627c/rolex%20submariner/Gemini%204%20Hydrogen%20Extra%20High/screenshots/hero.webp",
         "https://benchmark-fieldnotes-runs.vercel.app/captures/97acda11be55dfef.webp"
@@ -1540,7 +1865,7 @@
         "screenshot": "https://benchmark-fieldnotes-runs.vercel.app/captures/97acda11be55dfef.webp",
         "screenshotStatus": "available",
         "path": "runs/97acda11be55dfef/index.html",
-        "revision": "31dad11ee53fb53bd1d20569447cf820093d627c"
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b"
       }
     },
     {
@@ -1548,8 +1873,8 @@
       "prompt": "airpods max",
       "model": "Gemini 4 Neon (High)",
       "provider": "google",
-      "source": "https://github.com/greninja-op/Benchmarks/tree/31dad11ee53fb53bd1d20569447cf820093d627c/airpods%20max/Gemini%204%20Neon%20(high)",
-      "screenshot": "./assets/captures/airpods-max-gemini-4-neon-high-3c8bfd.webp",
+      "source": "https://github.com/greninja-op/Benchmarks/tree/e7f93853adb67d9fb36d42a7200187a363cd427b/airpods%20max/Gemini%204%20Neon%20(high)",
+      "screenshot": "./studio-assets/captures/gemini-4-neon-high-airpods.jpg",
       "live": "https://benchmark-fieldnotes-runs.vercel.app/runs/9c5210316f22acf4/index.html",
       "staticPath": "index.html",
       "hasBuild": true,
@@ -1571,7 +1896,7 @@
         }
       },
       "screenshotAlternates": [
-        "./assets/captures/airpods-max-gemini-4-neon-high-3c8bfd.webp"
+        "./studio-assets/captures/gemini-4-neon-high-airpods.jpg"
       ],
       "modelKey": "gemini-4-neon-high",
       "publisher": {
@@ -1625,7 +1950,15 @@
         "screenshot": "",
         "screenshotStatus": "pending",
         "path": "runs/9c5210316f22acf4/index.html",
-        "revision": "31dad11ee53fb53bd1d20569447cf820093d627c"
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b"
+      },
+      "capture": {
+        "source": "studio",
+        "method": "Headless Chrome, 1440 x 900, frozen hosted artifact",
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b",
+        "capturedAt": "2026-12-16T15:40:20.260438+00:00",
+        "viewport": "1440x900",
+        "artifact": "runs/9c5210316f22acf4/index.html"
       }
     },
     {
@@ -1634,8 +1967,8 @@
       "treeSha": "ff2aba68faf238aa305285a0d15129415d771cfc",
       "model": "Gemini 4 Neon (High)",
       "provider": "google",
-      "source": "https://github.com/greninja-op/Benchmarks/tree/31dad11ee53fb53bd1d20569447cf820093d627c/rolex%20submariner/Gemini%204%20Neon%20(high)",
-      "screenshot": "https://raw.githubusercontent.com/greninja-op/Benchmarks/31dad11ee53fb53bd1d20569447cf820093d627c/rolex%20submariner/Gemini%204%20Neon%20(high)/qa/reports/prod-verify-desktop.png",
+      "source": "https://github.com/greninja-op/Benchmarks/tree/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/Gemini%204%20Neon%20(high)",
+      "screenshot": "https://raw.githubusercontent.com/greninja-op/Benchmarks/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/Gemini%204%20Neon%20(high)/qa/reports/prod-verify-desktop.png",
       "live": "https://benchmark-fieldnotes-runs.vercel.app/runs/9146ee3b1477d51e/index.html",
       "staticPath": "dist/index.html",
       "hasBuild": false,
@@ -1643,6 +1976,7 @@
       "providerName": "",
       "inline": "https://cdn.jsdelivr.net/gh/greninja-op/Benchmarks@c544b8fc991330780d9a45e7824b9c43b4b9012f/rolex%20submariner/Gemini%204%20Neon%20(high)/dist/index.html",
       "screenshotAlternates": [
+        "https://raw.githubusercontent.com/greninja-op/Benchmarks/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/Gemini%204%20Neon%20(high)/qa/reports/prod-verify-desktop.png",
         "https://raw.githubusercontent.com/greninja-op/Benchmarks/31dad11ee53fb53bd1d20569447cf820093d627c/rolex%20submariner/Gemini%204%20Neon%20(high)/qa/reports/prod-verify-desktop.png",
         "https://raw.githubusercontent.com/greninja-op/Benchmarks/c544b8fc991330780d9a45e7824b9c43b4b9012f/rolex%20submariner/Gemini%204%20Neon%20(high)/qa/reports/prod-verify-desktop.png",
         "https://benchmark-fieldnotes-runs.vercel.app/captures/9146ee3b1477d51e.png"
@@ -1701,7 +2035,7 @@
         "screenshot": "https://benchmark-fieldnotes-runs.vercel.app/captures/9146ee3b1477d51e.png",
         "screenshotStatus": "available",
         "path": "runs/9146ee3b1477d51e/index.html",
-        "revision": "31dad11ee53fb53bd1d20569447cf820093d627c"
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b"
       }
     },
     {
@@ -1709,8 +2043,8 @@
       "prompt": "airpods max",
       "model": "GLM 5.3 Flash (Max)",
       "provider": "zai",
-      "source": "https://github.com/greninja-op/Benchmarks/tree/31dad11ee53fb53bd1d20569447cf820093d627c/airpods%20max/glm%205.3%20flash%20(max)",
-      "screenshot": "./assets/captures/airpods-max-glm-5-3-flash-max-1ec6b0.webp",
+      "source": "https://github.com/greninja-op/Benchmarks/tree/e7f93853adb67d9fb36d42a7200187a363cd427b/airpods%20max/glm%205.3%20flash%20(max)",
+      "screenshot": "https://benchmark-fieldnotes-runs.vercel.app/captures/58436b8e41c38c0a.jpg",
       "live": "https://benchmark-fieldnotes-runs.vercel.app/runs/58436b8e41c38c0a/index.html",
       "staticPath": "index.html",
       "hasBuild": true,
@@ -1732,7 +2066,6 @@
         }
       },
       "screenshotAlternates": [
-        "./assets/captures/airpods-max-glm-5-3-flash-max-1ec6b0.webp",
         "https://benchmark-fieldnotes-runs.vercel.app/captures/58436b8e41c38c0a.jpg"
       ],
       "modelKey": "glm-5-3-flash-max",
@@ -1787,7 +2120,7 @@
         "screenshot": "https://benchmark-fieldnotes-runs.vercel.app/captures/58436b8e41c38c0a.jpg",
         "screenshotStatus": "available",
         "path": "runs/58436b8e41c38c0a/index.html",
-        "revision": "31dad11ee53fb53bd1d20569447cf820093d627c"
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b"
       }
     },
     {
@@ -1796,9 +2129,10 @@
       "treeSha": "84bfafdbfdce9ff93d65e6fb522329f9f1d10ac8",
       "model": "GLM 5.3 Flash Max",
       "provider": "zai",
-      "source": "https://github.com/greninja-op/Benchmarks/tree/31dad11ee53fb53bd1d20569447cf820093d627c/rolex%20submariner/GLM%205.3%20Flash%20Max",
-      "screenshot": "https://raw.githubusercontent.com/greninja-op/Benchmarks/31dad11ee53fb53bd1d20569447cf820093d627c/rolex%20submariner/GLM%205.3%20Flash%20Max/qa/screenshots/desktop/p0000-final.png",
+      "source": "https://github.com/greninja-op/Benchmarks/tree/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/GLM%205.3%20Flash%20Max",
+      "screenshot": "https://raw.githubusercontent.com/greninja-op/Benchmarks/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/GLM%205.3%20Flash%20Max/qa/screenshots/desktop/p0000-final.png",
       "screenshotAlternates": [
+        "https://raw.githubusercontent.com/greninja-op/Benchmarks/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/GLM%205.3%20Flash%20Max/qa/screenshots/desktop/p0000-final.png",
         "https://raw.githubusercontent.com/greninja-op/Benchmarks/31dad11ee53fb53bd1d20569447cf820093d627c/rolex%20submariner/GLM%205.3%20Flash%20Max/qa/screenshots/desktop/p0000-final.png"
       ],
       "live": "https://benchmark-fieldnotes-runs.vercel.app/runs/66e4b76c88987a16/index.html",
@@ -1861,7 +2195,7 @@
         "screenshot": "",
         "screenshotStatus": "pending",
         "path": "runs/66e4b76c88987a16/index.html",
-        "revision": "31dad11ee53fb53bd1d20569447cf820093d627c"
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b"
       }
     },
     {
@@ -1870,9 +2204,11 @@
       "treeSha": "c98ce77b1b5d3d3287c2a41a5da08de147b577d0",
       "model": "GLM 5.3 Max",
       "provider": "zai",
-      "source": "https://github.com/greninja-op/Benchmarks/tree/31dad11ee53fb53bd1d20569447cf820093d627c/rolex%20submariner/GLM%205.3%20Max",
-      "screenshot": "https://raw.githubusercontent.com/greninja-op/Benchmarks/31dad11ee53fb53bd1d20569447cf820093d627c/rolex%20submariner/GLM%205.3%20Max/screenshots/hero.webp",
+      "source": "https://github.com/greninja-op/Benchmarks/tree/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/GLM%205.3%20Max",
+      "screenshot": "https://raw.githubusercontent.com/greninja-op/Benchmarks/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/GLM%205.3%20Max/screenshots/hero.webp",
       "screenshotAlternates": [
+        "https://raw.githubusercontent.com/greninja-op/Benchmarks/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/GLM%205.3%20Max/screenshots/hero.webp",
+        "https://raw.githubusercontent.com/greninja-op/Benchmarks/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/GLM%205.3%20Max/screenshots/mobile.webp",
         "https://raw.githubusercontent.com/greninja-op/Benchmarks/31dad11ee53fb53bd1d20569447cf820093d627c/rolex%20submariner/GLM%205.3%20Max/screenshots/mobile.webp",
         "https://raw.githubusercontent.com/greninja-op/Benchmarks/31dad11ee53fb53bd1d20569447cf820093d627c/rolex%20submariner/GLM%205.3%20Max/screenshots/hero.webp",
         "https://benchmark-fieldnotes-runs.vercel.app/captures/059e1b12d864a7c9.webp"
@@ -1989,7 +2325,7 @@
         "screenshot": "https://benchmark-fieldnotes-runs.vercel.app/captures/059e1b12d864a7c9.webp",
         "screenshotStatus": "available",
         "path": "runs/059e1b12d864a7c9/index.html",
-        "revision": "31dad11ee53fb53bd1d20569447cf820093d627c"
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b"
       }
     },
     {
@@ -1997,8 +2333,8 @@
       "prompt": "airpods max",
       "model": "HungerG (Max) Qoder Stealth",
       "provider": "qoder",
-      "source": "https://github.com/greninja-op/Benchmarks/tree/31dad11ee53fb53bd1d20569447cf820093d627c/airpods%20max/HungerG%20(Max)%20Qoder%20stealth",
-      "screenshot": "./assets/captures/airpods-max-hungerg-max-qoder-stealth-cb0b8c.webp",
+      "source": "https://github.com/greninja-op/Benchmarks/tree/e7f93853adb67d9fb36d42a7200187a363cd427b/airpods%20max/HungerG%20(Max)%20Qoder%20stealth",
+      "screenshot": "./studio-assets/captures/hungerg-max-qoder-stealth-airpods.jpg",
       "live": "https://benchmark-fieldnotes-runs.vercel.app/runs/d3b34063a72c6f33/index.html",
       "staticPath": "index.html",
       "hasBuild": true,
@@ -2019,7 +2355,7 @@
         }
       },
       "screenshotAlternates": [
-        "./assets/captures/airpods-max-hungerg-max-qoder-stealth-cb0b8c.webp"
+        "./studio-assets/captures/hungerg-max-qoder-stealth-airpods.jpg"
       ],
       "modelKey": "hungerg-max-qoder-stealth",
       "publisher": {
@@ -2073,7 +2409,15 @@
         "screenshot": "",
         "screenshotStatus": "pending",
         "path": "runs/d3b34063a72c6f33/index.html",
-        "revision": "31dad11ee53fb53bd1d20569447cf820093d627c"
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b"
+      },
+      "capture": {
+        "source": "studio",
+        "method": "Headless Chrome, 1440 x 900, frozen hosted artifact",
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b",
+        "capturedAt": "2026-12-17T14:45:24.807195+00:00",
+        "viewport": "1440x900",
+        "artifact": "runs/d3b34063a72c6f33/index.html"
       }
     },
     {
@@ -2081,8 +2425,8 @@
       "prompt": "airpods max",
       "model": "Muse Ember (Max)",
       "provider": "meta",
-      "source": "https://github.com/greninja-op/Benchmarks/tree/31dad11ee53fb53bd1d20569447cf820093d627c/airpods%20max/Muse%20Ember%20(Max)",
-      "screenshot": "./assets/captures/airpods-max-muse-ember-max-a2f8d6.webp",
+      "source": "https://github.com/greninja-op/Benchmarks/tree/e7f93853adb67d9fb36d42a7200187a363cd427b/airpods%20max/Muse%20Ember%20(Max)",
+      "screenshot": "https://benchmark-fieldnotes-runs.vercel.app/captures/30eccf67b62fe9d2.jpg",
       "live": "https://benchmark-fieldnotes-runs.vercel.app/runs/30eccf67b62fe9d2/index.html",
       "staticPath": "index.html",
       "hasBuild": true,
@@ -2104,7 +2448,6 @@
         }
       },
       "screenshotAlternates": [
-        "./assets/captures/airpods-max-muse-ember-max-a2f8d6.webp",
         "https://benchmark-fieldnotes-runs.vercel.app/captures/30eccf67b62fe9d2.jpg"
       ],
       "modelKey": "muse-ember-max",
@@ -2159,8 +2502,87 @@
         "screenshot": "https://benchmark-fieldnotes-runs.vercel.app/captures/30eccf67b62fe9d2.jpg",
         "screenshotStatus": "available",
         "path": "runs/30eccf67b62fe9d2/index.html",
-        "revision": "31dad11ee53fb53bd1d20569447cf820093d627c"
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b"
       }
+    },
+    {
+      "id": "rolex submariner/Muse Ember 1.1",
+      "prompt": "rolex submariner",
+      "treeSha": "38e359df5cbd5cad5e016f13223b919c812e6879",
+      "model": "Muse Ember 1.1",
+      "provider": "meta",
+      "source": "https://github.com/greninja-op/Benchmarks/tree/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/Muse%20Ember%201.1",
+      "screenshot": "https://raw.githubusercontent.com/greninja-op/Benchmarks/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/Muse%20Ember%201.1/screenshots/hero.webp",
+      "screenshotAlternates": [
+        "https://raw.githubusercontent.com/greninja-op/Benchmarks/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/Muse%20Ember%201.1/screenshots/hero.webp",
+        "https://benchmark-fieldnotes-runs.vercel.app/captures/6fb26a3eaccf770a.webp"
+      ],
+      "live": "https://benchmark-fieldnotes-runs.vercel.app/runs/6fb26a3eaccf770a/index.html",
+      "staticPath": "index.html",
+      "hasBuild": true,
+      "key": "rolex-submariner",
+      "modelKey": "muse-ember-1-1",
+      "runId": "muse-ember-1-1-rolex-submariner",
+      "configuredModel": "Muse Ember 1.1",
+      "effort": "high",
+      "sourceRevision": "118f88688b1454c212c55e2abd25e8167f42fd8c",
+      "publisher": {
+        "runId": "muse-ember-1-1-rolex-submariner",
+        "providerRaw": "manual",
+        "configuredModel": "Muse Ember 1.1",
+        "resolvedModel": "",
+        "effort": "high",
+        "sourceRevision": "118f88688b1454c212c55e2abd25e8167f42fd8c",
+        "rawUsage": null,
+        "rawEvidence": null
+      },
+      "evidence": {
+        "__normalized": true,
+        "status": "ungraded",
+        "scores": {},
+        "usage": null,
+        "usageSource": "none",
+        "usageSemantics": "none",
+        "usageCaveat": "",
+        "totalSource": null,
+        "elapsedMs": null,
+        "elapsedSource": null,
+        "attempts": null,
+        "toolCalls": null,
+        "ttftMs": null,
+        "cost": null,
+        "apiId": "",
+        "harness": "",
+        "effort": "high",
+        "promptRevision": "unconfirmed",
+        "rubricRevision": "",
+        "artifactHash": "",
+        "source": "",
+        "notes": "",
+        "date": "",
+        "promptText": "",
+        "checks": [],
+        "browserVerified": false,
+        "reviewedAt": "",
+        "runtime": {},
+        "artifacts": {},
+        "provenance": {}
+      },
+      "report": "",
+      "logo": "",
+      "providerName": "",
+      "full": "https://benchmark-fieldnotes-runs.vercel.app/runs/6fb26a3eaccf770a/index.html",
+      "buildStatus": "ready",
+      "hosted": {
+        "key": "6fb26a3eaccf770a",
+        "treeSha": "38e359df5cbd5cad5e016f13223b919c812e6879",
+        "status": "ready",
+        "screenshot": "https://benchmark-fieldnotes-runs.vercel.app/captures/6fb26a3eaccf770a.webp",
+        "screenshotStatus": "available",
+        "path": "runs/6fb26a3eaccf770a/index.html",
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b"
+      },
+      "legacyKey": "rolex-submariner"
     },
     {
       "id": "airpods max/Muse Spark 1.3 (xhigh)",
@@ -2168,10 +2590,10 @@
       "treeSha": "4accf1335e3d64910a4d2e1468b3453865950bdf",
       "model": "Muse Spark 1.3 (XHigh)",
       "provider": "meta",
-      "source": "https://github.com/greninja-op/Benchmarks/tree/31dad11ee53fb53bd1d20569447cf820093d627c/airpods%20max/Muse%20Spark%201.3%20(xhigh)",
-      "screenshot": "",
+      "source": "https://github.com/greninja-op/Benchmarks/tree/e7f93853adb67d9fb36d42a7200187a363cd427b/airpods%20max/Muse%20Spark%201.3%20(xhigh)",
+      "screenshot": "./studio-assets/captures/muse-spark-1-3-xhigh-airpods.jpg",
       "screenshotAlternates": [
-        "./assets/captures/airpods-max-muse-spark-1-3-xhigh-47681a.webp"
+        "./studio-assets/captures/muse-spark-1-3-xhigh-airpods.jpg"
       ],
       "live": "https://benchmark-fieldnotes-runs.vercel.app/runs/ab8bd4b70f7e2a57/index.html",
       "staticPath": "index.html",
@@ -2223,8 +2645,6 @@
       "logo": "",
       "providerName": "",
       "legacyKey": "airpods-max-muse-spark-1-3-xhigh-47681a",
-      "previousScreenshot": "./assets/captures/airpods-max-muse-spark-1-3-xhigh-47681a.webp",
-      "previousScreenshotRevision": "35be316134f7654a214a2a36bb795b689283d98a",
       "full": "https://benchmark-fieldnotes-runs.vercel.app/runs/ab8bd4b70f7e2a57/index.html",
       "buildStatus": "ready",
       "hosted": {
@@ -2234,7 +2654,15 @@
         "screenshot": "",
         "screenshotStatus": "pending",
         "path": "runs/ab8bd4b70f7e2a57/index.html",
-        "revision": "31dad11ee53fb53bd1d20569447cf820093d627c"
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b"
+      },
+      "capture": {
+        "source": "studio",
+        "method": "Headless Chrome, 1440 x 900, frozen hosted artifact",
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b",
+        "capturedAt": "2026-12-16T15:40:12.315676+00:00",
+        "viewport": "1440x900",
+        "artifact": "runs/ab8bd4b70f7e2a57/index.html"
       }
     },
     {
@@ -2243,7 +2671,7 @@
       "treeSha": "34d5074ab89bd3fe83b01658db0ab12bfea33ab9",
       "model": "Muse Spark 1.3 Contributor",
       "provider": "meta",
-      "source": "https://github.com/greninja-op/Benchmarks/tree/31dad11ee53fb53bd1d20569447cf820093d627c/rolex%20submariner/Muse%20Spark%201.3%20Contributor",
+      "source": "https://github.com/greninja-op/Benchmarks/tree/e7f93853adb67d9fb36d42a7200187a363cd427b/rolex%20submariner/Muse%20Spark%201.3%20Contributor",
       "screenshot": "https://benchmark-fieldnotes-runs.vercel.app/captures/ed396f9f636eefe7.jpg",
       "screenshotAlternates": [
         "https://benchmark-fieldnotes-runs.vercel.app/captures/ed396f9f636eefe7.jpg"
@@ -2308,7 +2736,7 @@
         "screenshot": "https://benchmark-fieldnotes-runs.vercel.app/captures/ed396f9f636eefe7.jpg",
         "screenshotStatus": "available",
         "path": "runs/ed396f9f636eefe7/index.html",
-        "revision": "31dad11ee53fb53bd1d20569447cf820093d627c"
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b"
       }
     },
     {
@@ -2316,8 +2744,8 @@
       "prompt": "airpods max",
       "model": "Muse Wonder (Max)",
       "provider": "meta",
-      "source": "https://github.com/greninja-op/Benchmarks/tree/31dad11ee53fb53bd1d20569447cf820093d627c/airpods%20max/Muse%20Wonder%20(Max)",
-      "screenshot": "./assets/captures/airpods-max-muse-wonder-max-662f4d.webp",
+      "source": "https://github.com/greninja-op/Benchmarks/tree/e7f93853adb67d9fb36d42a7200187a363cd427b/airpods%20max/Muse%20Wonder%20(Max)",
+      "screenshot": "./studio-assets/captures/muse-wonder-max-airpods.jpg",
       "live": "https://benchmark-fieldnotes-runs.vercel.app/runs/8d8760ca126d1bb7/index.html",
       "staticPath": "index.html",
       "hasBuild": true,
@@ -2339,7 +2767,7 @@
         }
       },
       "screenshotAlternates": [
-        "./assets/captures/airpods-max-muse-wonder-max-662f4d.webp"
+        "./studio-assets/captures/muse-wonder-max-airpods.jpg"
       ],
       "modelKey": "muse-wonder-max",
       "publisher": {
@@ -2393,17 +2821,25 @@
         "screenshot": "",
         "screenshotStatus": "pending",
         "path": "runs/8d8760ca126d1bb7/index.html",
-        "revision": "31dad11ee53fb53bd1d20569447cf820093d627c"
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b"
+      },
+      "capture": {
+        "source": "studio",
+        "method": "Headless Chrome, 1440 x 900, frozen hosted artifact",
+        "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b",
+        "capturedAt": "2026-12-17T14:45:40.039205+00:00",
+        "viewport": "1440x900",
+        "artifact": "runs/8d8760ca126d1bb7/index.html"
       }
     }
   ],
   "snapshot": {
-    "revision": "31dad11ee53fb53bd1d20569447cf820093d627c",
+    "revision": "e7f93853adb67d9fb36d42a7200187a363cd427b",
     "branch": "main",
-    "observedAt": "2026-12-03T14:32:27.719Z",
+    "observedAt": "2026-12-16T15:41:33.292Z",
     "source": "https://github.com/greninja-op/Benchmarks",
-    "entryCount": 28,
-    "previewRevision": "31dad11ee53fb53bd1d20569447cf820093d627c",
-    "studioCaptures": 2
+    "entryCount": 31,
+    "previewRevision": "e7f93853adb67d9fb36d42a7200187a363cd427b",
+    "studioCaptures": 11
   }
 }
