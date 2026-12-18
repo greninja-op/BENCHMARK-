@@ -429,7 +429,7 @@ function compare(q){
     '<div class="compare" style="--cols:'+entries.length+'">'+map(entries,entry=>{
     const id=runKey(entry),e=runEvidence(entry);
     const metrics=runMetrics(entry,e), summary=runMetricSummary(e,metrics);
-    return '<article class="panel"><div class="row spread"><h2>'+renderRunLink(entry)+'</h2>'+btn('Remove','remove-compare','',id)+'</div><p>'+esc(brief(entry.prompt).title)+' · '+esc(provider(entry))+'</p>'+preview(entry,id,true)+'<div class="row">'+statePill(e)+previewPill(entry)+'</div>'+tiles([['Public score',numerical(publicScore(entry))],['Personal',score(entry)??'Unrated'],['Tokens',summary.usage],['Elapsed',summary.elapsed],['Actual cost',evidenceCost(e)],['Estimated API price',summary.price],['Capture',captureState(entry)],['Attempts',numerical(e.attempts)],['Cohort',cohortSummary(cohortKey(entry))]])+'</article>';
+    return '<article class="panel"><div class="row spread"><h2>'+renderRunLink(entry)+'</h2>'+btn('Remove','remove-compare','',id)+'</div><p>'+esc(brief(entry.prompt).title)+' · '+esc(provider(entry))+'</p>'+preview(entry,id,true)+'<div class="row">'+statePill(e)+previewPill(entry)+'</div>'+tiles([['Public score',numerical(publicScore(entry))],['Tokens',summary.usage],['Elapsed',summary.elapsed],['Actual cost',evidenceCost(e)],['Estimated API price',summary.price],['Capture',captureState(entry)],['Attempts',numerical(e.attempts)],['Cohort',cohortSummary(cohortKey(entry))]])+'</article>';
   })+'</div>'+chart;
 }
 function leaderboardRows(pool,tab,providerFilter,cohortFilter=''){
